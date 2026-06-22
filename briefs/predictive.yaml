@@ -1,0 +1,23 @@
+goal: >
+  Build analysis/predictive/ — an OUT-OF-SAMPLE predictive charge-off model with TEMPORAL
+  validation and CALIBRATION assessment: train a gradient-boosted classifier on early SBA 7(a)
+  cohorts (approval FY2000-2010) using only origination-time features, test on later cohorts
+  (FY2011-2015), and report discrimination (AUC), calibration (Brier + a decile calibration
+  table), feature importance, and a naive baseline. The point is not just accuracy but whether a
+  charge-off model trained through the GFC stays CALIBRATED in the calmer test era. Data via
+  analysis/_lib/paths.py + cohort.py; scikit-learn (installed).
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/predictive/metrics.csv && test -f analysis/predictive/calibration.csv && test -f analysis/predictive/feature_importance.csv && head -1 analysis/predictive/metrics.csv | grep -qi 'auc\\|brier'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/predictive/fit_predictive.py builds the resolved 7(a) loan set (cohort.RESOLVED; chgoff=1 if CHGOFF else 0) with ORIGINATION-TIME features only (NO leakage): numeric = log_approval, guarantee_fraction (sba_guar_amt/approval_amt clamped [0,1]), term_months, init_rate, jobssupported; categorical = naics2, projectstate, businesstype, collateralind, revolverstatus, processingmethod. TEMPORAL split: train = approval FY2000-2010, test = FY2011-2015 (no vintage overlap). Fits a sklearn HistGradientBoostingClassifier (native categorical_features; fixed random_state=0) and a baseline (logistic regression on the numeric features, or the train base-rate constant). Deterministic (fixed seeds; set OMP_NUM_THREADS=1 if needed; round metrics)."
+  - "metrics.csv — one row per model (gbm, baseline) with: model, n_train, n_test, test_auc, test_brier, test_logloss, test_base_rate, train_base_rate. Header contains 'auc' or 'brier'. (Include the naive 'predict train base-rate for all' as the baseline Brier reference.)"
+  - "calibration.csv — for the GBM on the TEST set: 10 rows (predicted-probability deciles): decile, n, mean_predicted, observed_rate. (Reveals whether the model is calibrated or systematically over/under-predicts in the test era.)"
+  - "feature_importance.csv — permutation importance (sklearn permutation_importance, fixed random_state, on a capped test subsample if needed for speed) per feature: feature, importance_mean, importance_std. Sorted desc."
+  - "README.md (hypothesis + disconfirming up front: the model will DISCRIMINATE moderately (AUC ~0.65-0.75) but be MISCALIBRATED on the later test era — trained through the GFC it will OVER-PREDICT charge-off in the calmer FY2011-2015 cohorts (observed < predicted), reflecting vintage/macro shift; DISCONFIRM if it is both well-discriminating AND well-calibrated out-of-sample, i.e. SBA charge-off is stably predictable across regimes) and summary.md (AUC/Brier vs baseline; the calibration table read (over- or under-prediction?); top predictive features; objections: predicts CHARGE-OFF not business closure; resolved-only (selection on having resolved); TEMPORAL/macro shift means calibration is regime-specific; some features (rate, guarantee%) are set by the lender post-screening (mild endogeneity/leakage); AUC=rank not calibration; lender identity deliberately excluded to avoid overfitting/leakage)."
+  - "fit_predictive.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte (round metrics to ~4-6dp so any threading jitter is absorbed; if not reproducible, force single-thread determinism)."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs: fixed random_state everywhere; round floats; stable row/column order; reproduce byte-for-byte across two runs."
+  - "Origination-time features ONLY — do NOT use post-origination fields (chargeoff date/amount, paidinfull date, status). Module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/predictive/* and the one SCRIPTS line."
+max_iterations: 5

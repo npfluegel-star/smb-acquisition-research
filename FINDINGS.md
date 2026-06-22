@@ -504,3 +504,37 @@ confirming there's nothing there. The conclusion (RDD invalid) was unchanged, bu
 wrong — caught only by the adversarial critic.**]** Other caveats: multiple nearby SBA thresholds
 ($350k/$500k/$1M/$5M); guarantee-rule changes over time (Recovery-Act years excluded); loan amount is
 endogenous to borrower risk; charge-off ≠ lender loss; resolved-only ignores censoring.
+
+---
+
+## 2026-06-22 — Prediction & a DATA LEAK: SBA charge-off is only MODESTLY predictable from origination features (test AUC 0.61), a GFC-trained model is miscalibrated in calm years — and `term_months` LEAKS the outcome
+
+**Claim (two findings).** (1) **Honest predictive ceiling:** a gradient-boosted model trained on
+approval FY2000–2010 and tested out-of-sample on FY2011–2015, using only *origination-time*
+features (loan size, guarantee %, interest rate, jobs, NAICS, state, business type, collateral,
+revolver, processing method), achieves a **test AUC of just 0.61** (Brier 0.057 vs 0.070 baseline)
+— modest discrimination; origination characteristics do **not** sharply forecast which SBA loans
+charge off. And the model is **miscalibrated out-of-sample**: trained through the GFC (base rate
+~17%), it **over-predicts in every decile** in the calmer FY2011–2015 era (~6% actual) — you cannot
+carry a charge-off model across macro regimes, reinforcing vintage dominance. (2) **Data-quality
+finding — `term_months` leaks the outcome:** in the SBA FOIA extract, `term_months` reflects the
+loan's maturity date *as of the snapshot*, which is **modified during distress/workout** before
+formal charge-off. So non-standard term values (61/67/68 mo) carry **~14% charge-off vs 0.11% for
+standard terms (84/120/300 mo)** — a 128× gap; `is_non_standard_term` alone gives AUC 0.88, and
+including `term_months` inflates the model to a spurious **AUC 0.96** (it collapses to 0.61 when
+removed). **Anyone modeling SBA FOIA charge-off MUST exclude `term_months`** (and audit other
+snapshot-derived fields). This was caught only by the adversarial crosscheck.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our estimation).
+
+**Source / method.** `analysis/predictive/fit_predictive.py` (sklearn HistGradientBoosting; temporal
+split; metrics.csv, calibration.csv, feature_importance.csv, leak_check.csv). Built via `/cub-do`
+job `predictive-001`; the `term_months` leak found + proven by the **adversarial cub-critic** (the
+first version reported AUC 0.96 and would have shipped a false headline under reviewer-only checks).
+
+**Strongest objection.** Predicts **charge-off, not business closure**; trained/tested on the
+**resolved** set (selection on having resolved by the snapshot); the de-leaked AUC 0.61 is still
+in-sample to the SBA-guaranteed population; some remaining features (interest rate, guarantee %)
+are set by the lender *post-screening* (mild endogeneity, though checked clean for missingness
+leakage); lender identity deliberately excluded; a further audit of every snapshot-derived field
+for residual leakage is warranted before any production use.

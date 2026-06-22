@@ -115,3 +115,10 @@
   treatment -> spurious negative discontinuity; fixed (D=x>0 + donut spec) -> flips to +2pp
   insignificant. No credible guarantee effect on charge-off. 6/6 substantive crosschecks have found
   real issues -> adversarial critic is now standard.
+- **2026-06-22 — HIGHER LEVEL: OOS predictive charge-off model — via /cub-do + crosscheck (job predictive-001).**
+  Shipped `analysis/predictive/` (sklearn GBM; temporal train FY2000-10 / test FY2011-15; AUC/Brier/
+  calibration/permutation importance). The crosscheck CRITIC caught a FATAL LEAK: term_months reflects
+  the snapshot maturity date (modified during distress) -> spurious AUC 0.96. De-leaked (term_months
+  removed): honest AUC 0.61, miscalibrated across the GFC->calm regime shift (over-predicts).
+  term_months-leak documented as a data-quality finding (standard 0.11% vs non-standard 14% chgoff).
+  7/7 crosschecks find real issues; this one prevented a flat-wrong headline. Added scikit-learn.
