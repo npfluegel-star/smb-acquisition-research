@@ -21,9 +21,11 @@ import json
 import os
 import duckdb
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RAW = os.path.join(ROOT, "data", "raw")
-OUT = os.path.join(ROOT, "data", "parquet")
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib"))
+from paths import raw_dir, parquet_dir
+RAW = raw_dir()
+OUT = parquet_dir()
 os.makedirs(OUT, exist_ok=True)
 
 DROP_STATUSES = "('CANCLD','COMMIT','NOTFUNDED')"

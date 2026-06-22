@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Reproducibility guard (CLAUDE.md sec 1.6): re-run every analysis script TWICE and fail if any
+# CSV output changes between runs. Honors SMB_PY (python) and SMB_DATA_DIR (data root) so it
+# works both in the main checkout and in a cub worktree. Exits 0 iff all outputs are stable.
+set -uo pipefail
+cd "$(dirname "$0")/.."          # repo root
+PY="${SMB_PY:-./.venv/bin/python}"
+
+SCRIPTS=(
+  "analysis/chargeoff-by-naics/analyze_chargeoff.py"
+  "analysis/vintage-vs-industry/analyze.py"
+  "analysis/survival/km_competing_risks.py"
+)
+
+hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }
+
+fail=0
+for s in "${SCRIPTS[@]}"; do
+  echo "[verify] $s"
+  "$PY" "$s" >/dev/null 2>&1 || { echo "  RUN FAILED: $s"; fail=1; continue; }
+  h1="$(hash_csvs)"
+  "$PY" "$s" >/dev/null 2>&1 || { echo "  RERUN FAILED: $s"; fail=1; continue; }
+  h2="$(hash_csvs)"
+  if [ "$h1" = "$h2" ]; then echo "  OK (CSV outputs stable)"; else echo "  MISMATCH after rerun"; fail=1; fi
+done
+
+if [ "$fail" -eq 0 ]; then echo "[verify] PASS — all analysis outputs reproduce."; else echo "[verify] FAIL"; fi
+exit "$fail"

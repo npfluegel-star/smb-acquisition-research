@@ -37,7 +37,9 @@ import statistics
 import duckdb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW = os.path.abspath(os.path.join(HERE, "..", "..", "data", "raw"))
+import sys; sys.path.insert(0, os.path.join(HERE, "..", "_lib"))
+from paths import raw_dir
+RAW = raw_dir()
 GLOB = os.path.join(RAW, "foia-7a-*.csv")
 
 SECTOR2 = {

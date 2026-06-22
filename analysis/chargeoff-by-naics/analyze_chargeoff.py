@@ -34,7 +34,9 @@ import os
 import duckdb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW = os.path.abspath(os.path.join(HERE, "..", "..", "data", "raw"))
+import sys; sys.path.insert(0, os.path.join(HERE, "..", "_lib"))
+from paths import raw_dir
+RAW = raw_dir()
 GLOB = os.path.join(RAW, "foia-7a-*.csv")
 PRIMARY_MIN_FY, PRIMARY_MAX_FY = 2000, 2015
 THIN_N = 100

@@ -16,5 +16,9 @@ data/parquet/*.parquet
 .env
 data/.env
 
+# cub harness — local DB + machine-specific env (commit only cub.env.example)
+cub.db
+cub.env
+
 # OS
 .DS_Store

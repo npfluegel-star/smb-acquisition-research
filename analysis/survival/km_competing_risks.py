@@ -35,7 +35,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PARQUET = os.path.abspath(os.path.join(HERE, "..", "..", "data", "parquet", "sba_7a.parquet"))
+import sys; sys.path.insert(0, os.path.join(HERE, "..", "_lib"))
+from paths import parquet_dir
+PARQUET = os.path.join(parquet_dir(), "sba_7a.parquet")
 
 SECTOR2 = {
     "11": "Agriculture", "21": "Mining/Oil&Gas", "22": "Utilities", "23": "Construction",

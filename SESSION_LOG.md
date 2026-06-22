@@ -29,3 +29,10 @@
   charge-off 13.5% (FY2000–15) just below resolved-only 14.4% (validates prior method); GFC
   cohort 10-yr CIF 21.6% vs ~5–7% calm; sector ordering (RE/Finance high, Health/Ag low) holds.
   Logged in `FINDINGS.md`.
+- **2026-06-22 — RE-EVAL + cub bootstrap.** Independent audit → prioritized fixes/redirections
+  (reframe C1 to crisis-amplifier; relabel national results as all-7(a) base rates + run
+  acquisition-only cut; guarantee-net severity; reconcile 14.4/14.6; geography base rates).
+  Adopted `cub` as the `/cub-do` harness: added `analysis/_lib/paths.py` (SMB_DATA_DIR data
+  resolution so worktree jobs reach the data), `analysis/verify_determinism.sh` (re-run-twice
+  hash guard, passes), `cub.env.example`; gitignored `cub.db`/`cub.env`. Refactor preserved all
+  CSV outputs byte-for-byte. cub session-state initialized via CLI. Plugin install pending (user).
