@@ -201,3 +201,27 @@ default) and ignores **recoveries** (no recovery data → overstates realized ne
 parties). Most importantly, this is **lender/taxpayer economics, NOT the buyer's**: the
 acquirer's equity loss on a failed deal is entirely unobserved in SBA data — the required-return
 model (Phase 2) must supply that from assumptions, not from this table.
+
+---
+
+## 2026-06-22 — RECONCILIATION (integrity fix): the canonical overall 7(a) FY2000–2015 charge-off rate is 14.4% (N=815,101); the earlier 14.6% is the valid-NAICS subset
+
+**Claim.** The two earlier figures are both correct but measure different denominators:
+**14.4%** (N=815,101) is ALL resolved FY2000–2015 7(a) loans; **14.6%** (N=800,105) is the same
+set restricted to valid 2-digit NAICS. The ~15,000 dropped invalid/blank-NAICS loans charge off
+at a *higher* rate, which is why excluding them raised the figure. **The canonical overall base
+rate is 14.4%**; the 14.6% should always be labeled "valid-NAICS subset." A single shared cohort
+definition now enforces this.
+
+**Evidence tier.** `[INFERRED]` (reconciliation of our own prior computations).
+
+**Source / method.** Canonical predicates centralized in `analysis/_lib/cohort.py` (RESOLVED,
+PRIMARY_FY, VALID_NAICS2), imported by both `analysis/chargeoff-by-naics/analyze_chargeoff.py`
+and `analysis/vintage-vs-industry/analyze.py`; asserted by `analysis/_lib/cohort_check.py`
+(n_resolved=815,101, rate=0.1443). Output-preserving refactor — all prior CSVs byte-identical.
+Built via `/cub-do` job `cohort-reconcile-001` (reviewer done @0.93). See the per-folder
+`RECONCILIATION.md`.
+
+**Strongest objection.** Choosing all-resolved as "canonical" is a convention; for sector-level
+work the valid-NAICS subset is the right denominator, so both numbers remain in use — the fix is
+that they are now *labeled* and *defined in one place*, not silently divergent.

@@ -1,0 +1,23 @@
+goal: >
+  Reconcile the divergent overall 7(a) charge-off rate (14.4% in analysis/chargeoff-by-naics vs
+  14.6% in analysis/vintage-vs-industry) by introducing ONE canonical cohort definition in
+  analysis/_lib/cohort.py that both scripts import, instead of duplicating slightly-different
+  inline WHERE clauses. The divergence is understood: 14.4% (N=815,101) is the ALL-resolved
+  FY2000-2015 set; 14.6% (N=800,105) is the same set restricted to valid 2-digit NAICS (dropping
+  ~15k invalid-NAICS loans that charge off at a higher rate). The canonical OVERALL base rate is
+  the all-resolved figure (14.4%); the valid-NAICS predicate applies only to NAICS-keyed
+  breakdowns. This is an OUTPUT-PRESERVING refactor: the existing NAICS-keyed CSV outputs must NOT
+  change byte-for-byte; only the shared definitions + the narrative reconciliation change.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data /Users/nick/research/smb-acquisition/.venv/bin/python analysis/_lib/cohort_check.py && git diff --quiet -- analysis/chargeoff-by-naics analysis/vintage-vs-industry && grep -q cohort analysis/chargeoff-by-naics/analyze_chargeoff.py && grep -q cohort analysis/vintage-vs-industry/analyze.py"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/_lib/cohort.py defines documented, reusable DuckDB predicate strings: RESOLVED (status_norm IN ('PIF','CHGOFF')), PRIMARY_FY (fy BETWEEN 2000 AND 2015), VALID_NAICS2 (naics2 IS NOT NULL AND length(naics2)=2 AND naics2 <> '0'), with a docstring stating the canonical overall base rate = RESOLVED + PRIMARY_FY (no NAICS filter) and that NAICS-keyed tables additionally apply VALID_NAICS2."
+  - "analysis/chargeoff-by-naics/analyze_chargeoff.py and analysis/vintage-vs-industry/analyze.py both import these predicates from analysis/_lib/cohort.py (via the existing sys.path.insert(_lib) pattern) and use them; the duplicated inline filters are replaced. Outputs are byte-for-byte UNCHANGED (NAICS-keyed CSVs are unaffected)."
+  - "analysis/_lib/cohort_check.py reads sba_7a.parquet via analysis/_lib/paths.py and asserts the canonical overall: n_resolved == 815101 and round(rate,3) == 0.144 (CHGOFF/(PIF+CHGOFF) over RESOLVED+PRIMARY_FY), printing them; exits non-zero on mismatch."
+  - "Each affected summary.md (chargeoff-by-naics, vintage-vs-industry) gets a one-line reconciliation note: canonical overall = 14.4% (N=815,101, all resolved); 14.6% = the valid-NAICS subset (N=800,105); the dropped ~15k invalid-NAICS loans charge off at a higher rate."
+  - "verify_determinism.sh still passes (run-to-run reproduction) and the existing CSV outputs are unchanged vs HEAD (git diff --quiet)."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "OUTPUT-PRESERVING: do not change any existing CSV output. If a refactor would change an output, stop and reconsider — the goal is consistency of DEFINITION, not new numbers."
+  - "Do NOT alter the analysis logic/results; only factor out the shared cohort predicates and add the reconciliation notes + cohort_check.py."
+max_iterations: 4

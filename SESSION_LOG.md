@@ -50,3 +50,7 @@
   Shipped `analysis/severity/`. Lender bears ~⅓ of charge-off dollars, taxpayer ~⅔
   (Retail-45 gross 10.2% → lender 3.1% / taxpayer 7.1%). Guarantee ~flat across sectors → does
   NOT re-order them; policy-driven over time (Recovery Act bump). Opens Phase 2; OPEN_Q #3b closed.
+- **2026-06-22 — F1 canonical-cohort reconcile — via /cub-do (job cohort-reconcile-001, done @0.93).**
+  Added `analysis/_lib/cohort.py` (+ cohort_check.py) imported by both chargeoff/vintage scripts;
+  output-preserving (CSVs byte-identical, independently verified). Canonical overall = 14.4%
+  (N=815,101); 14.6% = valid-NAICS subset. Per-folder RECONCILIATION.md.
