@@ -1,0 +1,7 @@
+split,term_group,n,chargeoff_rate
+train,standard,273277,0.003217
+train,non_standard,326148,0.316669
+train,missing,748,0.720588
+test,standard,124579,0.001092
+test,non_standard,90229,0.141152
+test,missing,120,0.733333

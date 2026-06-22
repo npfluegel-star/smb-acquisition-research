@@ -1,0 +1,11 @@
+feature,importance_mean,importance_std
+init_rate,0.04641,0.003669
+projectstate,0.022973,0.003417
+naics2,0.021734,0.002182
+processingmethod,0.01246,0.002294
+log_approval,0.009298,0.002039
+guarantee_fraction,0.006347,0.000761
+jobssupported,0.005289,0.00072
+collateralind,0.003166,0.000547
+businesstype,0.002722,0.000657
+revolverstatus,0.000908,0.000672

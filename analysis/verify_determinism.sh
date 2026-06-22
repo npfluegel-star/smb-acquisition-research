@@ -20,6 +20,7 @@ SCRIPTS=(
   "analysis/lender-fe/fit_lender_fe.py"
   "analysis/sector-vintage/fit_sector_vintage.py"
   "analysis/rdd-guarantee/fit_rdd.py"
+  "analysis/predictive/fit_predictive.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }
