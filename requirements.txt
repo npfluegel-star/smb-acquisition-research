@@ -9,3 +9,4 @@ lifelines>=0.27,<0.31   # Kaplan-Meier, Cox PH, competing risks
 statsmodels>=0.14,<0.15 # discrete-time hazard (cloglog GLM), GLMs
 pyfixest>=0.18          # fast high-dimensional fixed-effects regressions
 matplotlib>=3.8,<4      # survival-curve figures for the book/paper
+scikit-learn>=1.4,<2   # predictive charge-off model (temporal OOS validation + calibration)
