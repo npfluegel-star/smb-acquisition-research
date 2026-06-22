@@ -1,0 +1,57 @@
+========================================================================
+SBA 7(a) Discrete-Time Cloglog Hazard Model — Charge-Off
+========================================================================
+
+DATA
+  N loans (risk set):         1,684,943
+  N person-periods:          10,790,827
+  N events (CHGOFF):            143,075
+  N aggregated cells:           100,541
+
+MODEL SPECIFICATION
+  Family:   Binomial
+  Link:     CLogLog (complementary log-log)
+  SEs:      Robust HC1  (note: NOT lender-clustered; see objections)
+  Formula:  events + I(exposures-events) ~ C(p) + C(fy_bucket)
+            + C(naics2) + C(size_q) + C(term_bucket)
+            + C(collateral) + C(revolver) + wi
+
+REFERENCE LEVELS
+  p           : 1         (first year of loan life)
+  fy_bucket   : 2010-14   (post-GFC recovery cohort)
+  naics2      : 62        (Health Care — empirically safest sector)
+  size_q      : 1         (smallest loans, 1st quintile)
+  term_bucket : <=84     (short-term loans <= 84 months)
+  collateral  : FALSE     (collateral NOT flagged)
+  revolver    : FALSE     (term loan, not revolving)
+
+FIT STATISTICS
+  Deviance:          124991.8870
+  Null deviance:     342100.0896
+  Pseudo-R2 (1 - D/D0):  0.634634
+  Converged: True  Iterations: 11
+
+HEADLINE ADJUSTED EFFECTS
+
+  1. Wisconsin advantage:
+     HR = 0.7399  95% CI [0.7056, 0.7759]  z = -12.436  p = 0.0000
+     -> Wisconsin advantage SURVIVES covariate adjustment (HR<1, p<0.05).
+     Raw context: WI ~8.1% charge-off vs ~12.7% national; raw HR ~0.60.
+
+  2. NAICS2 sector effects:
+     Reference sector: naics2=62 (Health Care) -> HR=1.0
+     Sector HR range:  1.0000  to  1.9417
+     Raw range was ~2.3x (Health Care low, Real Estate/Accommodation high).
+     Highest after adjustment: C(naics2)[T.42]  HR=1.9417
+     Lowest after adjustment:  C(naics2)[T.21]  HR=1.0740
+
+  3. Collateral effects (vs collateral=FALSE baseline):
+     C(collateral)[T.TRUE]                     HR=0.9721  p=0.0981
+     C(collateral)[T.unk]                      HR=0.8790  p=0.1835
+
+  4. Loan size effects (vs size_q=1 baseline):
+     C(size_q)[T.2]                            HR=0.9933  p=0.8081
+     C(size_q)[T.3]                            HR=0.9364  p=0.0103
+     C(size_q)[T.4]                            HR=0.9758  p=0.4209
+     C(size_q)[T.5]                            HR=1.1289  p=0.0004
+
