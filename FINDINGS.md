@@ -330,3 +330,29 @@ sector×vintage interaction is untested here). Cause-specific (PIF treated as ce
 charge-off-specific, not all-exit. `projectstate='WI'` is project location, not borrower residence,
 and the WI HR could still partly reflect its concentrated community-bank lenders (lender identity
 is uncontrolled). Size-quintile is collinear with term/sector.
+
+---
+
+## 2026-06-22 — C4 (proxy validation): preliminary WI evidence that charge-off ↔ dissolved entity — directionally consistent, but NOT yet validated (scrape blocked; tiny N)
+
+**Claim.** A pilot linkage of sampled WI SBA borrowers to the WI DFI corporate registry gives a
+**directional** signal supporting claim C4 (loan outcome tracks business outcome): among the 9
+borrowers we could match to a registered entity, **charged-off borrowers were dissolved 4/4 (100%)**
+while **paid-in-full borrowers were 2 dissolved / 2 active** (Haldane odds ratio ≈ **9.0** for
+charge-off → dissolved). **This is a weak hint, not a validation.**
+
+**Evidence tier.** `[PRIMARY]` (WI DFI public registry) + `[INFERRED]` (our match/computation),
+but **preliminary**.
+
+**Source / method.** `analysis/wi-entity-resolution/` (select_sample → scrape_dfi → analyze_c4;
+`c4_validation.csv`). Sample = 500 CHGOFF + 500 PIF WI borrowers, FY2005–2015; pilot of 120 lookups.
+
+**Strongest objection (why this is NOT yet a validation).** (1) **The scrape does not scale** — WI
+DFI returned **HTTP 403 after ~30 requests** (88 of 120 blocked), so only 32 lookups succeeded and
+just **9 matched** — far too small for inference. A real validation needs the **bulk DFI file**
+(`data/cards/wisconsin-entity-sources.md`), not scraping. (2) **Name matching is lossy** (~25–31%
+match rate even among successful lookups): sole proprietors / DBAs / differently-named entities
+don't match, so this can only speak to the more-formal-entity subset. (3) "Administratively
+Dissolved" can reflect a benign failure-to-file, not a true closure, and we have not yet aligned
+**dissolution timing** with charge-off timing. **Net: C4 remains an assumption**; this pilot is a
+supporting hint and a proof that the pipeline works — the definitive test awaits the bulk registry.

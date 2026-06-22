@@ -76,3 +76,8 @@
   143K events). BOTH the WI advantage (adjusted HR 0.74) and the sector effect (HRs 1.07–1.94 vs
   Health Care; ~1.9× spread) SURVIVE controls → not confounds. Term dominates structure (>120mo HR
   0.18). Caveat: robust but not lender-clustered SEs. Fixed a prose p-value typo post-merge.
+- **2026-06-22 — Phase 3 / C4 pilot — WI entity-status validation (network ingest).** Built+ran
+  `analysis/wi-entity-resolution/` (sample → polite DFI scrape → analyze_c4). Pilot 120 lookups:
+  WI DFI 403-blocked after ~30 (88/120 blocked), 9 matched. Directional: CHGOFF 4/4 dissolved vs
+  PIF 2/5 (OR≈9) — consistent with C4 but tiny-N, NOT a validation; scrape doesn't scale → needs
+  the bulk DFI file. Name-match ~25-31%. Logged honestly in FINDINGS as preliminary.
