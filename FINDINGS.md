@@ -439,3 +439,37 @@ zeroes the geographic effect. **Resolved-only ignores censoring.** And per the c
 "sector survives" claim holds for the **major** sectors but not every small one — **Mining (21)
 sign-flips to insignificant under lender FE** (its apparent protection was itself a lender-mix
 artifact). `bankname` is the current assignee, not necessarily the originator.
+
+---
+
+## 2026-06-22 — Crisis-amplifier (C1, precise form): the cross-sector charge-off spread is ~2.8–3.9× WIDER among crisis-vintage cohorts, driven by Real Estate/Finance/Construction
+
+**Claim.** Sector matters far more in downturn cohorts. (a) **Model-free:** the cross-sector
+charge-off spread (max−min of per-sector resolved rates) is **0.209 for crisis-vintage (approval
+FY2005–2009) loans vs 0.074 for calm vintages — ~2.8× wider** (SD 3.1× larger); excluding small
+sectors it *widens* to ~3.9× (so the headline is conservative). E.g. Real Estate 6.6%→**32.4%**,
+Finance 6.1%→29.5%, Construction 7.7%→26.4%, vs Health Care 4.7%→13.8%. (b) **LPM with
+`sector×crisis` interactions + lender-clustered SEs:** **19 of 23 sectors** have a significant
+positive crisis interaction (all survive Bonferroni); Real Estate (+14.4pp) and Finance (+13.1pp)
+amplify most (p<0.001). **Every sector amplifies in absolute terms**; Agriculture (+5pp) and Mining
+(+5pp) amplify *less than the Health-Care reference*, hence their *negative* interaction coefficient
+(commodity cycle partly decoupled from the GFC). This is the rigorous, properly-inferred form of
+the **C1 "crisis amplifier"** reframe and matches the earlier Spearman result (sector-rank
+stability ρ≈0.9 in GFC vintages vs ~0 in calm years).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our estimation).
+
+**Source / method.** `analysis/sector-vintage/fit_sector_vintage.py` (pyfixest LPM,
+`chgoff ~ C(naics2)*crisis + controls | fy`, CRV1 cluster on lender; + model-free
+sector_spread_by_vintage.csv). N=800,080; 3,925 lender clusters. Built via `/cub-do` job
+`sector-vintage-001`; **adversarial crosscheck run** (post-merge).
+
+**Strongest objection (the identification limit, per crosscheck).** The `sector×crisis`
+interaction is **observationally equivalent** under (a) *macro* GFC stress amplifying sector risk
+and (b) **boom-era underwriting laxity that was sector-specific** (looser 2005–2009 origination,
+more so in Real Estate/Finance). Both yield the same coefficient; the `fy` FE removes year
+averages but cannot separate them. So this establishes that sector differences are **far larger in
+crisis-vintage cohorts** — a *cohort* fact — but **not** a *macro* mechanism over a
+sector-specific-underwriting one. Also: LPM (pp, not hazard); `crisis`=approval-FY proxy; resolved-
+only (censoring); the negative Ag/Mining interactions are *relative to* Health Care, not absolute
+declines.

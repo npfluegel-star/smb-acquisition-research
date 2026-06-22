@@ -1,0 +1,20 @@
+goal: >
+  Build analysis/sector-vintage/ — a rigorous test of the CRISIS-AMPLIFIER form of claim C1: are
+  the 2-digit-NAICS sector differences in charge-off LARGER for crisis-vintage (FY2005-2009, GFC-
+  exposed) approvals than for calm vintages? Uses pyfixest LPM with sector x crisis interactions
+  and lender-clustered SEs, plus a simple sector-spread-by-vintage cut. Resolved 7(a) FY2000-2015;
+  data via analysis/_lib/paths.py + cohort.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/sector-vintage/interaction_coefficients.csv && test -f analysis/sector-vintage/sector_spread_by_vintage.csv && head -1 analysis/sector-vintage/interaction_coefficients.csv | grep -qi 'std_err\\|crisis\\|coef'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/sector-vintage/fit_sector_vintage.py builds the loan-level resolved set (cohort.RESOLVED + PRIMARY_FY + cohort.VALID_NAICS2; chgoff=1 if CHGOFF else 0) with: naics2, crisis = 1 if fy in 2005-2009 else 0, log_approval, term_bucket, collateral, revolver, fy, lender=bankname. Fits with pyfixest an interaction LPM: chgoff ~ C(naics2)*crisis + log_approval + C(term_bucket) + C(collateral) + C(revolver) | fy, vcov CRV1 clustered on lender. (fy FE absorbs the crisis main effect; the C(naics2):crisis interactions are identified and are the object of interest.)"
+  - "interaction_coefficients.csv — one row per naics2 sector: sector, base_coef (calm-vintage sector effect vs reference), crisis_interaction_coef, crisis_interaction_se (clustered), crisis_interaction_p, and the implied crisis-vintage sector effect (base + interaction). Header contains std_err or crisis. Deterministic."
+  - "sector_spread_by_vintage.csv — a simple, model-free cut: resolved charge-off rate by 2-digit NAICS, computed SEPARATELY for crisis-vintage (fy 2005-2009) vs calm-vintage (fy 2000-2004 + 2010-2015) loans, plus the cross-sector spread (max-min and SD of sector rates) in each regime. (Shows directly whether the sector spread widens in the crisis.)"
+  - "README.md (hypothesis + disconfirming up front: sector differences AMPLIFY in crisis vintages -> positive, significant C(naics2):crisis interactions for the discretionary/cyclical sectors and a wider cross-sector spread in 2005-2009; DISCONFIRM if the interactions are ~0 / the spread is constant across vintages => sector is a stable, not crisis-amplified, factor) and summary.md (which sectors amplify most; crisis vs calm spread; tie to the earlier Spearman crisis-rank-stability finding and the C1 'crisis amplifier' reframe; objections: LPM not hazard; crisis defined by approval-FY window (a proxy for GFC exposure, conflates origination-into-boom with default-in-bust); lender-clustered but resolved-only; multiple-testing across sectors)."
+  - "fit_sector_vintage.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs: stable row/column order; round floats; reproduce byte-for-byte across two runs (round coef/se before deriving t/p, as in analysis/lender-fe/fit_lender_fe.py, to avoid pyfixest HDFE float jitter)."
+  - "Use pyfixest. Module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/sector-vintage/* and the one SCRIPTS line."
+max_iterations: 5

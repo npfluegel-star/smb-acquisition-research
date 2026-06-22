@@ -81,6 +81,18 @@ The prior claim "sector is a stable predictor" should be restated as:
    benefited from strong collateral valuations.  Loans approved 2008-2009 faced immediate
    GFC headwinds.  The crisis dummy is a proxy for cohort-level GFC exposure, not a clean
    instrument; a year-by-year interaction (or a post-2007 sub-sample) would sharpen this.
+   **[Crosscheck 2026-06-22 — the deeper identification limit:** the `sector×crisis`
+   interaction is observationally equivalent under (a) *macro* GFC stress amplifying sector
+   risk differentially, and (b) *boom-era underwriting laxity that was sector-specific* (looser
+   2005-2009 origination standards, more so for Real Estate/Finance than Health Care).  Both
+   produce the same positive interaction; the `fy` FE removes year averages but cannot separate
+   them.  So this is rigorous evidence that sector differences are **far larger among
+   crisis-vintage cohorts** — but it does NOT establish a *macro* mechanism over a
+   sector-specific-underwriting one.  Read the "amplification" as a cohort fact, not a causal
+   macro claim.  (Robustness, same crosscheck: excluding small sectors (n_crisis<500) the
+   max-min spread *widens* to ~3.85×, so the 2.8× headline is conservative, not artifact-driven;
+   and every sector — incl. Ag/Mining — amplifies in *absolute* terms, the negative interactions
+   being only *relative to the Health Care reference*.)**]**
 
 3. **Lender-clustered SEs but resolved-only ignores censoring.**  Excluding active loans
    biases estimates if crisis-vintage loans have differential censoring by sector (e.g.,

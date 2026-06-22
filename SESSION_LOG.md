@@ -101,3 +101,11 @@
   WI is LARGELY LENDER COMPOSITION, not pure geography (revises the WI story). Sector survives BOTH
   (major sectors robust within-lender; Mining(21) flips - noted). Ran reviewer+critic crosscheck
   (divergence: minor sector-set nuance, folded in). cub: 10/11 jobs passed.
+- **2026-06-22 — Sector×vintage crisis-amplifier — via /cub-do + crosscheck (job sector-vintage-001).**
+  Shipped `analysis/sector-vintage/` (pyfixest LPM sector*crisis interactions + lender-clustered SE;
+  model-free spread cut). Cross-sector charge-off spread ~2.8x wider in crisis vintages (3.9x excl
+  small sectors); 19/23 sectors significant positive crisis interaction (Bonferroni-robust); RE/
+  Finance amplify most; Ag/Mining counter-cyclical vs Health Care. Rigorous C1 crisis-amplifier.
+  Crosscheck: initial critic false-negative (pre-merge path); re-ran post-merge -> VALID caveat
+  (interaction can't separate macro GFC from boom-era sector underwriting laxity), folded in.
+  Lesson: run crosschecks POST-merge or point agents at the worktree.
