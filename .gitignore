@@ -26,3 +26,6 @@ data/raw/wi/
 
 # OS
 .DS_Store
+
+# Macro layer pulls (FHFA HPI etc.) — regenerable; gitignored
+data/raw/macro/
