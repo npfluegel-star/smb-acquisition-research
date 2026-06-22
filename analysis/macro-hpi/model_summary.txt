@@ -1,0 +1,39 @@
+========================================================================
+SBA 7(a) Macro HPI — Charge-Off LPM with House-Price Shock
+========================================================================
+
+DATA
+  N observations (loans):       790,746
+  N lenders (clusters):           3,914
+  hpi_chg_3yr mean:              0.0876
+  hpi_chg_3yr SD:                0.2140
+  hpi_chg_3yr min / max:    -0.4485 /   0.7511
+
+hpi_chg_3yr COEFFICIENT (M1)
+  coef=-0.149279  SE=0.015162  t=-9.846  p=0.0000
+  Interpretation: a 100% (1.0) house-price INCREASE is associated with
+    -14.93 pp change in charge-off probability.
+  Equivalently, a 10 pp HPI decline -> 1.49 pp charge-off increase.
+  => hpi_chg_3yr is significant (p<0.05).
+
+hpi_chg_3yr COEFFICIENT (M2_with_hpi)
+  coef=-0.146583  SE=0.014805  t=-9.901  p=0.0000
+
+SHRINKAGE OF CRISIS INTERACTIONS WHEN HPI IS CONTROLLED
+  Real Estate (naics2=53) crisis interaction:
+    M2_without_hpi: 0.143855
+    M2_with_hpi:    0.141374
+    Shrinkage: 1.7%
+
+  Finance & Insurance (naics2=52) crisis interaction:
+    M2_without_hpi: 0.130579
+    M2_with_hpi:    0.128128
+    Shrinkage: 1.9%
+
+  Average shrinkage (RE + Finance): 1.8%
+  => WEAK support for macro channel: HPI adds little absorption.
+
+HEADLINE (macro vs underwriting adjudication)
+  1. HPI SHOCK PREDICTS CHARGE-OFF: coef=-0.1493, p=0.0000 (significant).
+  2. RE(53) crisis interaction shrinks 1.7% when HPI controlled.
+     Finance(52) crisis interaction shrinks 1.9% when HPI controlled.
