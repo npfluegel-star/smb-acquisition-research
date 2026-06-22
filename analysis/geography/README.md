@@ -1,4 +1,4 @@
-# ANALYSIS (Phase 2) — SBA 7(a) charge-off base rates by geography
+# ANALYSIS (Phase 3 setup) — SBA 7(a) charge-off base rates by geography
 
 Run: `../../.venv/bin/python analyze_geography.py` (reads `../../data/parquet/sba_7a.parquet`;
 regenerate parquet via `../_ingest/to_parquet.py`). Deterministic CSV outputs reproduce

@@ -22,9 +22,12 @@
    (`sbaguaranteedapproval`), and separate accrued-interest from principal in
    `grosschargeoffamount` (a few records exceed 100% of approval).
 
+## Addressed (cont.)
+4. ~~**Geography cut.**~~ DONE 2026-06-22 — `analysis/geography/` (via /cub-do). WI 10yr CIF
+   8.1% vs ~12.7% national; rural<urban (composition artifact, not thin-market). *Follow-up:*
+   vintage/NAICS-adjusted state effect (Cox/cloglog) + real CBSA crosswalk (Phase 5).
+
 ## Medium priority
-4. **Geography cut.** Charge-off by `projectstate` / county; does the thin-market vs metro
-   pattern (Glaeser/Moretti question) show up in SBA performance?
 5. **504 comparison.** Repeat for 504 (different status code `NOT FUNDED`, CDC structure).
    Are real-estate-secured 504 loans systematically lower-charge-off than 7(a)?
 6. **Lender concentration.** Do a few high-volume lenders (`bankname`) drive sector charge-off

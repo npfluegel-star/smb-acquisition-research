@@ -36,3 +36,8 @@
   resolution so worktree jobs reach the data), `analysis/verify_determinism.sh` (re-run-twice
   hash guard, passes), `cub.env.example`; gitignored `cub.db`/`cub.env`. Refactor preserved all
   CSV outputs byte-for-byte. cub session-state initialized via CLI. Plugin install pending (user).
+- **2026-06-22 — R3 geography base rates — via /cub-do (first full loop).** cub job
+  `geo-base-rates-001`: brief → baseline-guard → worktree → cub-worker → check → cub-reviewer
+  (done @0.93) → advance-target merge. Shipped `analysis/geography/` (state + metro/nonmetro
+  charge-off base rates). Finding: WI 10yr CIF 8.1% vs ~12.7% national, below Midwest peers
+  (IL 16.3%); rural<urban (composition artifact). Validated the cub worktree+SMB_DATA_DIR loop.

@@ -1,0 +1,21 @@
+goal: >
+  Add a new reproducible analysis at analysis/geography/ giving national SBA 7(a) loan-outcome
+  base rates by borrower state (projectstate) and by metro-vs-nonmetro, for the FY2000-2015 7(a)
+  risk set (events PIF/CHGOFF + CENSORED; drop never/partly funded), so Wisconsin can later be
+  benchmarked against the nation/Midwest. Reuse the deterministic numpy Aalen-Johansen
+  cumulative-incidence pattern from analysis/survival/km_competing_risks.py and resolve data via
+  analysis/_lib/paths.py (parquet_dir()).
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/geography/state_base_rates.csv && test -f analysis/geography/metro_vs_nonmetro.csv && grep -q WI analysis/geography/state_base_rates.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/geography/analyze_geography.py computes, by projectstate, the n at risk, resolved-only charge-off rate, and charge-off cumulative incidence at 5yr and 10yr (Aalen-Johansen), for the FY2000-2015 7(a) risk set."
+  - "A metro-vs-nonmetro cut is produced; if no CBSA crosswalk is available, use a clearly-labeled proxy and state it honestly in summary.md."
+  - "Outputs analysis/geography/state_base_rates.csv (one row per state including a WI row, deterministic sort with tiebreakers) and analysis/geography/metro_vs_nonmetro.csv."
+  - "analysis/geography/README.md states the hypothesis and disconfirming result up front; summary.md narrates results + objections."
+  - "analysis/geography/analyze_geography.py is added to the SCRIPTS array in analysis/verify_determinism.sh so its CSV outputs are covered by the reproducibility guard, and the guard passes."
+constraints:
+  - "Repo-relative paths only in committed code — never absolute paths. Resolve data via analysis/_lib/paths.py. Absolute paths may appear ONLY in the runtime check command/env, not in committed scripts."
+  - "Deterministic outputs: explicit ORDER BY / sort with tiebreakers; outputs must reproduce byte-for-byte across two runs."
+  - "Follow existing conventions: module docstring with hypothesis + disconfirming result; duckdb views; COPY ... TO for CSVs."
+  - "Do NOT modify other analysis folders or their committed outputs."
+max_iterations: 4

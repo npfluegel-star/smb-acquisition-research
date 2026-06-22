@@ -109,3 +109,31 @@ next). 10-yr CIF right-truncates lifetime charge-off for long-term real-estate-s
 t=0 is approval, not disbursement (`firstdisbursementdate` often missing). Selection and
 charge-off≠closure ceilings persist — the Wisconsin entity-resolution phase (C4) is what
 actually tests the proxy.
+
+---
+
+## 2026-06-22 — Geographic base rates: Wisconsin is a low-charge-off state (10yr CIF 8.1% vs ~12.7% national), well below Midwest peer Illinois (16.3%)
+
+**Claim.** SBA 7(a) charge-off cumulative incidence (FY2000–2015 risk set, by borrower
+`projectstate`) varies widely across states. **Wisconsin: 10-yr charge-off CIF 8.1%**
+(resolved-only rate 9.3%, n=21,422) — roughly **36% below the ~12.7% national** 10-yr CIF and
+below Midwest peers (Minnesota 8.6%, Mississippi 10.3%, **Illinois 16.3%**). A provisional
+rural-vs-urban proxy shows rural **lower** (7.2%) than urban (12.9%), the *opposite* of the
+thin-market hypothesis — almost certainly a NAICS/vintage composition artifact (rural states
+skew to lower-charge-off Agriculture), not a true urbanization effect.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our Aalen-Johansen computation).
+
+**Source.** SBA 7(a) FOIA, snapshot `asof-260331`; `data/raw/MANIFEST.json`. Reproducible:
+`analysis/geography/analyze_geography.py` (state_base_rates.csv, metro_vs_nonmetro.csv).
+Built via the cub `/cub-do` loop (job `geo-base-rates-001`, reviewer done @0.93).
+
+**Method/sample.** Same risk set + deterministic Aalen-Johansen estimator as
+`analysis/survival`; resolved-only rate = CHGOFF/(CHGOFF+PIF) per state; thin-cell flag n<100.
+
+**Strongest objection.** `projectstate` is *project location*, not the buyer's residence or the
+lending market; the rural/urban split is a **coarse hardcoded state-group proxy** (no CBSA
+crosswalk yet — Phase 5). State differences are **not** vintage- or industry-adjusted, so WI's
+low rate may reflect its sector mix (less GFC-exposed real-estate/finance lending) rather than
+geography per se — a covariate-adjusted (Cox/cloglog) state effect is the honest next step.
+This is an **all-7(a)** base rate, not acquisition-specific (see the acquisition-subset cut).
