@@ -1,0 +1,4 @@
+group,n_atrisk,n_resolved,censored_share,cif_chgoff_1yr,cif_chgoff_3yr,cif_chgoff_5yr
+acquisition,42994,12753,0.7034,0.0,0.0051,0.0189
+existing,212994,69556,0.6734,0.0006,0.0164,0.039
+startup_new,116503,32663,0.7196,0.0004,0.0202,0.0494
