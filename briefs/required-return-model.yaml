@@ -1,0 +1,24 @@
+goal: >
+  Build analysis/required-return/ — an explicit, fully assumption-driven buyer EQUITY-RETURN
+  model for an SBA-financed micro-acquisition that combines our EMPIRICAL default risk (the
+  charge-off cumulative incidence from analysis/survival) with stated deal-economics assumptions,
+  benchmarks the result against public equity, and stress-tests it. HONEST CEILING (must be
+  front-and-center): only the failure probability is empirical; every cash-flow/valuation input
+  is an assumption (no observed equity returns or SDE/multiples — BizBuySell calibration is a
+  later phase). This is a structured what-if, NOT a measured IRR. Pure deterministic arithmetic
+  (no data read required; no randomness) — fast and reproducible.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/required-return/base_case.csv && test -f analysis/required-return/sensitivity_oneway.csv && head -1 analysis/required-return/base_case.csv | grep -qi irr"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/required-return/required_return_model.py implements the model EXACTLY as specified in the MODEL SPEC below (deterministic; IRR via a root-finder e.g. numpy.irr-equivalent or scipy.optimize.brentq). No Monte Carlo needed — use the two-path (survive/fail) decomposition."
+  - "Outputs base_case.csv (assumptions + computed loan payment, conditional-survival equity IRR, p_fail(H) from the empirical CIF, expected MOIC, expected IRR, breakeven exit multiple) and sensitivity_oneway.csv (each key parameter at low/base/high -> conditional-survival IRR and expected IRR). Deterministic sort/order."
+  - "README.md states the model, ALL assumptions with their base values + sources, the hypothesis + disconfirming result (C5: the modeled return is mostly compensation for failure risk + leverage + illiquidity, NOT alpha), up front."
+  - "summary.md gives the headline numbers and a 'Strongest objections / ceilings' section stating prominently that only p_fail is empirical, that personal guarantees can make failure worse than -100% to equity, and that taxes/capex are omitted (optimistic)."
+  - "required_return_model.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes (byte-for-byte)."
+constraints:
+  - "Repo-relative paths only; absolute paths only in the runtime check command. The model needs no data file, but if you read the empirical CIF, resolve via analysis/_lib/paths.py."
+  - "Deterministic outputs; reproduce byte-for-byte across two runs (round floats to a fixed precision in CSVs)."
+  - "Module docstring with hypothesis + disconfirming result. Every assumption MUST have a named variable with a base value and a one-line comment citing its basis."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/required-return/* and the one SCRIPTS line."
+  - "MODEL SPEC (implement exactly): Work in SDE units (SDE0 = 1.0). Purchase price P = M_buy*SDE0 (base M_buy=3.0). Equity injection E = e*P (base e=0.10; SBA change-of-ownership min 10%). SBA loan L = P-E. Fully-amortizing annual debt service A = L*r/(1-(1+r)^(-T)) (base r=0.115, T=10). Manager market salary W = w*SDE0 (base w=0.5). SDE_t = SDE0*(1+g)^t (base g=0.03), t=1..H (hold horizon, base H=5). Levered free cash flow to equity FCFE_t = SDE_t - W - A (note: taxes/capex omitted = optimistic; flag it). Remaining loan balance after H yearly payments L_rem(H) = L*(1+r)^H - A*((1+r)^H - 1)/r. Terminal exit value TV = M_exit*SDE_H (base M_exit = M_buy, i.e. no multiple expansion). Net exit equity = TV - L_rem(H). SURVIVE-path equity IRR solves: -E + sum_{t=1..H} FCFE_t/(1+i)^t + (TV - L_rem(H))/(1+i)^H = 0. p_fail(H) = empirical charge-off cumulative incidence at horizon H — base from the all-7(a) survival finding (5yr CIF = 0.083; provide 10yr = 0.127 for H=10); FAILURE path = total equity loss (equity MOIC = 0). Expected MOIC = (1-p_fail)*MOIC_survive + p_fail*0, where MOIC_survive = (E + sum FCFE_t + (TV-L_rem))/E (undiscounted) — actually MOIC_survive = (sum FCFE_t + (TV - L_rem(H)))/E. Expected IRR = (Expected MOIC)^(1/H) - 1. Benchmark public-equity return = 0.09 (base); report the modeled expected IRR and conditional-survival IRR minus the benchmark = the risk premium, and discuss whether it is compensation vs alpha. Breakeven exit multiple = the M_exit making survive-IRR == benchmark. Sensitivity one-way over: M_buy (2.0/3.0/4.0), e (0.10/0.15/0.30), r (0.09/0.115/0.14), T (7/10/25), g (0.00/0.03/0.06), H (3/5/10), M_exit (M_buy-1/M_buy/M_buy+1), w (0.35/0.5/0.65), p_fail (acquisition-provisional 0.03 / base-by-H / GFC-vintage 0.22)."
+max_iterations: 4

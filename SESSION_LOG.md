@@ -58,3 +58,9 @@
   reframed to "crisis amplifier / conditionally confirmed" (sector predicts in downturn vintages,
   not calm years; vintage dominates); FINDINGS note added. Doc-only. ALL audit fixes (R1-R4, F1)
   now complete; cub metrics: 5/5 jobs passed.
+- **2026-06-22 — PHASE 2 — required-return model — via /cub-do (job required-return-001, done @0.92).**
+  Shipped `analysis/required-return/` (deterministic buyer equity-return model: empirical p_fail
+  × assumed deal economics; PME/size-premium benchmark; one-way sensitivity). Base: survive-IRR
+  ~62%, expected-IRR ~49%, breakeven exit 1.25× SDE — but framed as an optimistic CEILING:
+  assumptions dominate, the only empirical input (p_fail) barely moves it; C5 unresolvable without
+  calibration (Phase 5). Independently verified arithmetic + honest framing before merge.

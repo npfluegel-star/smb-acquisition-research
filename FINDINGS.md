@@ -235,3 +235,35 @@ that they are now *labeled* and *defined in one place*, not silently divergent.
 **Evidence tier.** [INFERRED] (reframing of an existing finding; underlying evidence [PRIMARY]+[INFERRED]).
 
 **Strongest objection.** This is a framing change, not new evidence; the additive vintage-adjustment that motivated it has no sector-by-vintage interaction term, so 'crisis amplifier' is descriptive — a fitted interaction model (Phase 1 Cox/cloglog) is the rigorous test.
+
+---
+
+## 2026-06-22 — Phase 2 required-return model: the levered buyer return is dominated by ASSUMPTIONS, not by the one empirical input; "compensation vs alpha" can't be settled from SBA data
+
+**Claim.** A transparent, deterministic buyer equity-return model — combining the *empirical*
+default risk (all-7(a) charge-off CIF: 5yr 8.3%) with stated deal-economics assumptions — gives,
+at base assumptions (3.0× SDE entry, 10% equity, 11.5% rate, 10-yr term, 0.5×SDE operator
+salary, 3% growth, 5-yr hold, no multiple expansion): **survive-IRR ~62%, expected-IRR ~49%**
+(failure = total equity loss), MOIC-if-survive ~8×, breakeven exit multiple ~1.25× SDE. **The
+headline is NOT that number** — it is that the result is dominated by *assumptions we cannot
+measure* (exit multiple, entry multiple, SDE growth, horizon, operator salary each move expected
+IRR by ~20–30pp), while **the only empirical input, p_fail, barely moves it (~6pp from 3%→22%)**.
+The model is an optimistic **ceiling** (omits taxes/capex; treats failure as only −100% despite
+SBA personal guarantees; uses seller-marketed multiples; no illiquidity/key-person premium).
+
+**Evidence tier.** `[INFERRED]` (a labeled model) built on one `[PRIMARY]`/`[INFERRED]` input
+(the survival CIF). **Not a measured or expected return.**
+
+**Source / method.** `analysis/required-return/required_return_model.py` (base_case.csv,
+sensitivity_oneway.csv; deterministic, reproduces byte-for-byte). Built via `/cub-do` job
+`required-return-001` (reviewer done @0.92; arithmetic independently checked). Method spec +
+all assumptions in that folder's README; benchmark = 9% public equity. *[VERIFIED] Kaplan-Schoar
+2005 (PME); Asness et al. 2018 (size/quality) — see lit/pe-returns-methodology.md.*
+
+**Strongest objection / honest ceiling.** Claim **C5 (compensation vs alpha) is DISCONFIRMED in
+the raw arithmetic** (expected IRR 49% ≫ 9% benchmark) — but that apparent alpha is almost
+entirely an artifact of the optimistic omissions (taxes/capex ≈ −10–20pp; no illiquidity premium
+≈ −3–5pp; rosy multiples/growth). The honest conclusion is that **C5 cannot be resolved without
+calibrated multiples, tax rates, and an SDE time series** — none of which the SBA file contains.
+That calibration (BizBuySell + tax/capex modeling) is Phase 5; until then the level is a ceiling,
+not an estimate. Also: p_fail is all-7(a), not acquisition-specific.
