@@ -21,6 +21,7 @@ SCRIPTS=(
   "analysis/sector-vintage/fit_sector_vintage.py"
   "analysis/rdd-guarantee/fit_rdd.py"
   "analysis/predictive/fit_predictive.py"
+  "analysis/program-504/analyze_504.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }
