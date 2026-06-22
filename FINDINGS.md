@@ -75,3 +75,37 @@ loan-level covariates and any sector×vintage interaction, which the crisis-conc
 stability shows is large). Dollar-weighted loss ≠ lender economics (ignores the SBA guarantee
 split, recovery timing, fees; `grosschargeoffamount` includes accrued interest). Selection,
 charge-off≠closure, and use-of-proceeds caveats carry over from the prior finding.
+
+---
+
+## 2026-06-22 — Survival view: charge-offs hit early (median 51 months); censoring-correct lifetime charge-off is 13.5% (FY2000–15), slightly below the resolved-only 14.4%; vintage & sector orderings hold
+
+**Claim.** Using true event dates and treating still-open loans as right-censored (competing
+risks, charge-off vs paid-in-full): (a) **charge-offs occur earlier than payoffs** — median 51
+months to charge-off (IQR 35–75) vs 70 to payoff — and the charge-off cumulative incidence
+plateaus by ~year 8. (b) **Pooled FY2000–2015 lifetime charge-off incidence is 13.5%** (8.3% by
+5yr, 12.7% by 10yr) — close to and **slightly below** the resolved-only point estimate of
+14.4%, because resolved-only drops still-current survivors and thereby modestly *overstates*
+charge-off. (c) The **vintage effect** is stark in incidence terms: GFC-cohort (FY2005–09) 10-yr
+charge-off CIF is **21.6%** vs ~5–7% for calm cohorts. (d) The **sector ordering survives**
+censoring correction: Real Estate 16.9% / Finance 15.4% / Information 15.7% (high) vs Health
+Care 6.7% / Agriculture 5.8% (low), 10-yr CIF.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA event-level data) + `[INFERRED]` (our computation).
+
+**Source.** SBA 7(a) FOIA, snapshot `asof-260331`, https://data.sba.gov/dataset/7-a-504-foia ;
+`data/raw/MANIFEST.json`, parquet `data/parquet/MANIFEST_parquet.json`.
+
+**Method/sample.** Nonparametric cause-specific cumulative incidence (Aalen-Johansen) on the
+risk set (PIF + CHGOFF + CENSORED; never/partly-funded dropped); duration = approval→terminal
+date (`%m/%d/%Y`). Deterministic numpy estimator **cross-checked against
+`lifelines.AalenJohansenFitter`** (sector 62: 0.0758 = 0.0758). Reproducible:
+`analysis/survival/km_competing_risks.py` (+ 3 CSVs + figure + summary). *[VERIFIED] Kaplan &
+Meier 1958; Fine & Gray 1999; see docs/METHODS.md.*
+
+**Strongest objection.** Aalen-Johansen assumes non-informative censoring within the cut, but
+boom- vs bust-era `CURR` loans differ (mitigated by vintage stratification; covariate models
+next). 10-yr CIF right-truncates lifetime charge-off for long-term real-estate-secured loans.
+t=0 is approval, not disbursement (`firstdisbursementdate` often missing). Selection and
+charge-off≠closure ceilings persist — the Wisconsin entity-resolution phase (C4) is what
+actually tests the proxy.

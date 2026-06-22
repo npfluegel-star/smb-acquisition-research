@@ -1,0 +1,25 @@
+naics2,sector,n_atrisk,cif_chgoff_5yr,cif_chgoff_10yr
+92,Public Admin,154,0.1558,0.1883
+53,Real Estate,18263,0.122,0.1685
+51,Information,13495,0.1129,0.1568
+52,Finance & Insurance,13360,0.1135,0.154
+42,Wholesale,50407,0.105,0.1539
+45,Retail,43208,0.1024,0.1515
+23,Construction,81131,0.0998,0.1472
+48,Transportation,30563,0.1092,0.1465
+44,Retail,104050,0.092,0.1436
+56,Admin/Support,42893,0.0956,0.1378
+49,Transportation,2950,0.0956,0.1369
+71,Arts/Rec,18910,0.0812,0.1271
+81,Other Services,84859,0.081,0.1259
+72,Accommodation & Food,103971,0.0732,0.1241
+61,Educational Svcs,10147,0.0844,0.1236
+31,Manufacturing,14918,0.0795,0.1214
+54,Professional/Sci/Tech,85092,0.0851,0.1207
+32,Manufacturing,18958,0.0652,0.1131
+22,Utilities,707,0.0778,0.1075
+33,Manufacturing,38772,0.0612,0.1005
+55,Mgmt of Companies,278,0.0504,0.0863
+21,Mining/Oil&Gas,1968,0.0467,0.0711
+62,Health Care,69086,0.0372,0.0667
+11,Agriculture,9213,0.0254,0.058

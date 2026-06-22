@@ -23,3 +23,9 @@
   Rebuilt venv on **Python 3.11** (3.14 lacked wheels) with lifelines/statsmodels/pyfixest/
   pyarrow; added `to_parquet.py` → analysis-ready parquet with survival event/time fields
   (PIF 1.17M, CHGOFF 143K, CENSORED 372K, DROP 262K). `CLAUDE.md` backlog → phased roadmap.
+- **2026-06-22 — PHASE 1 (start) — ANALYSIS survival (KM + competing risks).** Shipped
+  `analysis/survival/` (deterministic CIF estimator cross-checked vs lifelines Aalen-Johansen).
+  Findings: charge-offs hit early (median 51 mo vs 70 for payoff); censoring-correct lifetime
+  charge-off 13.5% (FY2000–15) just below resolved-only 14.4% (validates prior method); GFC
+  cohort 10-yr CIF 21.6% vs ~5–7% calm; sector ordering (RE/Finance high, Health/Ag low) holds.
+  Logged in `FINDINGS.md`.
