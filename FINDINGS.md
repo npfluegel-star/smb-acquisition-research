@@ -41,3 +41,37 @@ industry signal is partly GFC-vintage composition; a clean industry estimate nee
 controls. (4) *Use of proceeds unseparated* — acquisition vs startup vs working capital are
 mixed (`businessage` only collected from FY2018), so this is not yet an *acquisition*-risk
 estimate.
+
+---
+
+## 2026-06-22 — Loan vintage dominates industry ~12×; the industry ranking is a crisis phenomenon; and frequency ≠ severity (Real Estate flips)
+
+**Claim.** On the same 7(a) resolved FY2000–2015 universe (N=800,105): (a) **Loan vintage
+explains ~12× as much loan-level charge-off variance as 2-digit sector** (eta²: year 0.0691
+vs sector 0.0057). (b) The sector charge-off **ranking is not stable across vintages** — it is
+strongly imposed in GFC-era cohorts (Spearman ρ≈0.85–0.92 for 2004–2009) but weak/negative in
+calm years (ρ −0.22 to 0.25 in 2000–01, 2013, 2015); median ρ=0.45. Industry mainly
+differentiates sectors when a downturn hits. (c) **Frequency ≠ severity:** ranking sectors by
+*dollar-weighted* loss reshuffles them — **Retail (45) is worst** (10.2% of dollars lost; its
+failed loans are nearly as large as its successful ones, size ratio 0.90), while **Real Estate
+(53)**, which has the *highest count default rate (18.8%)*, has one of the *lowest*
+dollar-weighted losses (5.6%) — not from collateral (median loss-given-charge-off is the
+highest, 0.90) but because **the RE loans that fail are small** (median charged-off $35K vs
+paid-in-full $75K, ratio 0.47). Health Care is safest on every lens.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA loan-level data) + `[INFERRED]` (our computation).
+
+**Source.** As above — SBA 7(a)/504 FOIA, snapshot `asof-260331`,
+https://data.sba.gov/dataset/7-a-504-foia ; `data/raw/MANIFEST.json`.
+
+**Method/sample.** eta² variance decomposition for the binary charge-off outcome by year vs
+sector; vintage-adjusted sector effect `Σ_y n_sy(rate_sy−rate_y)/Σ_y n_sy`; Spearman of
+yearly vs pooled sector rankings; dollar-weighted charge-off `Σchargeoff$/Σapproval$` and
+**median** loss-given-charge-off (mean is outlier-distorted — one retail record had charge-off
+≈9,109× approval). Reproducible: `analysis/vintage-vs-industry/analyze.py` (+ 3 CSVs, summary).
+
+**Strongest objection.** eta² is descriptive (bounds how much sector *alone* explains; ignores
+loan-level covariates and any sector×vintage interaction, which the crisis-concentrated rank
+stability shows is large). Dollar-weighted loss ≠ lender economics (ignores the SBA guarantee
+split, recovery timing, fees; `grosschargeoffamount` includes accrued interest). Selection,
+charge-off≠closure, and use-of-proceeds caveats carry over from the prior finding.

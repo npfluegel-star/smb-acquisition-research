@@ -2,15 +2,25 @@
 
 > Questions raised by the work so far. Promote to an ANALYSIS/LITREVIEW/INGEST session when picked up.
 
-## High priority (directly extend the first finding)
-1. **Disentangle industry from vintage.** Charge-off rate by NAICS *within* approval-year
-   (or with vintage fixed effects), so the ~2.3× industry spread isn't confounded by GFC
-   composition. Does Health Care stay safe and Real Estate stay risky after controlling for year?
+## Addressed
+1. ~~**Disentangle industry from vintage.**~~ DONE 2026-06-22 — `analysis/vintage-vs-industry/`.
+   Vintage explains ~12× the variance of sector; the sector ranking is stable only in GFC
+   vintages and weak in calm years. *Follow-up:* estimate the sector×vintage interaction
+   explicitly (the additive adjustment is insufficient).
+3. ~~**Severity, not just frequency.**~~ DONE 2026-06-22 — same folder. Dollar-weighted loss
+   reshuffles sectors (Retail worst; Real Estate high-frequency but low $-loss). *Follow-ups
+   below.*
+
+## High priority
 2. **Acquisition-only subset.** `businessage` (from FY2018) flags "Change of Ownership" —
    isolate acquisition loans vs startups vs existing firms. But FY2018+ is heavily censored;
    what is the earliest defensible acquisition-vs-startup charge-off comparison?
-3. **Severity, not just frequency.** Bring in `grosschargeoffamount` / `grossapproval` to get
-   loss-given-default and dollar-weighted charge-off, not just count-based rates.
+2b. **Why do small Real Estate loans fail and large ones survive?** The RE size-gap (failed
+   $35K vs PIF $75K) is the largest of any sector — is this a within-RE subindustry mix
+   (e.g. lessors vs agents/brokers), a collateral/term effect, or a vintage artifact?
+3b. **Lender economics, not gross charge-off.** Re-do severity net of the SBA guarantee split
+   (`sbaguaranteedapproval`), and separate accrued-interest from principal in
+   `grosschargeoffamount` (a few records exceed 100% of approval).
 
 ## Medium priority
 4. **Geography cut.** Charge-off by `projectstate` / county; does the thin-market vs metro

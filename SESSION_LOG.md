@@ -10,3 +10,9 @@
   Finding: overall 14.4%; industry spread ~2.3× (Health Care 8% ↔ Real Estate 19%);
   restaurants average (15%), not the death trap; mortgage/RE brokers worst (39%/29%);
   loan vintage (~1%→31.6% GFC) dominates industry. Logged in `FINDINGS.md`.
+- **2026-06-22 — ANALYSIS — industry vs vintage + severity (OPEN_Q #1, #3).** Shipped
+  `analysis/vintage-vs-industry/` (script + 3 CSVs + summary). Findings: vintage explains
+  ~12× the loan-level charge-off variance of sector (eta² 0.069 vs 0.006); the sector ranking
+  is stable only in GFC vintages (Spearman ρ≈0.9 for 2004–09) and weak/negative in calm years;
+  dollar-weighted loss reshuffles sectors (Retail worst at 10.2%; Real Estate highest count
+  rate but lowest $-loss because failed RE loans are small, $35K vs $75K). Logged in `FINDINGS.md`.
