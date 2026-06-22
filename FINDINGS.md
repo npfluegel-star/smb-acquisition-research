@@ -137,3 +137,37 @@ crosswalk yet — Phase 5). State differences are **not** vintage- or industry-a
 low rate may reflect its sector mix (less GFC-exposed real-estate/finance lending) rather than
 geography per se — a covariate-adjusted (Cox/cloglog) state effect is the honest next step.
 This is an **all-7(a)** base rate, not acquisition-specific (see the acquisition-subset cut).
+
+---
+
+## 2026-06-22 — SCOPE CORRECTION + acquisition cut: acquisitions ("change of ownership") charge off LESS than startups/existing — but FY2018+ only and ~70% censored (provisional)
+
+**Scope correction (applies to ALL earlier findings):** the use-of-proceeds flag that
+identifies an acquisition (`businessage = 'Change of Ownership'`) exists **only from FY2018**;
+pre-2018 `businessage` is firm-age buckets, not use-of-proceeds. Therefore every earlier finding
+on FY2000–2015 cohorts is an **all-7(a) base rate** (acquisition + startup + working-capital
+mixed), NOT acquisition-specific. The wedge's acquisition angle is established here (provisionally)
+and, definitively, only by the Wisconsin entity-resolution phase (C4).
+
+**Claim.** Among FY2018+ 7(a) loans, charge-off cumulative incidence (Aalen-Johansen,
+censoring-aware) is **lowest for acquisitions** at every horizon: 3-yr CIF **acquisition 0.5%**
+vs **existing 1.6%** vs **startup/new 2.0%** (5-yr: 1.9% / 3.9% / 4.9%). The most-mature cohort
+(FY2018, 32% censored) shows acquisitions ~0.9% at 3yr, ~half the existing rate. Directionally
+**supports** the hypothesis that buying a going concern is safer than a startup.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our computation).
+
+**Source.** SBA 7(a) FOIA `asof-260331`; reproducible `analysis/acquisition-subset/analyze_acquisition.py`
+(acquisition_vs_other_cif.csv, by_cohort_year.csv). Built via `/cub-do` job `acq-subset-001`
+(reviewer done @0.97).
+
+**Method/sample.** Groups by `businessage` (acquisition='Change of Ownership'; existing;
+startup_new); FY2018+ risk set; same deterministic Aalen-Johansen estimator as
+`analysis/survival`. Censored share reported per group.
+
+**Strongest objection.** **~70% censoring** — these cohorts are young; a 0.5% 3-yr acquisition
+CIF could climb materially as loans season, and the ranking could narrow. Numbers are
+**provisional**, not lifetime. Also: post-2018 is a single (calm, pre/post-COVID) macro regime,
+so this says nothing about acquisition performance through a downturn; selection and
+charge-off≠closure ceilings persist; acquisitions may self-select better borrowers/collateral
+(the lower rate may be borrower quality, not the acquisition structure).

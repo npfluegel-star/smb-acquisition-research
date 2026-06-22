@@ -41,3 +41,8 @@
   (done @0.93) → advance-target merge. Shipped `analysis/geography/` (state + metro/nonmetro
   charge-off base rates). Finding: WI 10yr CIF 8.1% vs ~12.7% national, below Midwest peers
   (IL 16.3%); rural<urban (composition artifact). Validated the cub worktree+SMB_DATA_DIR loop.
+- **2026-06-22 — R2 acquisition-only cut — via /cub-do (job acq-subset-001, reviewer done @0.97).**
+  Shipped `analysis/acquisition-subset/`. Scope correction: acquisition flag ('Change of
+  Ownership') is FY2018+ only → prior FY2000-2015 findings are all-7(a). Finding: acquisitions
+  charge off less than existing/startup at every horizon (3yr CIF 0.5% vs 1.6% vs 2.0%) but
+  ~70% censored → provisional. Merged to main; OPEN_Q #2 closed.

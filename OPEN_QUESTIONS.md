@@ -11,10 +11,11 @@
    reshuffles sectors (Retail worst; Real Estate high-frequency but low $-loss). *Follow-ups
    below.*
 
-## High priority
-2. **Acquisition-only subset.** `businessage` (from FY2018) flags "Change of Ownership" —
-   isolate acquisition loans vs startups vs existing firms. But FY2018+ is heavily censored;
-   what is the earliest defensible acquisition-vs-startup charge-off comparison?
+## Addressed (cont.)
+2. ~~**Acquisition-only subset.**~~ DONE 2026-06-22 — `analysis/acquisition-subset/` (via /cub-do).
+   Acquisition flag is FY2018+ only; acquisitions charge off less than existing/startup (3yr CIF
+   0.5/1.6/2.0%) but ~70% censored → provisional. *Follow-up:* re-run as cohorts mature; the WI
+   lab (C4) is the definitive acquisition validation.
 2b. **Why do small Real Estate loans fail and large ones survive?** The RE size-gap (failed
    $35K vs PIF $75K) is the largest of any sector — is this a within-RE subindustry mix
    (e.g. lessors vs agents/brokers), a collateral/term effect, or a vintage artifact?

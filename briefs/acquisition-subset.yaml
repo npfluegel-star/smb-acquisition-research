@@ -1,0 +1,24 @@
+goal: >
+  Add a reproducible analysis at analysis/acquisition-subset/ that isolates SBA 7(a)
+  ACQUISITION loans (businessage = 'Change of Ownership', which exists only FY2018+) and
+  compares their loan-outcome survival to other use-of-proceeds groups ('Existing or more
+  than 2 years old'; the startup/new-business group: 'Startup, Loan Funds will Open Business'
+  + 'New Business or 2 years or less'). Because these cohorts are young and heavily
+  right-censored, use the censoring-aware Aalen-Johansen cumulative-incidence estimator
+  (reuse the deterministic numpy pattern from analysis/survival/km_competing_risks.py); report
+  the censored share per group; and explicitly establish that the acquisition flag is FY2018+
+  only (so the FY2000-2015 national findings are all-7(a), not acquisition-specific).
+  Resolve data via analysis/_lib/paths.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/acquisition-subset/acquisition_vs_other_cif.csv && test -f analysis/acquisition-subset/by_cohort_year.csv && grep -qi acquisition analysis/acquisition-subset/acquisition_vs_other_cif.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/acquisition-subset/analyze_acquisition.py computes, for FY2018+ 7(a) loans grouped by use-of-proceeds (acquisition = 'Change of Ownership'; existing; startup/new), the n at risk, resolved count, CENSORED SHARE, and charge-off cumulative incidence at 1yr/3yr/5yr (Aalen-Johansen)."
+  - "Output acquisition_vs_other_cif.csv (one row per group, including an acquisition row; deterministic sort) and by_cohort_year.csv (acquisition group by approval FY: n, resolved, censored_share, cif_3yr)."
+  - "README.md states hypothesis + disconfirming result up front; summary.md narrates results + objections, prominently flagging the heavy censoring (acquisition lifetime rates are provisional) and that pre-FY2018 cohorts cannot be classified by use-of-proceeds."
+  - "analyze_acquisition.py is added to the SCRIPTS array in analysis/verify_determinism.sh and the guard passes (outputs reproduce byte-for-byte)."
+constraints:
+  - "Repo-relative paths only in committed code — never absolute paths (resolve data via analysis/_lib/paths.py). Absolute paths only in the runtime check command/env."
+  - "Deterministic outputs: explicit ORDER BY / sort with tiebreakers; reproduce byte-for-byte across two runs."
+  - "Module docstring with hypothesis + disconfirming result; duckdb for data access (read_parquet); csv output consistent with analysis/survival/km_competing_risks.py."
+  - "Do NOT modify other analysis folders or their committed outputs; only add analysis/acquisition-subset/* and the one-line SCRIPTS addition in analysis/verify_determinism.sh."
+max_iterations: 4
