@@ -1,0 +1,24 @@
+goal: >
+  Add a reproducible analysis at analysis/severity/ that recomputes SBA 7(a) charge-off dollar
+  severity DECOMPOSED by who bears the loss, using the SBA guarantee split. The prior
+  vintage-vs-industry "dollar_wtd_chargeoff" is GROSS and conflates lender-borne and
+  taxpayer-borne loss. Using sba_guar_amt (sbaguaranteedapproval) and approval_amt
+  (grossapproval), define guarantee fraction g = sba_guar_amt/approval_amt per loan, and split
+  the gross charge-off dollars (chargeoff_amt = grosschargeoffamount) into taxpayer-borne
+  (g * chargeoff_amt) and lender-borne ((1-g) * chargeoff_amt). Report dollar-weighted
+  charge-off (gross, lender, taxpayer) by 2-digit NAICS for the FY2000-2015 resolved 7(a) set,
+  plus the guarantee-fraction distribution over time (it changed with policy, e.g. the Recovery
+  Act bump). Resolve data via analysis/_lib/paths.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/severity/severity_by_sector_net.csv && test -f analysis/severity/guarantee_fraction_by_era.csv && head -1 analysis/severity/severity_by_sector_net.csv | grep -qi lender"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/severity/analyze_severity.py computes, for the FY2000-2015 resolved 7(a) set (status PIF/CHGOFF), by 2-digit NAICS: dollar_wtd_chargeoff_gross = sum(chargeoff_amt)/sum(approval_amt); dollar_wtd_chargeoff_lender = sum((1-g)*chargeoff_amt)/sum(approval_amt); dollar_wtd_chargeoff_taxpayer = sum(g*chargeoff_amt)/sum(approval_amt); and mean_guarantee_frac. g = sba_guar_amt/approval_amt clamped to [0,1]; skip rows with null/zero approval_amt."
+  - "severity_by_sector_net.csv (one row per 2-digit NAICS incl. sector label; deterministic sort) and guarantee_fraction_by_era.csv (guarantee fraction stats by approval-FY or FY-bucket)."
+  - "README.md states hypothesis + disconfirming result up front; summary.md reconciles vs the prior GROSS dollar-weighted figures (Retail ~10.2%, Real Estate ~5.6%) and shows how the lender-borne share changes the picture; objections section notes the approximation (guarantee % applied to charged-off balance; no recovery data) and that BUYER equity loss is unobserved."
+  - "analyze_severity.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs: explicit ORDER BY / sort with tiebreakers; reproduce byte-for-byte."
+  - "Module docstring with hypothesis + disconfirming result; duckdb read_parquet; csv output like existing analyses."
+  - "Do NOT modify other analysis folders or their committed outputs; only add analysis/severity/* and the one-line SCRIPTS addition."
+max_iterations: 4

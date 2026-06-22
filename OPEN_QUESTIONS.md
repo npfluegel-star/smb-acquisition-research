@@ -19,9 +19,10 @@
 2b. **Why do small Real Estate loans fail and large ones survive?** The RE size-gap (failed
    $35K vs PIF $75K) is the largest of any sector — is this a within-RE subindustry mix
    (e.g. lessors vs agents/brokers), a collateral/term effect, or a vintage artifact?
-3b. **Lender economics, not gross charge-off.** Re-do severity net of the SBA guarantee split
-   (`sbaguaranteedapproval`), and separate accrued-interest from principal in
-   `grosschargeoffamount` (a few records exceed 100% of approval).
+3b. ~~**Lender economics, not gross charge-off.**~~ DONE 2026-06-22 — `analysis/severity/`
+   (via /cub-do). Lender bears ~⅓, taxpayer ~⅔; guarantee flat across sectors (no re-ordering).
+   *Follow-up:* recovery data + outstanding-balance-at-default would sharpen realized net loss;
+   accrued-interest vs principal split still open.
 
 ## Addressed (cont.)
 4. ~~**Geography cut.**~~ DONE 2026-06-22 — `analysis/geography/` (via /cub-do). WI 10yr CIF

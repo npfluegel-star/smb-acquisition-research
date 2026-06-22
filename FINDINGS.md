@@ -171,3 +171,33 @@ CIF could climb materially as loans season, and the ranking could narrow. Number
 so this says nothing about acquisition performance through a downturn; selection and
 charge-off≠closure ceilings persist; acquisitions may self-select better borrowers/collateral
 (the lower rate may be borrower quality, not the acquisition structure).
+
+---
+
+## 2026-06-22 — Guarantee-net severity: lender bears only ~⅓ of charge-off dollars (taxpayer ~⅔), and the guarantee does NOT re-order sectors
+
+**Claim.** Decomposing gross dollar-weighted charge-off via the SBA guarantee split (FY2000–2015
+resolved 7(a), by 2-digit NAICS): the lender bears only **~⅓** of charged-off dollars and the
+**taxpayer (SBA guarantee) ~⅔**. E.g. Retail-45 gross 10.2% → **lender 3.1% / taxpayer 7.1%**;
+Real Estate-53 5.6% → 1.9% / 3.7%; Health Care-62 4.4% → 1.2% / 3.2%. Because the mean guarantee
+fraction is **roughly flat across sectors (0.58–0.70)**, the lender-borne sector ranking is
+**nearly identical to the gross ranking** — the guarantee compresses every sector ~proportionally
+rather than re-ordering them (the stated disconfirming result *holds*). The guarantee fraction is
+policy-driven over time: ~0.70 (FY2000–02), dipping to ~0.59 (FY2006–07 SBA-Express boom),
+rebounding to ~0.70 (FY2009–10 Recovery Act 90% guarantees), ~0.63 (FY2011–15).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our computation).
+
+**Source.** SBA 7(a) FOIA `asof-260331`; reproducible `analysis/severity/analyze_severity.py`
+(severity_by_sector_net.csv, guarantee_fraction_by_era.csv). Built via `/cub-do` job
+`severity-net-001` (reviewer done @0.97; arithmetic verified gross ≈ lender + taxpayer).
+
+**Method/sample.** g = sba_guar_amt/approval_amt clamped [0,1]; taxpayer = Σ g·chargeoff_amt /
+Σ approval_amt, lender = Σ (1−g)·chargeoff_amt / Σ approval_amt; FY2000–2015, status PIF/CHGOFF.
+
+**Strongest objection.** **Approximation** — applies the approval-time guarantee % to the
+charged-off balance (the true purchase is the guaranteed share of the *outstanding* balance at
+default) and ignores **recoveries** (no recovery data → overstates realized net loss for both
+parties). Most importantly, this is **lender/taxpayer economics, NOT the buyer's**: the
+acquirer's equity loss on a failed deal is entirely unobserved in SBA data — the required-return
+model (Phase 2) must supply that from assumptions, not from this table.

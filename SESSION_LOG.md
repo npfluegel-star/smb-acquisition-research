@@ -46,3 +46,7 @@
   Ownership') is FY2018+ only → prior FY2000-2015 findings are all-7(a). Finding: acquisitions
   charge off less than existing/startup at every horizon (3yr CIF 0.5% vs 1.6% vs 2.0%) but
   ~70% censored → provisional. Merged to main; OPEN_Q #2 closed.
+- **2026-06-22 — R4 guarantee-net severity — via /cub-do (job severity-net-001, done @0.97).**
+  Shipped `analysis/severity/`. Lender bears ~⅓ of charge-off dollars, taxpayer ~⅔
+  (Retail-45 gross 10.2% → lender 3.1% / taxpayer 7.1%). Guarantee ~flat across sectors → does
+  NOT re-order them; policy-driven over time (Recovery Act bump). Opens Phase 2; OPEN_Q #3b closed.
