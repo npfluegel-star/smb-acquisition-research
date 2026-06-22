@@ -225,3 +225,13 @@ Built via `/cub-do` job `cohort-reconcile-001` (reviewer done @0.93). See the pe
 **Strongest objection.** Choosing all-resolved as "canonical" is a convention; for sector-level
 work the valid-NAICS subset is the right denominator, so both numbers remain in use — the fix is
 that they are now *labeled* and *defined in one place*, not silently divergent.
+
+---
+
+## 2026-06-22 — Claim C1 reframed to "crisis amplifier" (conditionally confirmed)
+
+**Claim.** C1 in THESIS.md is reframed: sector is not a stable across-the-board survival predictor but a **crisis amplifier**. Evidence (from analysis/vintage-vs-industry): loan vintage explains ~12x the loan-level charge-off variance of sector (eta-squared 0.069 vs 0.006); the sector ranking is stable only in GFC-era vintages (Spearman rho ~0.85-0.92 for 2004-2009) and weak/negative in calm years (median rho 0.45). So sector matters mainly when a downturn hits.
+
+**Evidence tier.** [INFERRED] (reframing of an existing finding; underlying evidence [PRIMARY]+[INFERRED]).
+
+**Strongest objection.** This is a framing change, not new evidence; the additive vintage-adjustment that motivated it has no sector-by-vintage interaction term, so 'crisis amplifier' is descriptive — a fitted interaction model (Phase 1 Cox/cloglog) is the rigorous test.

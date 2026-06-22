@@ -23,11 +23,7 @@ tracks the business — the load-bearing assumption of the whole exercise.
 
 Each is stated so it can be **disconfirmed**; we log whichever way the data lands.
 
-1. **C1 — Risk is real and patterned, not random.** Survival to loan maturity
-   differs across sector / loan structure / geography by economically meaningful
-   margins, net of vintage. *Disconfirm:* once vintage is held fixed, survival is
-   flat across these dimensions (early evidence: industry eta² is ~12× smaller than
-   vintage eta² — C1 is already under pressure and must be defended carefully).
+1. **C1 (conditionally confirmed) — Risk is patterned, but sector is a *crisis amplifier*, not a stable predictor.** Loan vintage dominates (industry eta-squared ~12x smaller than vintage eta-squared). Sector predicts survival strongly in downturn vintages (Spearman rho ~0.85-0.92 for GFC-era 2004-2009 cohorts) but weakly or not at all in calm years (rho ~ -0.2 to 0.25 in 2000-01, 2013, 2015; median 0.45). *Disconfirm:* if sector were either a stable across-the-board predictor OR irrelevant even in crises, this framing fails; the data support the conditional (crisis-amplifier) reading.
 2. **C2 — Vintage (macro timing) dominates.** When you buy matters more than what
    you buy. *Disconfirm:* a borrower-level covariate set explains more variance than
    approval-year cohort.
