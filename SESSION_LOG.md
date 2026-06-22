@@ -54,3 +54,7 @@
   Added `analysis/_lib/cohort.py` (+ cohort_check.py) imported by both chargeoff/vintage scripts;
   output-preserving (CSVs byte-identical, independently verified). Canonical overall = 14.4%
   (N=815,101); 14.6% = valid-NAICS subset. Per-folder RECONCILIATION.md.
+- **2026-06-22 — R1 reframe C1 — via /cub-do (job reframe-c1-001, done @0.95).** THESIS.md C1
+  reframed to "crisis amplifier / conditionally confirmed" (sector predicts in downturn vintages,
+  not calm years; vintage dominates); FINDINGS note added. Doc-only. ALL audit fixes (R1-R4, F1)
+  now complete; cub metrics: 5/5 jobs passed.

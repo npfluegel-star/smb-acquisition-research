@@ -1,0 +1,18 @@
+goal: >
+  Reframe falsifiable claim C1 in THESIS.md from an unconditional "risk is patterned" claim to
+  the CONDITIONALLY-CONFIRMED reading the data actually support: sector is a CRISIS AMPLIFIER,
+  not a stable predictor (it predicts survival strongly in downturn vintages but weakly/not at
+  all in calm years; loan vintage dominates). Add a short note to FINDINGS.md recording the
+  reframe. Pure documentation edit — change NO numbers and NO other claims; do not touch any code
+  or analysis output.
+check_command: "grep -q 'crisis amplifier' THESIS.md && grep -qi 'conditionally confirmed' THESIS.md && grep -q 'crisis amplifier' FINDINGS.md"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "In THESIS.md, the C1 bullet is replaced with this exact reframed text (preserving the numbered-list format): '1. **C1 (conditionally confirmed) — Risk is patterned, but sector is a *crisis amplifier*, not a stable predictor.** Loan vintage dominates (industry eta-squared ~12x smaller than vintage eta-squared). Sector predicts survival strongly in downturn vintages (Spearman rho ~0.85-0.92 for GFC-era 2004-2009 cohorts) but weakly or not at all in calm years (rho ~ -0.2 to 0.25 in 2000-01, 2013, 2015; median 0.45). *Disconfirm:* if sector were either a stable across-the-board predictor OR irrelevant even in crises, this framing fails; the data support the conditional (crisis-amplifier) reading.'"
+  - "FINDINGS.md gains a short dated note (2026-06-22) recording that C1 was reframed to 'crisis amplifier / conditionally confirmed', citing the vintage-vs-industry evidence (eta-squared 12x; Spearman crisis-vs-calm). Evidence tier [INFERRED]."
+  - "No other content in THESIS.md or FINDINGS.md is altered; no analysis code or CSV is touched."
+constraints:
+  - "Documentation-only edit. Do NOT modify any file under analysis/, data/, or any script."
+  - "Change no numeric results; only the C1 framing + the FINDINGS note."
+  - "Repo-relative; no absolute paths."
+max_iterations: 3
