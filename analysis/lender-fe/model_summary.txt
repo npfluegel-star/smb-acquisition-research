@@ -1,0 +1,33 @@
+========================================================================
+SBA 7(a) Loan-Level Charge-Off Regressions — Lender FE Robustness
+========================================================================
+
+DATA
+  N observations (loans):       800,080
+  N lenders (clusters):           3,925
+  WI loans total:                19,810
+  WI loans at multi-state lenders:  17,992
+  (M2 WI effect identified from these 17,992 loans)
+
+MODELS
+  M1: chgoff ~ wi + C(naics2) + log_approval + C(term_bucket)
+              + C(collateral) + C(revolver) | fy
+      SEs: CRV1 clustered by lender. Lender FE: NO.
+
+  M2: same formula | fy + lender
+      SEs: CRV1 clustered by lender. Lender FE: YES (absorbed).
+
+HEADLINE RESULTS
+
+  1. Wisconsin advantage:
+     M1 (no lender FE):  coef=-0.038735  SE=0.010190  t=-3.801  p=0.0001
+     => WI SURVIVES lender clustering (p<0.05, negative (lower charge-off)).
+     M2 (+ lender FE):   coef=-0.015493  SE=0.010953  t=-1.414  p=0.1572
+     => WI is NOT significant after lender FE (p>=0.05).
+        WI advantage is consistent with a lender-composition effect.
+
+  2. NAICS2 sector coef spread (ref=62 Health Care -> coef=0):
+     M1: min=-0.018773  max=0.079558  range=0.098331
+     M2: min=0.000000  max=0.080116  range=0.080116
+     M1: 20/23 sectors significant (p<0.05).
+     M2: 20/23 sectors significant (p<0.05).
