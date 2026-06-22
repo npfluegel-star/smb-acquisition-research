@@ -20,5 +20,9 @@ data/.env
 cub.db
 cub.env
 
+# WI entity-resolution scrape I/O (borrower names + fetched status; regenerable). Commit only
+# the scripts + the aggregate validation result, not the per-borrower lists.
+data/raw/wi/
+
 # OS
 .DS_Store
