@@ -29,3 +29,6 @@ data/raw/wi/
 
 # Macro layer pulls (FHFA HPI etc.) — regenerable; gitignored
 data/raw/macro/
+
+data/raw/ppp/
+data/raw/registries/

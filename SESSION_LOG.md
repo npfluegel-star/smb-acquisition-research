@@ -129,3 +129,10 @@
   natural experiment], EIDL; (C) multi-state free SoS registries + USASpending -> C4 at scale
   (beyond WI/N=9); (D) BizBuySell/DealStats/Search-Fund -> calibrate the required-return model (C5).
   Zero-dependency next moves: FHFA-HPI macro merge + the 504 analysis.
+- **2026-06-22 — 4 LAYERS IN PARALLEL (macro-HPI + 504 done; PPP + registries verified).** macro-HPI:
+  house-price shock strongly predicts charge-off LEVELS (coef -0.149) but the absorption test was
+  under-specified (crosscheck withdrew the 'not house-price driven' claim; macro-vs-underwriting
+  OPEN). 504: comparable to 7(a) (~12-16% vs 14.4%, flips on PAIDINFULL(LIQ) classification; crosscheck
+  reframed 'lower' -> 'comparable'); surfaced a to_parquet.py 504 event mis-map bug. PPP verified (13
+  CSVs ~5.4GB, names present <$150k) + downloading; registries verified (FL/TX/OH free bulk; TX in hand).
+  Crosschecks now 8/9 substantive catches real. Next: PPP match analysis + multi-state C4.

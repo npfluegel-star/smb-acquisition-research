@@ -538,3 +538,60 @@ in-sample to the SBA-guaranteed population; some remaining features (interest ra
 are set by the lender *post-screening* (mild endogeneity, though checked clean for missingness
 leakage); lender identity deliberately excluded; a further audit of every snapshot-derived field
 for residual leakage is warranted before any production use.
+
+---
+
+## 2026-06-22 — Macro layer: post-origination house-price shocks strongly predict charge-off LEVELS (coef -0.149); the sector "crisis amplification" cannot be adjudicated as macro-vs-underwriting with this spec (crosscheck)
+
+**Claim.** Merging FHFA state HPI onto 7(a) loans (hpi_chg_3yr = the realized 3-year-forward
+state house-price change), charge-off rises sharply and monotonically as local house prices fall:
+HPI<-20% -> 38.5% charge-off (Real Estate 48.7%, Finance 42.9%); HPI>+20% -> 8.3%. LPM (lender-
+clustered, year FE): hpi_chg_3yr coef = -0.149 (SE 0.015, p<0.001) — each 10pp house-price decline
+~ +1.5pp charge-off probability. **This is a strong realized-shock predictor of charge-off levels.**
+N=790,746 (FY2000-2015, valid state HPI both years).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA + FHFA HPI) + `[INFERRED]`.
+
+**Source / method.** `analysis/macro-hpi/fit_macro_hpi.py` (chargeoff_by_hpi_change, hpi_regressions;
+FHFA `hpi_at_state.csv`, see data/cards/fhfa-hpi.md). Built via `/cub-do` job `macro-hpi-001`;
+adversarial crosscheck.
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-22:** the original write-up claimed the
+HPI shock "does NOT explain the sector crisis amplification" (because adding scalar hpi_chg_3yr
+shrank the RE/Finance C(naics2):crisis interactions by only ~1.8%). That inference is WITHDRAWN —
+the test is under-specified: a scalar state-level HPI term (with year FE absorbing the national HPI
+path) is nearly orthogonal *by construction* to a sector-specific crisis interaction, so ~1.8%
+shrinkage is mechanically expected whether or not house prices drive RE's amplification. The
+macro-vs-underwriting question remains OPEN; the proper test needs hpi_chg_3yr x sector / x crisis
+interactions or a sand-state concentration analysis.**]** Also: STATE-level HPI (rural/MSA
+mismeasured); hpi_chg_3yr is the *realized* forward shock (a decomposition, partly mechanical/
+endogenous — a loan that charged off is in a place/time where prices fell), not an ex-ante
+predictor; LPM; resolved-only.
+
+---
+
+## 2026-06-22 — SBA 504 vs 7(a): COMPARABLE charge-off (~12-16% vs 14.4%), not clearly lower — the ranking flips on how liquidation-payoffs are classified (crosscheck)
+
+**Claim.** Bringing the 504 program (real-estate-secured, CDC second lien) in as a comparison asset
+class: 504 FY2000-2015 resolved charge-off is **12.4% (if PAIDINFULL(LIQ)=PIF) to 15.7% (if
+PAIDINFULL(LIQ)=CHGOFF)**, BRACKETING 7(a)'s 14.4% — so **504 is comparable to, not clearly lower
+than, 7(a)**. The more robust sub-results: 504 amplified somewhat LESS in the GFC (2005-09 cohort
+CIF ~17.6% vs 7(a) 21.6% under LIQ=PIF), and 504 is materially lower in capital-intensive,
+collateral-heavy sectors (Transportation/Warehousing, Wholesale: 7-9pp lower). Also surfaced a
+data-pipeline bug.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA 504) + `[INFERRED]`.
+
+**Source / method.** `analysis/program-504/analyze_504.py` (cif_504_vs_7a, sector_504_vs_7a;
+Aalen-Johansen). Built via `/cub-do` job `program-504-001`; adversarial crosscheck.
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-22:** the original "504 is lower (12.4
+vs 14.4%)" headline is NOT robust — it depends entirely on treating PAIDINFULL(LIQ) (a liquidation
+workout; 167 carry a charge-off date) as a clean payoff. Reclassifying those 2,813 loans as
+charge-offs raises 504 to 15.7%, ABOVE 7(a). Reframed to "comparable, sensitive to the LIQ
+definition."**]** Plus a real **data bug found**: `analysis/_ingest/to_parquet.py` mis-maps 504
+status codes (504 uses CHARGED-OFF/PAIDINFULL/PREPAIDINFULL, not 7(a)'s CHGOFF/PIF), so the 504
+`event`/`t_months` columns in the parquet are wrong (all DROP/CENSORED); analyze_504.py re-derives
+events from status_norm+dates as a workaround. **to_parquet.py should be fixed for 504** (logged in
+OPEN_QUESTIONS). Other caveats: different borrower/use mix (owner-occupied RE/equipment); guarantee
+is on the CDC second lien (different loss structure); smaller N; censoring.

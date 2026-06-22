@@ -44,3 +44,15 @@
    31.6% peak match SBA's own published guarantee-purchase / loss statistics?
 10. **Dictionary drift.** Report the data-dictionary-vs-actual-codes mismatch to SBA Open Data;
     track whether future snapshots fix it.
+
+## Opened 2026-06-22 (from the parallel-expansion crosschecks)
+- **to_parquet.py 504 event mis-mapping (BUG).** 504 status codes (CHARGED-OFF/PAIDINFULL/
+  PREPAIDINFULL/PAIDINFULL(LIQ)) are not mapped to event/t_months — all 504 rows become DROP/
+  CENSORED. `analysis/program-504/analyze_504.py` re-derives them as a workaround; fix to_parquet.py
+  so the 504 parquet has correct event columns (and decide the PAIDINFULL(LIQ) → PIF vs CHGOFF
+  convention — report both; lean to a separate "liquidation" category).
+- **Macro-vs-underwriting, done right.** Re-test whether the sector GFC crisis-amplification is
+  house-price-driven with `hpi_chg_3yr × C(naics2)` and `× crisis` interactions (and/or a sand-state
+  AZ/FL/NV/CA concentration analysis) — the scalar HPI control in analysis/macro-hpi could not
+  identify this. Needs MSA/county HPI ideally (state HPI too coarse).
+- **PPP linkage + multi-state C4** — data verified/in-progress (see docs/EXPANSION.md, data/cards).

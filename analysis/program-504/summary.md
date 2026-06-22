@@ -1,5 +1,16 @@
 # 504 vs 7(a) — Findings Summary
 
+> **CROSSCHECK CORRECTION (2026-06-22) — the "504 is lower" headline is NOT robust.** A critic
+> showed the entire result hinges on classifying `PAIDINFULL(LIQ)` (a **liquidation** payoff — a
+> distressed workout, and 167 of them even carry a charge-off date) as PIF. The FY2000-2015 504
+> resolved set is CHGOFF=10,624 / PIF-clean=72,335 / LIQ-payoff=2,813, so:
+> **504 charge-off = 12.4% if LIQ=PIF, but 15.7% if LIQ=CHGOFF — which BRACKETS 7(a)'s 14.4%.**
+> So 504 is *not clearly* lower than 7(a); the ranking flips on a single contestable status
+> definition. Honest finding: 504 and 7(a) are **comparable**, ~12–16% depending on liquidation
+> treatment. The GFC-cohort and sector contrasts below carry the same sensitivity. (504 *did*
+> amplify somewhat less in the GFC under either treatment, the more robust sub-result.) Body figures
+> below use LIQ=PIF; read them with the ±LIQ band in mind.
+
 ## Headline Numbers (FY2000-2015 primary cohort)
 
 | Program | N (risk set) | Resolved charge-off rate | CIF 5yr | CIF 10yr |

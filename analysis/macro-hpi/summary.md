@@ -1,5 +1,16 @@
 # Summary: HPI Shock Predicts Charge-Off, But Does NOT Explain Sector Crisis Amplification
 
+> **CROSSCHECK CORRECTION (2026-06-22) — retract the "does NOT explain" conclusion.** A critic
+> showed the absorption test is **under-specified**: a *scalar* state-level `hpi_chg_3yr` (with year
+> FE absorbing the national HPI path) is nearly orthogonal *by construction* to a **sector-specific**
+> `C(naics2):crisis` interaction, so the ~1.8% shrinkage is the mechanically-expected result
+> **regardless** of whether house prices drive RE's amplification. The spec therefore **cannot**
+> adjudicate "macro vs underwriting." What stands: (1) `hpi_chg_3yr` strongly predicts charge-off
+> *levels* (coef −0.149, p<0.001; HPI<−20% → 38.5% charge-off, RE 48.7%) — solid; (2) the claim that
+> the crisis amplification is "not a house-price story" is **NOT supported** and is withdrawn. The
+> proper test (a follow-up) needs `hpi_chg_3yr × C(naics2)` and/or `× crisis` interactions, or a
+> sand-state (AZ/FL/NV/CA) concentration analysis. Treat the body below as the levels result only.
+
 ## The Macro-vs-Underwriting Question
 
 The `sector-vintage` analysis found that Real Estate (naics2=53) and Finance &
