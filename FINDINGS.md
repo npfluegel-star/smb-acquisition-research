@@ -356,3 +356,33 @@ don't match, so this can only speak to the more-formal-entity subset. (3) "Admin
 Dissolved" can reflect a benign failure-to-file, not a true closure, and we have not yet aligned
 **dissolution timing** with charge-off timing. **Net: C4 remains an assumption**; this pilot is a
 supporting hint and a proof that the pipeline works — the definitive test awaits the bulk registry.
+
+---
+
+## 2026-06-22 — Lender effects: it's the LENDER, not scale or concentration — a ~10× spread across major lenders; WI's advantage is NOT a concentration story
+
+**Claim.** Lender identity dominates, but neither simple scale nor market concentration explains it.
+(a) **Lender scale is non-monotone**: resolved charge-off by lender total-volume bin runs 9.9%
+(<50 loans) → 8.8% → 8.5% (500–4999) → **16.6% (5000+)** — the highest-volume lenders are the
+*worst*, not the best, so the "scale = experience = safety" story is **disconfirmed**. (b) **Huge
+lender heterogeneity**: among the top-30 by volume, 10-yr charge-off CIF spans **Live Oak 2.7% /
+Regions 4.2% / Eastern 5.4%** at the low end to **Popular 31.8% / Capital One 30.9% / Bank of Hope
+29.8%** at the high end — a ~10× range, consistent with lender-specific underwriting/specialization
+(Live Oak is a dedicated SBA lender). (c) **Wisconsin's advantage is NOT a concentration artifact**:
+WI is *less* concentrated than the typical state (HHI 0.039, top-5 share 36% vs national median HHI
+0.064) — a fragmented 554-lender market — yet has a low 9.3% charge-off. The community-bank-
+concentration hypothesis is **disconfirmed**.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our computation).
+
+**Source / method.** `analysis/lenders/analyze_lenders.py` (top_lenders_national.csv, lender_scale.csv,
+state_concentration.csv; deterministic; AJ reused). Built via `/cub-do` job `lender-effects-001`
+(reviewer done @0.93). Relationship-lending lit: `lit/sba-default-lending.md` (Petersen-Rajan,
+Berger-Udell — to verify).
+
+**Strongest objection.** **Descriptive, not causal** — lender mix is confounded with borrower mix,
+vintage, geography, and loan structure (the hazard model is the adjusted test; a lender fixed
+effect / clustered model is the rigorous follow-up). `bankname` is the *current* assignee, not
+necessarily the originator, and secondary-market sales muddy attribution. HHI is computed on loan
+*counts*, not dollars. So "it's the lender" is a strong descriptive pattern whose causal share
+(lender underwriting vs the borrowers they select) is not identified here.

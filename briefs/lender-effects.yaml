@@ -1,0 +1,20 @@
+goal: >
+  Build analysis/lenders/ — a national lender-effects analysis of SBA 7(a) charge-off, to
+  illuminate the relationship-lending angle (Petersen-Rajan / Berger-Udell) and to test whether
+  the Wisconsin advantage is partly a community-bank-concentration story: (1) which lenders do
+  the most volume and how do their charge-off rates differ; (2) does lender SCALE/experience
+  (loan count) predict charge-off; (3) does market CONCENTRATION (lender HHI) by state correlate
+  with charge-off, and where does WI sit. Reuse the Aalen-Johansen estimator from analysis/survival
+  + cohort.py predicates; data via analysis/_lib/paths.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/lenders/top_lenders_national.csv && test -f analysis/lenders/lender_scale.csv && test -f analysis/lenders/state_concentration.csv && grep -qi wi analysis/lenders/state_concentration.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/lenders/analyze_lenders.py (reads sba_7a.parquet via paths.py; uses cohort.RESOLVED/PRIMARY_FY for rate cuts) produces deterministic CSVs: (1) top_lenders_national.csv — top 30 lenders (bankname) by 7(a) loan count with n_loans, n_resolved, resolved_chargeoff_rate, cif_chgoff_10yr (Aalen-Johansen, FY2000-2015); (2) lender_scale.csv — lenders binned by total loan count (e.g. <50, 50-499, 500-4999, 5000+) with n_lenders, n_loans, resolved_chargeoff_rate per bin (tests whether scale/experience predicts charge-off); (3) state_concentration.csv — per projectstate: n_lenders, top5_share (share of state loans from its top 5 lenders), herfindahl HHI of lender shares, resolved_chargeoff_rate (must include a WI row)."
+  - "README.md (hypothesis + disconfirming up front: larger/experienced lenders and more-concentrated markets have LOWER charge-off (relationship lending); WI's low rate partly reflects community-bank concentration. DISCONFIRM if scale and HHI are uncorrelated with charge-off) and summary.md (where WI sits on concentration vs its charge-off; whether the scale/HHI gradients are monotone; objections: lender mix confounds borrower mix + vintage + geography — this is descriptive not causal; bankname is current assignee not necessarily originator; secondary-market sales muddy attribution)."
+  - "analyze_lenders.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs: explicit ORDER BY / sort with tiebreakers; reproduce byte-for-byte across two runs."
+  - "Reuse the AJ estimator pattern + cohort predicates; module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/lenders/* and the one SCRIPTS line."
+max_iterations: 4

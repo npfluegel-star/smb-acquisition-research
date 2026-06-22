@@ -81,3 +81,8 @@
   WI DFI 403-blocked after ~30 (88/120 blocked), 9 matched. Directional: CHGOFF 4/4 dissolved vs
   PIF 2/5 (OR≈9) — consistent with C4 but tiny-N, NOT a validation; scrape doesn't scale → needs
   the bulk DFI file. Name-match ~25-31%. Logged honestly in FINDINGS as preliminary.
+- **2026-06-22 — Lender effects — via /cub-do (job lender-effects-001, done @0.93).** Shipped
+  `analysis/lenders/`. Disconfirms simple hypotheses: lender scale non-monotone (5000+ lenders
+  WORST at 16.6%); ~10× spread across top-30 lenders (Live Oak 2.7% .. Popular 31.8% CIF); WI is
+  LESS concentrated than median (HHI 0.039) so its advantage is NOT a concentration story.
+  Descriptive (lender vs borrower selection unidentified). cub: 9/10 jobs passed.
