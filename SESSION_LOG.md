@@ -64,3 +64,10 @@
   ~62%, expected-IRR ~49%, breakeven exit 1.25× SDE — but framed as an optimistic CEILING:
   assumptions dominate, the only empirical input (p_fail) barely moves it; C5 unresolvable without
   calibration (Phase 5). Independently verified arithmetic + honest framing before merge.
+- **2026-06-22 — /cub-review (human) + PHASE 3 step 1 — Wisconsin deep-dive.** Ran /cub-review:
+  user confirmed all 6 prior passes; discarded an interrupted WI job and rebuilt cleanly. Shipped
+  `analysis/wisconsin/` via /cub-do (job wisconsin-overview-002, done @0.93): WI 10yr CIF 8.1% vs
+  ~12.7% national, below national peers EVEN within sector (real WI/lender effect, not just mix);
+  community banks lowest charge-off; acquisitions provisional. Verified WI entity sources →
+  `data/cards/wisconsin-entity-sources.md` (DFI registry $5/mo, free statewide parcels) for the
+  entity-resolution step. Defines the ≈44k WI target universe.

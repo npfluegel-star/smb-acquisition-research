@@ -267,3 +267,33 @@ entirely an artifact of the optimistic omissions (taxes/capex ≈ −10–20pp; 
 calibrated multiples, tax rates, and an SDE time series** — none of which the SBA file contains.
 That calibration (BizBuySell + tax/capex modeling) is Phase 5; until then the level is a ceiling,
 not an estimate. Also: p_fail is all-7(a), not acquisition-specific.
+
+---
+
+## 2026-06-22 — Phase 3 (WI layer): Wisconsin charge-off runs below national EVEN WITHIN SECTOR — not just a sector-mix story; community/regional lenders dominate and charge off least
+
+**Claim.** The WI SBA 7(a) universe (43,956 loans; 554 lenders; all 72 counties) charges off far
+below the nation: **WI 10-yr charge-off CIF 8.1% vs ~12.7% national** (resolved rate 7.1% vs
+canonical 14.4%). Crucially this is **not only a sector-mix effect** — WI's largest sectors each
+charge off *below their national peers*: Accommodation & Food 9.6% (vs 12.4%), Retail 9.7% (vs
+14.4%), Construction 9.7% (vs 14.7%) — pointing to a genuine within-sector geographic/lender
+effect. Lending is concentrated in regional/community banks (top 3 — Associated, U.S. Bank, BMO —
+≈28% of WI loans, ~6–7% charge-off), and the lowest-charge-off lenders are WI community banks
+(Bank First 3.4%, Summit CU 4.0%, Bank Five Nine 5.1%) vs higher rates for some multistate lenders
+(UMB 12.0%, Byline 11.7%). WI acquisitions (FY2018+ change-of-ownership) = 1,315 loans (16.6% of
+WI FY2018+), 4.7% resolved charge-off but **71% censored → provisional**. Volume concentrates in
+Milwaukee (5,504), Waukesha (4,452), Dane (4,211).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our computation).
+
+**Source / method.** `analysis/wisconsin/analyze_wisconsin.py` (5 CSVs; deterministic;
+Aalen-Johansen reused from analysis/survival; cohort.py predicates). Built via `/cub-do` job
+`wisconsin-overview-002` (reviewer done @0.93).
+
+**Strongest objection.** `projectstate='WI'` is *project location*, not borrower residence or the
+lending market; the within-sector gap is **descriptive, not covariate-adjusted** (vintage, loan
+size, term, collateral, and lender identity are all confounded — the community-bank concentration
+could itself drive the low rate). Selection (SBA-guaranteed only). And the load-bearing one:
+**charge-off ≠ business closure** — whether WI's low charge-off reflects genuinely durable
+businesses is exactly what the next step (entity resolution to WI registry/parcels) must test.
+This analysis defines that target universe (≈44k WI borrowers keyed by borrname+borrcity+county).

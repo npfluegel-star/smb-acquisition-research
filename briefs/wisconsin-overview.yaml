@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/wisconsin/ — the "Wisconsin up close" deep-dive of the SBA 7(a) universe
+  (projectstate='WI'; ~43,956 loans, 554 lenders, 72 counties), the Phase-3 federal-bulk WI
+  layer that also DEFINES the target universe for later entity resolution. Characterize WI
+  loan volume over time, sector mix + charge-off survival, lender concentration, within-WI
+  geography, and the FY2018+ acquisition cohort — benchmarking against the national figures
+  already in the repo. Reuse the deterministic Aalen-Johansen estimator from analysis/survival
+  and resolve data via analysis/_lib/paths.py and the shared analysis/_lib/cohort.py predicates.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/wisconsin/wi_overview_by_fy.csv && test -f analysis/wisconsin/wi_by_sector.csv && test -f analysis/wisconsin/wi_top_lenders.csv && test -f analysis/wisconsin/wi_by_county.csv && grep -qi milwaukee analysis/wisconsin/wi_by_county.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/wisconsin/analyze_wisconsin.py (reads sba_7a.parquet via paths.py; filters projectstate='WI') produces deterministic CSVs: (1) wi_overview_by_fy.csv — per approval FY: n_loans, n_resolved, n_chgoff, resolved_chargeoff_rate, total_jobs_supported, median_loan_amount; (2) wi_by_sector.csv — per 2-digit NAICS (valid only): n_atrisk, resolved_chargeoff_rate, charge-off CIF 5yr/10yr (Aalen-Johansen), restricted to FY2000-2015; (3) wi_top_lenders.csv — top 15 lenders (bankname) by WI loan count, with n_loans, n_resolved, resolved_chargeoff_rate; (4) wi_by_county.csv — per projectcounty: n_loans, n_resolved, resolved_chargeoff_rate (must include a Milwaukee row)."
+  - "Also wi_acquisitions.csv — FY2018+ businessage='Change of Ownership' in WI: n, share of WI FY2018+ loans, n_resolved, resolved_chargeoff_rate (flag as provisional/censored)."
+  - "README.md (hypothesis + disconfirming up front: e.g. WI is a low-charge-off, manufacturing/ag-tilted market vs the nation; disconfirm if WI's sector mix or lender concentration fully explains its low rate) and summary.md (WI vs national benchmark using the repo's national figures; a note that this analysis defines the entity-resolution TARGET UNIVERSE — borrname+borrcity+projectcounty for ~44k WI borrowers — for the next Phase-3 step; objections incl. projectstate=project location not borrower residence, selection, charge-off!=closure)."
+  - "analyze_wisconsin.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes (byte-for-byte)."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs: explicit ORDER BY / sort with tiebreakers; reproduce byte-for-byte across two runs."
+  - "Reuse the Aalen-Johansen cif estimator pattern from analysis/survival/km_competing_risks.py and cohort predicates from analysis/_lib/cohort.py; module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders or their committed outputs; only add analysis/wisconsin/* and the one-line SCRIPTS addition."
+max_iterations: 4
