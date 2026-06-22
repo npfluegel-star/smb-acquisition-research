@@ -12,6 +12,7 @@ SCRIPTS=(
   "analysis/survival/km_competing_risks.py"
   "analysis/geography/analyze_geography.py"
   "analysis/acquisition-subset/analyze_acquisition.py"
+  "analysis/severity/analyze_severity.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }
