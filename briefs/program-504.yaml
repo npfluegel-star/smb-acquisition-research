@@ -1,0 +1,19 @@
+goal: >
+  Build analysis/program-504/ — bring the SBA 504 program (227K loans, already in data/parquet/
+  sba_504.parquet) into the analysis as a real-estate-secured comparison asset class to 7(a):
+  charge-off rate, survival (Aalen-Johansen CIF), by-sector and by-vintage, contrasted with the
+  7(a) findings. Data via analysis/_lib/paths.py + cohort.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/program-504/cif_504_vs_7a.csv && test -f analysis/program-504/sector_504_vs_7a.csv && head -1 analysis/program-504/cif_504_vs_7a.csv | grep -qi 'cif\\|chargeoff\\|504'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/program-504/analyze_504.py reads BOTH data/parquet/sba_504.parquet and sba_7a.parquet via analysis/_lib/paths.py. NOTE 504 status: undisbursed is coded 'NOT FUNDED' (normalize like 7a; the parquet has status_norm, event, t_months built by to_parquet.py for 504 too — confirm and use them; 504 lacks bankname/revolverstatus/sbaguaranteedapproval). Define resolved/risk-set identically (event IN PIF/CHGOFF[/CENSORED])."
+  - "cif_504_vs_7a.csv — side-by-side: for 504 vs 7(a), the FY2000-2015 resolved charge-off rate AND charge-off cumulative incidence at 5yr/10yr (Aalen-Johansen, reuse the deterministic estimator from analysis/survival/km_competing_risks.py), plus by approval-cohort group (1991-99/2000-04/2005-09/2010-14/2015-19). Header contains '504' or 'cif'."
+  - "sector_504_vs_7a.csv — per 2-digit NAICS (valid; FY2000-2015): 504 charge-off rate vs 7(a) charge-off rate (and n each). Shows whether the sector ordering / levels differ for the real-estate-secured program."
+  - "README.md (hypothesis + disconfirming up front: 504 — being real-estate-collateralized, longer-term, with a CDC second lien — has LOWER charge-off than 7(a) overall, but is MORE exposed to the GFC house-price collapse (so its 2005-2009 cohort amplifies at least as much as 7(a)'s); DISCONFIRM if 504 and 7(a) are indistinguishable, or 504 is not lower) and summary.md (504 vs 7(a) headline numbers; the vintage and sector contrasts; objections: 504 has a different borrower/use mix (owner-occupied real estate / equipment) so it's not a clean apples-to-apples; smaller N; the SBA guarantee is on the CDC second lien (different loss structure); censoring)."
+  - "analyze_504.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs (round; stable ORDER BY with tiebreakers; reproduce byte-for-byte)."
+  - "Reuse the Aalen-Johansen cif estimator + cohort predicates. Module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/program-504/* and the one SCRIPTS line."
+max_iterations: 5

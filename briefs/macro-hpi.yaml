@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/macro-hpi/ — merge the FHFA state House Price Index onto each SBA 7(a) loan by
+  state x approval-year, and test (a) whether the post-origination house-price SHOCK predicts
+  charge-off, and (b) whether controlling for that shock ABSORBS the sector "crisis amplification"
+  from analysis/sector-vintage — i.e. directly adjudicating MACRO (house-price collapse) vs
+  underwriting as the driver of GFC-era charge-off. Data via analysis/_lib/paths.py + cohort.py;
+  pyfixest.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/macro-hpi/chargeoff_by_hpi_change.csv && test -f analysis/macro-hpi/hpi_regressions.csv && head -1 analysis/macro-hpi/hpi_regressions.csv | grep -qi 'coef\\|hpi\\|std_err'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/macro-hpi/fit_macro_hpi.py reads the FHFA state HPI from <raw_dir>/macro/hpi_at_state.csv (columns: state,year,quarter,index; aggregate the 4 quarters to an ANNUAL mean per state-year), and joins onto the resolved 7(a) loan set (cohort.RESOLVED + cohort.VALID_NAICS2; projectstate as the state key; approvalfy as the year). For each loan compute: hpi_at_approval = HPI[state, approvalfy]; hpi_chg_3yr = HPI[state, approvalfy+3]/HPI[state, approvalfy] - 1 (the 3-year forward house-price change — the shock over the window when most charge-offs occur). Restrict to fy 2000-2015 (so approvalfy+3 has HPI). Drop loans whose state/year HPI is missing."
+  - "chargeoff_by_hpi_change.csv — resolved charge-off rate by hpi_chg_3yr bucket (e.g. deciles or fixed bins like <-20%, -20..-10%, -10..0%, 0..10%, 10..20%, >20%): bucket, n, chargeoff_rate, AND the same broken out for Real Estate (naics2=53), Construction (23), Finance (52). (Shows the house-price gradient, strongest for property-linked sectors.)"
+  - "hpi_regressions.csv — pyfixest LPM coefficients (lender-clustered SE) for: (M1) chgoff ~ hpi_chg_3yr + C(naics2) + log_approval + C(term_bucket) + C(collateral) + C(revolver) | fy ; and CRUCIALLY (M2) the sector x crisis interaction model from analysis/sector-vintage RE-RUN WITH hpi_chg_3yr added as a control — report the Real Estate (53) and Finance (52) crisis-interaction coefficients WITH vs WITHOUT the hpi_chg_3yr control, to show how much of the 'crisis amplification' the house-price shock ABSORBS. Columns: model, term, coef, std_err, t, p_value. Header contains coef/hpi/std_err."
+  - "README.md (hypothesis + disconfirming up front: post-origination house-price declines strongly predict charge-off (steepest for RE/Construction/Finance), and controlling for the HPI shock SHRINKS the sector crisis-interaction substantially -> the 'crisis amplifier' is largely a house-price-collapse mechanism, not pure underwriting; DISCONFIRM if hpi_chg_3yr is weak / doesn't shrink the crisis interaction -> amplification is NOT house-price driven) and summary.md (the HPI gradient; how much HPI absorbs the crisis interaction; tie to sector-vintage's open identification question; objections: HPI is STATE-level not local/MSA (rural mismeasured); forward HPI is realized not expected-at-origination (so this is a realized-shock decomposition, not an ex-ante predictor); LPM; resolved-only; state HPI endogenous to local demand)."
+  - "fit_macro_hpi.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py -> raw_dir()/macro/hpi_at_state.csv); absolute paths only in the runtime check command."
+  - "Deterministic outputs (round; stable order; reproduce byte-for-byte; round coef/se before t/p as in analysis/lender-fe)."
+  - "Use duckdb for the join + pyfixest for the LPMs. Module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/macro-hpi/* and the one SCRIPTS line."
+max_iterations: 5

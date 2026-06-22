@@ -1,0 +1,27 @@
+SBA 504 vs 7(a) — Model Summary
+==================================================
+
+OVERALL CHARGE-OFF (FY2000-2015 resolved loans)
+  504:  n_resolved= 101,481  charge-off rate=12.4%  CIF 5yr=3.5%  CIF 10yr=9.2%
+  7(a): n_resolved= 874,275  charge-off rate=14.4%  CIF 5yr=8.3%  CIF 10yr=12.7%
+  -> 504 rate LOWER than 7(a) by 2.0% pp
+
+GFC COHORT (FY2005-2009)
+  504:  n=  37,737  charge-off rate=21.2%  CIF 5yr=7.3%  CIF 10yr=17.6%
+  7(a): n= 357,542  charge-off rate=24.4%  CIF 5yr=15.6%  CIF 10yr=21.6%
+  -> GFC amplification: 504 10yr CIF = 17.6%  7(a) 10yr CIF = 21.6%
+
+SECTORS WITH LARGEST 504 vs 7(a) RATE DIFFERENCE
+  (naics2 | rate_504 | rate_7a | abs_diff)
+  49:  504=5.9%  7a=14.9%  diff=9.0%
+  42:  504=8.0%  7a=17.0%  diff=8.9%
+  48:  504=8.9%  7a=16.0%  diff=7.1%
+  45:  504=10.8%  7a=17.4%  diff=6.6%
+  56:  504=8.6%  7a=15.1%  diff=6.6%
+
+FULL COHORT BAND COMPARISON
+  1991-99         504: n= 30,061  rate=4.6%  10yr=2.9%  |  7a: n= 293,359  rate=1.8%  10yr=1.2%
+  2000-04         504: n= 25,420  rate=10.7%  10yr=7.8%  |  7a: n= 250,509  rate=9.2%  10yr=7.4%
+  2005-09(GFC)    504: n= 37,737  rate=21.2%  10yr=17.6%  |  7a: n= 357,542  rate=24.4%  10yr=21.6%
+  2010-14         504: n= 33,440  rate=2.9%  10yr=1.8%  |  7a: n= 210,804  rate=6.1%  10yr=5.4%
+  2015-19         504: n= 25,446  rate=1.9%  10yr=0.8%  |  7a: n= 268,147  rate=8.4%  10yr=7.4%
