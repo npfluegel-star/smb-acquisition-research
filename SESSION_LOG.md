@@ -71,3 +71,8 @@
   community banks lowest charge-off; acquisitions provisional. Verified WI entity sources →
   `data/cards/wisconsin-entity-sources.md` (DFI registry $5/mo, free statewide parcels) for the
   entity-resolution step. Defines the ≈44k WI target universe.
+- **2026-06-22 — Phase 1 deepening — covariate hazard model — via /cub-do (job hazard-model-001, done @0.88).**
+  Shipped `analysis/hazard-model/` (discrete-time cloglog; 1.68M loans / 10.8M person-periods /
+  143K events). BOTH the WI advantage (adjusted HR 0.74) and the sector effect (HRs 1.07–1.94 vs
+  Health Care; ~1.9× spread) SURVIVE controls → not confounds. Term dominates structure (>120mo HR
+  0.18). Caveat: robust but not lender-clustered SEs. Fixed a prose p-value typo post-merge.

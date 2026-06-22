@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/hazard-model/ — a covariate-adjusted discrete-time hazard model of SBA 7(a)
+  CHARGE-OFF, to test whether the raw findings survive controls: does the Wisconsin advantage
+  survive covariate adjustment, and does the 2-digit-NAICS sector effect survive vintage + loan
+  structure (claim C1)? Use the scalable discrete-time complementary-log-log (cloglog) approach
+  from docs/METHODS.md (person-period expansion -> aggregate to sufficient-statistic cells ->
+  statsmodels GLM Binomial/cloglog). Deterministic; reuse analysis/_lib/paths.py + cohort.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/hazard-model/hazard_ratios.csv && grep -qi '\\bwi\\b\\|wisconsin' analysis/hazard-model/hazard_ratios.csv && head -1 analysis/hazard-model/hazard_ratios.csv | grep -qi 'hazard_ratio\\|hr'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/hazard-model/fit_hazard.py builds a loan-year (person-period) panel in duckdb from the 7(a) charge-off risk set and fits a discrete-time cloglog hazard, producing hazard_ratios.csv with one row per estimated covariate: term, coef, hazard_ratio (=exp(coef)), std_err, z, p_value, ci_low, ci_high. Must include a Wisconsin indicator row and the 2-digit NAICS sector rows. Header contains 'hazard_ratio'."
+  - "Also model_summary.txt (or .md) with N person-periods, N loans, N events, pseudo-R2/deviance, and the baseline-hazard (period) + vintage(fy) handling noted."
+  - "README.md (hypothesis + disconfirming up front: WI HR<1 attenuates but survives; sector HRs compress toward 1 vs the raw ~2.3x spread once vintage+structure controlled, but Health Care stays low / Real Estate high; DISCONFIRM if the WI HR ~ 1 or sector HRs all ~ 1 after adjustment) and summary.md (compare adjusted vs raw effects; objections)."
+  - "fit_hazard.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic: no randomness/sampling (use ALL loans via aggregated cells); fixed float precision in CSV; reproduce byte-for-byte across two runs."
+  - "Module docstring with hypothesis + disconfirming result; statsmodels GLM with cloglog link."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/hazard-model/* and the one SCRIPTS line."
+  - "METHOD SPEC (implement): Risk set = 7(a) loans with event IN ('PIF','CHGOFF','CENSORED') and t_months>=0 (drop never/partly funded). Cause-specific charge-off hazard: PIF and CENSORED are treated as censored (only CHGOFF is the event). Person-period: for each loan let K = max(1, ceil(t_months/12)) capped at 12; emit periods p=1..K; the period outcome y=1 only on the LAST period p=K if event='CHGOFF', else 0. Covariates per loan (all categorical except where noted): period p (baseline hazard, C(p)); vintage = approval fy as 5-year buckets C(fy_bucket) (1991-99,2000-04,2005-09,2010-14,2015-19,2020+) to keep cells manageable; sector = naics2 (apply cohort.VALID_NAICS2; group invalid as 'XX'); size_quintile = NTILE(5) over approval_amt; term_bucket of term_months (<=84, 85-120, >120, null='unk'); collateral = collateralind (Y/N/unk); revolver = revolverstatus (0/1/unk); wi = (projectstate='WI'). AGGREGATE to cells: GROUP BY all these categоricals -> exposures = count(*), events = sum(y); fit statsmodels GLM with endog = events/exposures (or the (events, exposures-events) binomial form) and freq_weights/var_weights = exposures, family=Binomial(link=cloglog). Report exp(params) as hazard_ratios with robust (HC1) std errors; NOTE in summary that SEs are robust but NOT lender-clustered (a follow-up). Drop the high-cardinality baseline dummies (C(p), C(fy_bucket)) from hazard_ratios.csv OR include them in a separate section; the headline rows are wi, the naics2 sectors, size quintiles, term buckets, collateral, revolver."
+max_iterations: 5

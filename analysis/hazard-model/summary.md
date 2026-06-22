@@ -38,7 +38,7 @@
 
 ## Collateral and Size Effects
 
-- **Collateral (TRUE vs FALSE)**: HR = 0.970, p = 0.078 -- weak negative direction
+- **Collateral (TRUE vs FALSE)**: HR = 0.972, p = 0.098 -- weak negative direction
   (collateral slightly lowers hazard) but not significant at 5%.
 - **Size quintile (vs Q1 = smallest)**: Non-monotonic. Q3 shows HR = 0.917 (lower hazard,
   p = 0.001), while Q5 (largest loans) shows HR = 1.138 (higher hazard, p < 0.001).

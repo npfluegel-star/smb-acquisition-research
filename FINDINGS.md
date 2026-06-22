@@ -297,3 +297,36 @@ could itself drive the low rate). Selection (SBA-guaranteed only). And the load-
 **charge-off ≠ business closure** — whether WI's low charge-off reflects genuinely durable
 businesses is exactly what the next step (entity resolution to WI registry/parcels) must test.
 This analysis defines that target universe (≈44k WI borrowers keyed by borrname+borrcity+county).
+
+---
+
+## 2026-06-22 — Covariate-adjusted hazard model: BOTH the Wisconsin advantage and the sector effect SURVIVE controls (they are not confounds)
+
+**Claim.** A discrete-time complementary-log-log charge-off hazard model (cause-specific; N=1,684,943
+loans, 10,790,827 person-periods, 143,075 events; McFadden pseudo-R² 0.635), controlling for
+baseline hazard by loan-year, vintage (5-yr buckets), 2-digit NAICS, approval-size quintile, term
+bucket, collateral, and revolver: (a) **Wisconsin survives adjustment — adjusted HR 0.74**
+[0.71, 0.78], p<0.001 (vs raw ~0.60), so roughly half the WI advantage is loan-mix and **half is a
+genuine WI/lender effect**. (b) **The sector effect survives — adjusted HRs (vs Health Care
+baseline) span ~1.07 (Mining, ns) to ~1.94 (Wholesale 42) / 1.93 (Real Estate 53) / 1.80
+(Accommodation 72)**; the raw ~2.3× spread compresses to ~1.9× but remains large and highly
+significant — supporting **C1** net of vintage and structure. (c) **Loan term dominates loan
+structure**: HR 0.35 (85–120mo) and **0.18 (>120mo)** vs ≤84mo — long-term (real-estate-secured)
+loans are far safer; the largest loans are mildly riskier (Q5 HR 1.13); collateral is weak/ns
+(HR 0.97, p=0.098); revolving lines slightly safer (HR 0.86).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our estimation).
+
+**Source / method.** `analysis/hazard-model/fit_hazard.py` (statsmodels GLM Binomial/cloglog on
+duckdb-aggregated person-period cells; HC1 robust SE; reference levels documented in
+model_summary.txt). Deterministic (NTILE tie + term=0 fixes). Built via `/cub-do` job
+`hazard-model-001` (reviewer done @0.88; methodology independently checked). *[VERIFIED] Allison
+1982; Prentice & Gloeckler 1978 — see docs/METHODS.md.*
+
+**Strongest objection.** SEs are HC1-robust but **NOT lender-clustered** (a lender's loans aren't
+independent → SEs likely understated; clustered/mixed-effects is the follow-up). cloglog assumes a
+proportional discrete hazard (the GFC vintage effect is plausibly non-proportional — a
+sector×vintage interaction is untested here). Cause-specific (PIF treated as censoring), so HRs are
+charge-off-specific, not all-exit. `projectstate='WI'` is project location, not borrower residence,
+and the WI HR could still partly reflect its concentrated community-bank lenders (lender identity
+is uncontrolled). Size-quintile is collinear with term/sector.
