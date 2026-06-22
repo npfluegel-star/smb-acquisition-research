@@ -10,6 +10,7 @@ SCRIPTS=(
   "analysis/chargeoff-by-naics/analyze_chargeoff.py"
   "analysis/vintage-vs-industry/analyze.py"
   "analysis/survival/km_competing_risks.py"
+  "analysis/geography/analyze_geography.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }

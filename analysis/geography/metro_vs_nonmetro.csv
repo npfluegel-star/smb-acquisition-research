@@ -1,0 +1,3 @@
+group,n_atrisk,n_chgoff,resolved_only_chargeoff_rate,cif_chgoff_10yr
+low-urbanization (rural proxy),39032,3141,0.086133,0.072479
+high-urbanization (metro proxy),835243,114511,0.147069,0.129059
