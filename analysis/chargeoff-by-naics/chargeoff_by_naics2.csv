@@ -1,0 +1,25 @@
+naics2,sector,n_resolved,n_chgoff,n_pif,chargeoff_rate
+92,Public Administration,146,30,116,0.2055
+53,Real Estate & Rental/Leasing,16982,3195,13787,0.1881
+45,Retail Trade,39405,6855,32550,0.174
+51,Information,12705,2183,10522,0.1718
+42,Wholesale Trade,47482,8054,39428,0.1696
+52,Finance & Insurance,12612,2110,10502,0.1673
+44,Retail Trade,96125,16008,80117,0.1665
+23,Construction,76351,12360,63991,0.1619
+48,Transportation & Warehousing,28788,4605,24183,0.16
+56,Admin/Support & Waste Mgmt,40538,6128,34410,0.1512
+71,"Arts, Entertainment & Recreation",17435,2616,14819,0.15
+72,Accommodation & Food Services,95659,14333,81326,0.1498
+49,Transportation & Warehousing,2777,414,2363,0.1491
+81,Other Services,78326,11484,66842,0.1466
+61,Educational Services,9502,1326,8176,0.1395
+31,Manufacturing,13989,1943,12046,0.1389
+32,Manufacturing,17668,2350,15318,0.133
+54,Professional/Scientific/Technical,80880,10608,70272,0.1312
+22,Utilities,679,79,600,0.1163
+33,Manufacturing,36554,4164,32390,0.1139
+55,Mgmt of Companies,260,25,235,0.0962
+21,Mining/Oil & Gas,1891,157,1734,0.083
+62,Health Care & Social Assistance,64813,5164,59649,0.0797
+11,"Agriculture, Forestry, Fishing & Hunting",8538,649,7889,0.076

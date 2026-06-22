@@ -1,0 +1,358 @@
+naics4,naics_desc,n_resolved,n_chgoff,chargeoff_rate,thin_cell
+4599,Pet and Pet Supplies Retailers,1,1,1.0,true
+9211,Other General Government Support,19,8,0.4211,true
+5223,"""Financial Transactions Processing, Reserve, and Clearinghouse Activities""",1970,770,0.3909,false
+9281,International Affairs,11,4,0.3636,true
+9261,"""Regulation and Administration of Communications, Electric, Gas, and Other Utilities""",22,7,0.3182,true
+5173,Telecommunications Resellers,189,57,0.3016,false
+5312,Offices of Real Estate Agents and Brokers,4245,1236,0.2912,false
+4242,Drugs and Druggists' Sundries Merchant Wholesalers,783,224,0.2861,false
+5172,Cellular and Other Wireless Telecommunications,737,204,0.2768,false
+1141,Finfish Fishing,473,129,0.2727,false
+3151,Other Apparel Knitting Mills,77,21,0.2727,true
+4243,"""Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers""",2907,787,0.2707,false
+4889,All Other Support Activities for Transportation,1129,296,0.2622,false
+2372,Land Subdivision,77,20,0.2597,true
+4521,Department Stores,439,113,0.2574,false
+5313,Nonresidential Property Managers,4060,1037,0.2554,false
+5161,Internet Publishing and Broadcasting,171,42,0.2456,false
+5222,All Other Nondepository Credit Intermediation,463,112,0.2419,false
+5174,Satellite Telecommunications,116,28,0.2414,false
+6242,Community Food Services,139,33,0.2374,false
+2361,New Housing For-Sale Builders,12931,3060,0.2366,false
+4481,Children's and Infants' Clothing Stores,10426,2436,0.2336,false
+5141,All Other Information Services,791,183,0.2314,false
+4861,Pipeline Transportation of Crude Oil,13,3,0.2308,true
+3152,"""Men's and Boys' Cut and Sew Suit, Coat, and Overcoat Manufacturing""",1789,411,0.2297,false
+4529,All Other General Merchandise Stores,2572,590,0.2294,false
+4853,Limousine Service,1613,368,0.2281,false
+3161,Leather and Hide Tanning and Finishing,66,15,0.2273,true
+4811,Scheduled Freight Air Transportation,102,23,0.2255,false
+5175,Cable and Other Program Distribution,45,10,0.2222,true
+4431,"""Radio, Television, and Other Electronics Stores""",4757,1051,0.2209,false
+5122,Integrated Record Production/Distribution,856,189,0.2208,false
+5241,"""Other Direct Insurance (except Life, Health, and Medical) Carriers""",742,162,0.2183,false
+4421,Furniture Stores,3426,736,0.2148,false
+4482,Shoe Stores,1410,302,0.2142,false
+4512,"""Prerecorded Tape, Compact Disc, and Record Stores""",1472,314,0.2133,false
+4232,Furniture Merchant Wholesalers,1419,301,0.2121,false
+5619,All Other Support Services,2626,551,0.2098,false
+4236,"""Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant  Wholesalers""",2063,427,0.207,false
+4411,New Car Dealers,3773,773,0.2049,false
+4241,Industrial and Personal Service Paper Merchant Wholesalers,805,164,0.2037,false
+3379,Blind and Shade Manufacturing,192,39,0.2031,false
+5152,Cable and Other Subscription Programming,94,19,0.2021,true
+8139,"""Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)""",406,82,0.202,false
+2383,Drywall and Insulation Contractors,9640,1945,0.2018,false
+7114,"""Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures""",314,63,0.2006,false
+4234,"""Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers""",3775,755,0.2,false
+4852,Interurban and Rural Bus Transportation,30,6,0.2,true
+5416,"""Process, Physical Distribution, and Logistics Consulting Services""",14791,2916,0.1971,false
+5615,All Other Travel Arrangement and Reservation Services,1364,268,0.1965,false
+3169,All Other Leather Good Manufacturing,219,43,0.1963,false
+4233,"""Brick, Stone, and Related Construction Material Merchant Wholesalers""",2042,400,0.1959,false
+4422,All Other Home Furnishings Stores,4257,833,0.1957,false
+4222,Drugs and Druggists' Sundries Wholesalers,200,39,0.195,false
+4239,"""Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers""",6461,1255,0.1942,false
+3133,Broadwoven Fabric Finishing Mills,299,58,0.194,false
+4871,"""Scenic and Sightseeing Transportation, Land""",186,36,0.1935,false
+4231,Automobile and Other Motor Vehicle Merchant Wholesalers,1948,373,0.1915,false
+4251,Business to Business Electronic Markets,1092,209,0.1914,false
+4869,All Other Pipeline Transportation,21,4,0.1905,true
+1132,Forest Nurseries and Gathering of Forest Products,37,7,0.1892,true
+3341,Computer Storage Device Manufacturing,355,67,0.1887,false
+8112,Communication Equipment Repair and Maintenance,2022,381,0.1884,false
+3159,"""Hat, Cap, and Millinery Manufacturing""",745,140,0.1879,false
+5111,All Other Publishers,2283,429,0.1879,false
+4539,All Other Miscellaneous Store Retailers (except Tobacco Stores),10547,1970,0.1868,false
+5259,"""Trusts, Estates, and Agency Accounts""",134,25,0.1866,false
+4532,"""Gift, Novelty, and Souvenir Stores""",5476,1020,0.1863,false
+4851,Bus and Other Motor Vehicle Transit Systems,86,16,0.186,true
+3271,"""Vitreous China, Fine Earthenware, and Other Pottery Product Manufacturing""",379,70,0.1847,false
+5611,Office Administrative Services,600,110,0.1833,false
+7115,"""Independent Artists, Writers, and Performers""",1364,249,0.1826,false
+7121,Historical Sites,148,27,0.1824,false
+4452,All Other Specialty Food Stores,8265,1504,0.182,false
+3361,Automobile Manufacturing,99,18,0.1818,true
+7113,"""Promoters of Performing Arts, Sports, and Similar Events with Facilities""",838,152,0.1814,false
+4249,"""Book, Periodical, and Newspaper Merchant Wholesalers""",3785,686,0.1812,false
+3162,Footwear Manufacturing,117,21,0.1795,false
+4244,Confectionery Merchant Wholesalers,4311,772,0.1791,false
+7222,Cafeterias,30383,5404,0.1779,false
+6113,"""Colleges, Universities, and Professional Schools""",90,16,0.1778,true
+3346,"""Prerecorded Compact Disc (except Software), Tape, and Record Reproducing""",245,43,0.1755,false
+4922,Local Messengers and Local Delivery,880,154,0.175,false
+3362,Motor Home Manufacturing,366,64,0.1749,false
+5414,Graphic Design Services,5367,935,0.1742,false
+5418,Advertising Agencies,5128,891,0.1738,false
+4859,All Other Transit and Ground Passenger Transportation,802,139,0.1733,false
+4921,Couriers,877,152,0.1733,false
+6117,Educational Support Services,1137,195,0.1715,false
+3311,Electrometallurgical Ferroalloy Product Manufacturing,111,19,0.1712,false
+5151,Radio Networks,307,52,0.1694,false
+8114,Appliance Repair and Maintenance,3161,535,0.1693,false
+4531,Florists,2705,456,0.1686,false
+5614,All Other Business Support Services,5691,958,0.1683,false
+6219,All Other Miscellaneous Ambulatory Health Care Services,1457,245,0.1682,false
+7221,Full-Service Restaurants,33872,5692,0.168,false
+4882,Support Activities for Rail Transportation,72,12,0.1667,true
+8132,Grantmaking Foundations,24,4,0.1667,true
+2381,"""Other Foundation, Structure, and Building Exterior Contractors""",7912,1318,0.1666,false
+3371,"""Wood Television, Radio, and Sewing Machine Cabinet Manufacturing""",2701,450,0.1666,false
+6114,Business and Secretarial Schools,692,115,0.1662,false
+3132,Broadwoven Fabric Mills,251,41,0.1633,false
+4412,All Other Motor Vehicle Dealers,2455,400,0.1629,false
+5616,Armored Car Services,2769,448,0.1618,false
+5322,All Other Consumer Goods Rental,2573,416,0.1617,false
+8121,Barber Shops,21005,3388,0.1613,false
+4413,Automotive Parts and Accessories Stores,4872,785,0.1611,false
+7112,Other Spectator Sports,379,61,0.1609,false
+3256,Polish and Other Sanitation Good Manufacturing,429,69,0.1608,false
+3212,Engineered Wood Member (except Truss) Manufacturing,243,39,0.1605,false
+8134,Civic and Social Organizations,25,4,0.16,true
+9231,"""Administration of Human Resource Programs (except Education, Public Health, and Veterans' Affairs Programs)""",25,4,0.16,true
+4541,Electronic Auctions,2040,326,0.1598,false
+4441,Hardware Stores,5475,874,0.1596,false
+4841,"""General Freight Trucking, Local""",15429,2461,0.1595,false
+4542,Vending Machine Operators,1755,276,0.1573,false
+4533,Used Merchandise Stores,1402,220,0.1569,false
+3262,All Other Rubber Product Manufacturing,319,50,0.1567,false
+4451,Convenience Stores,12847,2003,0.1559,false
+4483,Jewelry Stores,3117,486,0.1559,false
+5191,All Other Information Services,703,109,0.155,false
+3279,Abrasive Product Manufacturing,763,118,0.1547,false
+4511,"""Hobby, Toy, and Game Stores""",8156,1260,0.1545,false
+7131,Amusement Arcades,675,104,0.1541,false
+3221,Newsprint Mills,78,12,0.1538,true
+5121,Drive-In Motion Picture Theaters,2677,410,0.1532,false
+3342,Other Communications Equipment Manufacturing,421,64,0.152,false
+5179,All Other Telecommunications,643,97,0.1509,false
+8123,Coin-Operated Laundries and Drycleaners,10819,1630,0.1507,false
+4461,"""Cosmetics, Beauty Supplies, and Perfume Stores""",8763,1318,0.1504,false
+8129,All Other Personal Services,8518,1279,0.1502,false
+5613,Employment Placement Agencies,3253,487,0.1497,false
+4248,Beer and Ale Merchant Wholesalers,711,106,0.1491,false
+3117,Fresh and Frozen Seafood Processing,128,19,0.1484,false
+3333,"""Commercial Laundry, Drycleaning, and Pressing Machine Manufacturing""",998,148,0.1483,false
+4884,Motor Vehicle Towing,1815,269,0.1482,false
+3372,"""Showcase, Partition, Shelving, and Locker Manufacturing""",784,116,0.148,false
+7223,Caterers,4675,691,0.1478,false
+2382,"""Plumbing, Heating, and Air-Conditioning Contractors""",14999,2212,0.1475,false
+2333,Commercial and Institutional Building Construction,916,135,0.1474,false
+3399,"""Broom, Brush, and Mop Manufacturing""",5865,864,0.1473,false
+5617,Carpet and Upholstery Cleaning Services,20581,3025,0.147,false
+6115,Apprenticeship Training,1339,196,0.1464,false
+2389,All Other Specialty Trade Contractors,12382,1812,0.1463,false
+4855,Charter Bus Industry,254,37,0.1457,false
+2362,Commercial and Institutional Building Construction,3735,542,0.1451,false
+2332,Multifamily Housing Construction,1290,186,0.1442,false
+7111,Dance Companies,856,123,0.1437,false
+4885,Freight Transportation Arrangement,1275,183,0.1435,false
+7139,All Other Amusement and Recreation Industries,12832,1836,0.1431,false
+2352,Painting and Wall Covering,741,106,0.143,false
+3122,Cigarette Manufacturing,28,4,0.1429,true
+3131,"""Yarn Texturizing, Throwing, and Twisting Mills""",70,10,0.1429,true
+6112,Junior Colleges,28,4,0.1429,true
+3219,"""Cut Stock, Resawing Lumber, and Planing""",2134,303,0.142,false
+4246,Other Chemical and Allied Products Merchant Wholesalers,621,88,0.1417,false
+3231,"""Blankbook, Looseleaf Binders, and Devices Manufacturing""",7029,993,0.1413,false
+3315,Aluminum Die-Casting Foundries,278,39,0.1403,false
+9221,"""Other Justice, Public Order, and Safety Activities""",50,7,0.14,true
+6223,Specialty (except Psychiatric and Substance Abuse) Hospitals,115,16,0.1391,false
+4831,Coastal and Great Lakes Freight Transportation,87,12,0.1379,true
+3141,Carpet and Rug Mills,254,35,0.1378,false
+8111,"""Automotive Body, Paint, and Interior Repair and Maintenance""",27662,3813,0.1378,false
+3211,Sawmills,379,52,0.1372,false
+3273,Cement Manufacturing,681,93,0.1366,false
+4221,Industrial and Personal Service Paper Wholesalers,279,38,0.1362,false
+4842,"""Specialized Freight (except Used Goods) Trucking, Local""",4344,589,0.1356,false
+4832,Inland Water Freight Transportation,96,13,0.1354,true
+3118,"""Frozen Cakes, Pies, and Other Pastries Manufacturing""",3203,431,0.1346,false
+3325,Hardware Manufacturing,171,23,0.1345,false
+4442,"""Nursery, Garden Center, and Farm Supply Stores""",1992,268,0.1345,false
+7224,Drinking Places (Alcoholic Beverages),4662,627,0.1345,false
+5171,Wired Telecommunications Carriers,344,46,0.1337,false
+4879,"""Scenic and Sightseeing Transportation, Other""",60,8,0.1333,true
+6116,All Other Miscellaneous Schools and Instruction,5697,755,0.1325,false
+5239,"""Trust, Fiduciary, and Custody Activities""",2323,307,0.1322,false
+3369,"""Military Armored Vehicle, Tank, and Tank Component Manufacturing""",440,58,0.1318,false
+4237,Hardware Merchant Wholesalers,1057,138,0.1306,false
+3363,"""Carburetor, Piston, Piston Ring, and Valve Manufacturing""",779,101,0.1297,false
+8133,"""Environment, Conservation and Wildlife Organizations""",85,11,0.1294,true
+4216,"Electrical Apparatus and Equipment, Wiring Supplies, and Construction Material Wholesalers",549,71,0.1293,false
+6241,Child and Youth Services,1886,243,0.1288,false
+2213,Sewage Treatment Facilities,444,57,0.1284,false
+3113,Cane Sugar Refining,476,61,0.1282,false
+3114,"""Frozen Fruit, Juice, and Vegetable Manufacturing""",446,57,0.1278,false
+5231,Commodity Contracts Brokerage,259,33,0.1274,false
+3334,Air Purification Equipment Manufacturing,440,56,0.1273,false
+4911,Postal Service,358,45,0.1257,false
+3241,All Other Petroleum and Coal Products Manufacturing,256,32,0.125,false
+4821,Line-Haul Railroads,32,4,0.125,true
+5181,Internet Service Providers,336,42,0.125,false
+5331,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),40,5,0.125,true
+5412,Offices of Certified Public Accountants,8765,1094,0.1248,false
+3119,"""Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing""",1631,203,0.1245,false
+4471,Gasoline Stations with Convenience Stores,11955,1486,0.1243,false
+5142,Data Processing Services,172,21,0.1221,false
+5112,Software Publishers,703,85,0.1209,false
+3352,Electric Housewares and Household Fan Manufacturing,158,19,0.1203,false
+5221,Commercial Banking,25,3,0.12,true
+4812,Nonscheduled Chartered Freight Air Transportation,251,30,0.1195,false
+5612,Facilities Support Services,226,27,0.1195,false
+4214,Computer and Computer Peripheral Equipment and Software Wholesalers,848,101,0.1191,false
+2212,Natural Gas Distribution,84,10,0.119,true
+3149,"""Rope, Cordage, and Twine Mills""",605,72,0.119,false
+3324,Metal Can Manufacturing,211,25,0.1185,false
+5415,Computer Facilities Management Services,12927,1530,0.1184,false
+5133,Cellular and Other Wireless,465,55,0.1183,false
+3323,Fabricated Structural Metal Manufacturing,2378,280,0.1177,false
+6215,Diagnostic Imaging Centers,1336,156,0.1168,false
+3272,Flat Glass Manufacturing,514,60,0.1167,false
+2123,All Other Nonmetallic Mineral Mining,465,54,0.1161,false
+3259,"""Photographic Film, Paper, Plate, and Chemical Manufacturing""",552,64,0.1159,false
+4235,Coal and Other Mineral and Ore Merchant Wholesalers,475,55,0.1158,false
+6243,Vocational Rehabilitation Services,268,31,0.1157,false
+3391,Dental Equipment and Supplies Manufacturing,1730,200,0.1156,false
+6244,Child Care Services,9163,1058,0.1155,false
+5321,"""Truck, Utility Trailer, and RV (Recreational Vehicle) Rental and Leasing""",581,67,0.1153,false
+2371,Oil and Gas Pipeline and Related Structures Construction,1360,156,0.1147,false
+3222,"""Fiber Can, Tube, Drum, and Similar Products Manufacturing""",691,78,0.1129,false
+3251,Alkalies and Chlorine Manufacturing,223,25,0.1121,false
+3322,"""Kitchen Utensil, Pot, and Pan Manufacturing""",277,31,0.1119,false
+1114,Floriculture Production,412,46,0.1117,false
+4223,Footwear Wholesalers,673,75,0.1114,false
+4238,Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers,3234,360,0.1113,false
+4862,Pipeline Transportation of Natural Gas,9,1,0.1111,true
+6214,All Other Outpatient Care Centers,1414,157,0.111,false
+5417,"""Research and Development in the Physical, Engineering, and Life Sciences""",746,82,0.1099,false
+3343,Audio and Video Equipment Manufacturing,256,28,0.1094,false
+4543,Fuel Dealers,2836,309,0.109,false
+3115,"""Dry, Condensed, and Evaporated Dairy Product Manufacturing""",500,54,0.108,false
+1112,Other Vegetable (except Potato) and Melon Farming,56,6,0.1071,true
+7213,Rooming and Boarding Houses,56,6,0.1071,true
+4229,"Book, Periodical, and Newspaper Wholesalers",1011,108,0.1068,false
+6231,Nursing Care Facilities,628,67,0.1067,false
+3111,Dog and Cat Food Manufacturing,294,31,0.1054,false
+5242,All Other Insurance Related Activities,6645,695,0.1046,false
+3366,Boat Building,279,29,0.1039,false
+4219,"Jewelry, Watch, Precious Stone, and Precious Metal Wholesalers",1434,149,0.1039,false
+3261,"""Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing""",1907,198,0.1038,false
+4883,Marine Cargo Handling,212,22,0.1038,false
+5182,"""Data Processing, Hosting, and Related Services""",975,101,0.1036,false
+3336,"""Speed Changer, Industrial High-Speed Drive, and Gear Manufacturing""",155,16,0.1032,false
+3359,All Other Miscellaneous Electrical Equipment and Component Manufacturing,588,60,0.102,false
+5413,Architectural Services,11143,1118,0.1003,false
+3365,Railroad Rolling Stock Manufacturing,30,3,0.1,true
+2111,Crude Petroleum and Natural Gas Extraction,101,10,0.099,false
+2356,"Roofing, Siding, and Sheet Metal Contractors",445,44,0.0989,false
+4881,Air Traffic Control,387,38,0.0982,false
+6216,Home Health Care Services,2877,281,0.0977,false
+2331,Land Subdivision and Land Development,41,4,0.0976,true
+8113,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,2647,258,0.0975,false
+5511,"""Corporate, Subsidiary, and Regional Managing Offices""",260,25,0.0962,false
+7225,"Cafeterias, Grill Buffets, and Buffets",11762,1129,0.096,false
+5622,Hazardous Waste Treatment and Disposal,376,36,0.0957,false
+3351,"""Commercial, Industrial, and Institutional Electric Lighting Fixture Manufacturing""",387,37,0.0956,false
+3116,Animal (except Poultry) Slaughtering,503,48,0.0954,false
+4931,Farm Product Warehousing and Storage,662,63,0.0952,false
+1152,Support Activities for Animal Production,528,50,0.0947,false
+3254,Biological Product (except Diagnostic) Manufacturing,372,35,0.0941,false
+5411,All Other Legal Services,8833,830,0.094,false
+4854,School and Employee Bus Transportation,235,22,0.0936,false
+2373,"""Highway, Street, and Bridge Construction""",1135,105,0.0925,false
+5419,"""All Other Professional, Scientific, and Technical Services""",13180,1212,0.092,false
+3329,All Other Miscellaneous Fabricated Metal Product Manufacturing,2308,212,0.0919,false
+5324,"""Commercial Air, Rail, and Water Transportation Equipment Rental and Leasing""",1815,166,0.0915,false
+3332,All Other Industrial Machinery Manufacturing,1000,91,0.091,false
+2121,Bituminous Coal Underground Mining,22,2,0.0909,true
+2351,"Plumbing, Heating, and Air Conditioning Contractors",1434,130,0.0907,false
+4453,"""Beer, Wine, and Liquor Stores""",8335,753,0.0903,false
+2357,Concrete Contractors,400,36,0.09,false
+4224,Confectionery Wholesalers,1119,100,0.0894,false
+2354,"Drywall, Plastering, Acoustical, and Insulation Contractors",755,67,0.0887,false
+3112,Breakfast Cereal Manufacturing,124,11,0.0887,false
+5323,General Rental Centers,577,51,0.0884,false
+3344,"""Electronic Coil, Transformer, and Other Inductor Manufacturing""",846,74,0.0875,false
+3255,Adhesive Manufacturing,286,25,0.0874,false
+6111,Elementary and Secondary Schools,519,45,0.0867,false
+2353,Electrical Contractors,1044,90,0.0862,false
+3253,Fertilizer (Mixing Only) Manufacturing,141,12,0.0851,false
+6222,Psychiatric and Substance Abuse Hospitals,47,4,0.0851,true
+3339,"""Industrial Truck, Tractor, Trailer, and Stacker Machinery Manufacturing""",1498,127,0.0848,false
+2355,Carpentry Contractors,801,67,0.0836,false
+4247,Petroleum Bulk Stations and Terminals,375,31,0.0827,false
+2379,Other Heavy and Civil Engineering Construction,849,70,0.0824,false
+4212,Furniture Wholesalers,294,24,0.0816,false
+4213,"Brick, Stone, and Related Construction Material Wholesalers",467,38,0.0814,false
+1129,All Other Animal Production,259,21,0.0811,false
+3252,Artificial and Synthetic Fibers and Filaments Manufacturing,260,21,0.0808,false
+4217,Hardware Wholesalers,286,23,0.0804,false
+2211,Biomass Electric Power Generation,151,12,0.0795,false
+3327,"""Bolt, Nut, Screw, Rivet, and Washer Manufacturing""",3822,303,0.0793,false
+6233,Assisted Living Facilities for the Elderly,998,79,0.0792,false
+3312,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,291,23,0.079,false
+6213,"""Offices of Physical, Occupational and Speech Therapists, and Audiologists""",19341,1518,0.0785,false
+6239,Other Residential Care Facilities,334,26,0.0778,false
+3328,"""Electroplating, Plating, Polishing, Anodizing, and Coloring""",1033,80,0.0774,false
+7211,All Other Traveler Accommodation,9454,732,0.0774,false
+2359,All Other Special Trade Contractors - See Footnote 13 in the Table of Small Business Size Standards,2606,201,0.0771,false
+1153,Support Activities for Forestry,195,15,0.0769,false
+2349,All Other Heavy Construction - See Foot Note 2 in the Table of Small Business Size Standards,430,33,0.0767,false
+3353,"""Power, Distribution, and Specialty Transformer Manufacturing""",266,20,0.0752,false
+3321,Crown and Closure Manufacturing,453,34,0.0751,false
+5629,All Other Miscellaneous Waste Management Services,1616,121,0.0749,false
+3331,Construction Machinery Manufacturing,710,53,0.0746,false
+4211,Automobile and Other Motor Vehicle Wholesalers,471,35,0.0743,false
+4227,Petroleum Bulk Stations and Terminals,148,11,0.0743,false
+4226,Other Chemical and Allied Products Wholesalers,204,15,0.0735,false
+6221,General Medical and Surgical Hospitals,165,12,0.0727,false
+3121,Bottled Water Manufacturing,2164,157,0.0726,false
+5251,Health and Welfare Funds,42,3,0.0714,true
+3345,"""Automatic Environmental Control Manufacturing for Residential, Commercial, and Appliance Use""",923,65,0.0704,false
+5311,Lessors of Miniwarehouses and Self-Storage Units,3091,217,0.0702,false
+2131,Drilling Oil and Gas Wells,1283,90,0.0701,false
+3335,"""Special Die and Tool, Die Set, Jig, and Fixture Manufacturing""",1858,130,0.07,false
+3314,"""Copper Rolling, Drawing, and Extruding""",145,10,0.069,false
+3364,Aircraft Engine and Engine Parts Manufacturing,423,29,0.0686,false
+5621,Hazardous Waste Collection,1436,97,0.0675,false
+6232,Residential Intellectual and Developmental Disability Facilities,252,17,0.0675,false
+1133,Logging,961,64,0.0666,false
+4228,Beer and Ale Wholesalers,136,9,0.0662,false
+4245,Grain and Field Bean Merchant Wholesalers,272,18,0.0662,false
+7212,RV (Recreational Vehicle) Parks and Campgrounds,795,52,0.0654,false
+1111,All Other Grain Farming,138,9,0.0652,false
+1123,Broilers and Other Meat Type,3848,234,0.0608,false
+4215,Coal and Other Mineral and Ore Wholesalers,100,6,0.06,false
+3313,"""Aluminum Sheet, Plate, and Foil Manufacturing""",120,7,0.0583,false
+4218,Construction and Mining (except Oil Well) Machinery and Equipment Wholesalers,1018,58,0.057,false
+6211,"""Offices of Physicians, Mental Health Specialists""",11529,656,0.0569,false
+3326,Other Fabricated Wire Product Manufacturing,164,9,0.0549,false
+2341,Bridge and Tunnel Construction,347,19,0.0548,false
+4872,"""Scenic and Sightseeing Transportation, Water""",248,13,0.0524,false
+8122,Cemeteries and Crematories,1885,96,0.0509,false
+2122,All Other Metal Ore Mining,20,1,0.05,true
+1151,"""Crop Harvesting, Primarily by Machine""",702,35,0.0499,false
+8141,Private Households,62,3,0.0484,true
+4225,Grain and Field Bean Wholesalers,109,5,0.0459,false
+5131,Radio Networks,66,3,0.0455,true
+6212,Offices of Dentists,12864,565,0.0439,false
+1121,Beef Cattle Ranching and Farming,390,17,0.0436,false
+1142,Hunting and Trapping,48,2,0.0417,true
+1113,Apple Orchards,98,4,0.0408,true
+7132,Casinos (except Casino Hotels),29,1,0.0345,true
+1122,Hog and Pig Farming,63,2,0.0317,true
+3274,Gypsum Product Manufacturing,32,1,0.0313,true
+5132,Cable Networks,32,1,0.0313,true
+1119,All Other Miscellaneous Crop Farming,195,6,0.0308,false
+2358,Water Well Drilling Contractors,81,2,0.0247,true
+1125,Finfish Farming and Fish Hatcheries,52,1,0.0192,true
+1131,Timber Tract Operations,75,1,0.0133,true
+1124,Goat Farming,8,0,0.0,true
+4522,Department Stores ,1,0,0.0,true
+4523,All Other General Merchandise Stores ,3,0,0.0,true
+5232,Securities and Commodity Exchanges,9,0,0.0,true
+8131,Religious Organizations,5,0,0.0,true
+9241,Administration of Air and Water Resource and Solid Waste Management Programs,14,0,0.0,true
+9251,Administration of Urban Planning and Community and Rural Development,4,0,0.0,true
+9271,Space Research and Technology,1,0,0.0,true

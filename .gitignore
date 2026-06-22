@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw external pulls — large, immutable, regenerable from analysis/_ingest + MANIFEST.json.
+# We commit the manifest (URL/date/sha256/rowcount) and dataset cards, NOT the bulk files.
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.zip
+
+# OS
+.DS_Store

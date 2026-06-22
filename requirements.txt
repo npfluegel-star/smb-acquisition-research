@@ -1,0 +1,3 @@
+# Analysis dependencies. Pin majors for reproducibility.
+duckdb>=1.1,<2
+openpyxl>=3.1,<4   # read the SBA data-dictionary .xlsx

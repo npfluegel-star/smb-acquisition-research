@@ -1,0 +1,31 @@
+# OPEN QUESTIONS — live backlog, ranked
+
+> Questions raised by the work so far. Promote to an ANALYSIS/LITREVIEW/INGEST session when picked up.
+
+## High priority (directly extend the first finding)
+1. **Disentangle industry from vintage.** Charge-off rate by NAICS *within* approval-year
+   (or with vintage fixed effects), so the ~2.3× industry spread isn't confounded by GFC
+   composition. Does Health Care stay safe and Real Estate stay risky after controlling for year?
+2. **Acquisition-only subset.** `businessage` (from FY2018) flags "Change of Ownership" —
+   isolate acquisition loans vs startups vs existing firms. But FY2018+ is heavily censored;
+   what is the earliest defensible acquisition-vs-startup charge-off comparison?
+3. **Severity, not just frequency.** Bring in `grosschargeoffamount` / `grossapproval` to get
+   loss-given-default and dollar-weighted charge-off, not just count-based rates.
+
+## Medium priority
+4. **Geography cut.** Charge-off by `projectstate` / county; does the thin-market vs metro
+   pattern (Glaeser/Moretti question) show up in SBA performance?
+5. **504 comparison.** Repeat for 504 (different status code `NOT FUNDED`, CDC structure).
+   Are real-estate-secured 504 loans systematically lower-charge-off than 7(a)?
+6. **Lender concentration.** Do a few high-volume lenders (`bankname`) drive sector charge-off
+   differences (relationship-lending / Petersen–Rajan angle)?
+7. **Term & collateral controls.** `terminmonths`, `collateralind`, `revolverstatus` — how
+   much of the sector spread is just loan-structure differences?
+
+## Methodological / data
+8. **Survival-curve framing.** Replace point-in-time resolved rate with a cohort hazard /
+   Kaplan–Meier by NAICS to use the censored loans properly instead of dropping them.
+9. **Reconcile with published SBA loss rates.** Do our 14.4% (FY2000–2015) and the FY2007
+   31.6% peak match SBA's own published guarantee-purchase / loss statistics?
+10. **Dictionary drift.** Report the data-dictionary-vs-actual-codes mismatch to SBA Open Data;
+    track whether future snapshots fix it.
