@@ -406,3 +406,36 @@ to reach the 10-yr horizon), so its 2.7% 10-yr CIF is estimated off a small earl
 **not** established as genuine underwriting skill. The same vintage/censoring skepticism the writeup
 applied to the *high* anchors (Capital One/Popular, GFC-era) must apply symmetrically at the low end;
 a mature-cohort-only lender comparison is the fix.**]**
+
+---
+
+## 2026-06-22 — Lender FE / clustered SE: the Wisconsin advantage is LARGELY LENDER COMPOSITION (insignificant under lender FE); the sector effect is a robust WITHIN-lender effect
+
+**Claim.** Loan-level linear-probability charge-off regressions (resolved 7(a) FY2000–2015;
+N=800,080; 3,925 lender clusters), SEs clustered by lender: **(a) The Wisconsin advantage survives
+lender clustering but NOT lender fixed effects.** M1 (vintage FE, no lender FE): WI = **−3.9pp,
+p=0.0001**. M2 (+ lender FE): WI = **−1.6pp, p=0.16 (insignificant)** — a ~60% attenuation with the
+SE barely changing (so it's real attenuation, not lost power; ~94% power). **Once you control for
+*which lender* originated the loan, Wisconsin itself adds little** — WI's low charge-off is
+substantially a **lender-composition** effect (it is served by conservative community/regional
+banks), not a pure geographic one. (Note this is *composition*, consistent with — not contradicted
+by — the earlier finding that WI is *un*concentrated: HHI 0.039.) **(b) The 2-digit-NAICS sector
+effect survives BOTH** clustering and lender FE: the spread barely narrows (M1 9.8pp → M2 8.0pp) and
+the high-volume sectors stay highly significant (Real Estate 53 +8pp, Retail 44/45, Accommodation 72
+all p<0.001 in M2). So sector is a genuine **within-lender** effect, strongly supporting **C1**.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our estimation).
+
+**Source / method.** `analysis/lender-fe/fit_lender_fe.py` (pyfixest LPM; vintage FE [M1] and
+vintage+lender FE [M2]; CRV1 cluster on bankname; coefficients.csv, model_summary.txt).
+Built via `/cub-do` job `lender-fe-001` (reviewer done @0.97; **adversarial crosscheck run**).
+
+**Strongest objection.** **LPM, not logit** — coefficients are percentage-point differences in
+charge-off probability, not hazard ratios; a logit/cloglog could differ at the tails (the
+censoring-correct complement is the hazard model). **"Largely lender composition" is partly an
+absence-of-evidence read** (p=0.16): the within-lender WI effect is small and imprecise, identified
+only from the **238 multi-state lenders** (17,992 of 19,810 WI loans), so it bounds rather than
+zeroes the geographic effect. **Resolved-only ignores censoring.** And per the crosscheck, the
+"sector survives" claim holds for the **major** sectors but not every small one — **Mining (21)
+sign-flips to insignificant under lender FE** (its apparent protection was itself a lender-mix
+artifact). `bankname` is the current assignee, not necessarily the originator.

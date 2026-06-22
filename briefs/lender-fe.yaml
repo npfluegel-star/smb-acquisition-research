@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/lender-fe/ — loan-level charge-off regressions that test whether the Wisconsin
+  advantage and the 2-digit-NAICS sector effect SURVIVE (a) clustering standard errors by lender
+  and (b) absorbing lender fixed effects, using pyfixest. This directly answers the open caveat
+  from the hazard model (SEs not lender-clustered) and the lender-effects finding (is "it's the
+  lender" just borrower/geo selection?). Resolved 7(a) FY2000-2015; data via analysis/_lib/paths.py
+  + cohort.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/lender-fe/coefficients.csv && grep -qiw wi analysis/lender-fe/coefficients.csv && head -1 analysis/lender-fe/coefficients.csv | grep -qi 'cluster\\|std_err\\|se'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/lender-fe/fit_lender_fe.py builds a loan-level dataframe (resolved 7(a), cohort.RESOLVED + PRIMARY_FY + cohort.VALID_NAICS2) with outcome chgoff = 1 if CHGOFF else 0 (PIF=0), and covariates: wi (projectstate='WI'), naics2, log_approval, term_bucket, collateral, revolver, fy (vintage). Uses pyfixest to fit at least TWO models: (M1) chgoff ~ wi + C(naics2) + controls, fixed effects = fy, SEs CLUSTERED by lender (bankname); (M2) same but fixed effects = fy + bankname (lender FE absorbed), SEs clustered by bankname. (Optionally a feglm logit variant.)"
+  - "coefficients.csv — for M1 and M2, one row per reported covariate (model, term, coef, std_err (clustered), t, p_value, ci_low, ci_high). MUST include the wi row(s) and naics2 sector rows. Header contains a clustered-SE indicator (e.g. std_err). Deterministic."
+  - "model_summary.txt — N obs, N lenders (clusters), N FE absorbed, and the headline: WI coefficient under M1 vs M2 (does it survive lender FE?), and the sector spread under M1 vs M2."
+  - "README.md (hypothesis + disconfirming up front: WI and sector effects survive lender clustering (SEs widen but stay significant) and attenuate-but-persist under lender FE; DISCONFIRM if WI/sector go to ~0 / insignificant under lender FE => the effect is entirely lender composition/selection) and summary.md (compare to the hazard-model HRs and the resolved-rate findings; objections: linear-probability vs logit; WI under lender FE is identified only from multi-state lenders; resolved-only ignores censoring (the hazard model is the censoring-correct complement); bankname=current assignee)."
+  - "fit_lender_fe.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs: stable column/row order; round floats; reproduce byte-for-byte across two runs. (pyfixest/feols is deterministic given fixed data.)"
+  - "Use pyfixest (already installed). Module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/lender-fe/* and the one SCRIPTS line."
+max_iterations: 5

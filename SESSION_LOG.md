@@ -95,3 +95,9 @@
   (3) lenders: symmetric censoring caveat — Live Oak 2.7% is a young-book artifact (mean FY 2020).
   (4) hazard: clustering caveat — critic's premise refuted (WI has 554 lenders/HHI 0.039), effect
   robust; clustered-SE still the follow-up. All FINDINGS/READMEs corrected; determinism holds.
+- **2026-06-22 — Lender FE / clustered SE robustness — via /cub-do + crosscheck (job lender-fe-001).**
+  Shipped `analysis/lender-fe/` (pyfixest LPM; N=800,080; 3,925 lender clusters). KEY: the WI
+  advantage survives lender clustering (M1 -3.9pp p=0.0001) but NOT lender FE (M2 -1.6pp p=0.16) ->
+  WI is LARGELY LENDER COMPOSITION, not pure geography (revises the WI story). Sector survives BOTH
+  (major sectors robust within-lender; Mining(21) flips - noted). Ran reviewer+critic crosscheck
+  (divergence: minor sector-set nuance, folded in). cub: 10/11 jobs passed.

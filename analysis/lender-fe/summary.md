@@ -30,9 +30,14 @@ manifestation of a geographic advantage.
 | M1 (LPM, cluster SEs) | -0.0188 to +0.0796 pp | 20/23 sectors p < 0.05 |
 | M2 (LPM, + lender FE) | 0.0000 to +0.0801 pp | 20/23 sectors p < 0.05 |
 
-Sector effects are highly robust. The spread barely narrows from M1 to M2, and the number of
-significant sectors is identical (20/23). Under lender FE, sectors still explain substantial
-within-lender variation in charge-off rates. The hazard-model HR spread (1.07-1.94) corresponds
+Sector effects are highly robust for the MAJOR sectors. The spread barely narrows from M1 to M2,
+and the *count* of significant sectors is identical (20/23) — though the SET shifts slightly:
+**[Crosscheck 2026-06-22:** Mining (NAICS 21, a small sector) sign-flips from significantly
+protective in M1 (−0.019 pp, p=0.026) to ~0 / insignificant in M2 (p=0.84) — i.e. its apparent
+protection was itself a lender-composition artifact — while Mgmt-of-Companies (55) enters. So
+"sector survives lender FE" holds robustly for the high-volume sectors (Real Estate 53, Retail
+44/45, Accommodation 72 all stay highly significant) but NOT for every small sector.**]** Under
+lender FE, sectors still explain substantial within-lender variation in charge-off rates. The hazard-model HR spread (1.07-1.94) corresponds
 to absolute differences in charge-off probability ranging from ~1 pp to ~8 pp, consistent with
 the LPM M1 sector range of 8.0 pp.
 
