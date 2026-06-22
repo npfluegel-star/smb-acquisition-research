@@ -39,6 +39,7 @@ import duckdb
 HERE = os.path.dirname(os.path.abspath(__file__))
 import sys; sys.path.insert(0, os.path.join(HERE, "..", "_lib"))
 from paths import raw_dir
+from cohort import RESOLVED, PRIMARY_FY, VALID_NAICS2
 RAW = raw_dir()
 GLOB = os.path.join(RAW, "foia-7a-*.csv")
 
@@ -55,10 +56,15 @@ SECTOR2 = {
 }
 
 con = duckdb.connect()
+# View `r` applies cohort.RESOLVED AND cohort.PRIMARY_FY AND cohort.VALID_NAICS2 at load
+# time (the valid-NAICS subset: N=800,105, 14.6%).  The canonical OVERALL base rate = 14.4%
+# (N=815,101) uses RESOLVED + PRIMARY_FY without VALID_NAICS2; the ~15k dropped invalid-NAICS
+# loans charge off at a higher rate, raising the sector-work base rate by ~0.2 pp.
+# Raw expressions are used in the WHERE clause because SQL aliases are not available there.
 con.execute(f"""
 CREATE VIEW r AS
 SELECT
-    upper(replace(trim(loanstatus),' ','')) AS status,
+    upper(replace(trim(loanstatus),' ','')) AS status_norm,
     TRY_CAST(approvalfy AS INTEGER)          AS fy,
     substr(trim(naicscode),1,2)              AS naics2,
     TRY_CAST(replace(replace(trim(grossapproval),'$',''),',','') AS DOUBLE)        AS approval_amt,

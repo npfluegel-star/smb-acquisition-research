@@ -36,6 +36,7 @@ import duckdb
 HERE = os.path.dirname(os.path.abspath(__file__))
 import sys; sys.path.insert(0, os.path.join(HERE, "..", "_lib"))
 from paths import raw_dir
+from cohort import RESOLVED, PRIMARY_FY, VALID_NAICS2
 RAW = raw_dir()
 GLOB = os.path.join(RAW, "foia-7a-*.csv")
 PRIMARY_MIN_FY, PRIMARY_MAX_FY = 2000, 2015
@@ -60,7 +61,7 @@ con = duckdb.connect()
 con.execute(f"""
 CREATE VIEW loans AS
 SELECT
-    upper(replace(trim(loanstatus), ' ', '')) AS status,
+    upper(replace(trim(loanstatus), ' ', '')) AS status_norm,
     TRY_CAST(approvalfy AS INTEGER)           AS fy,
     substr(trim(naicscode), 1, 2)             AS naics2,
     substr(trim(naicscode), 1, 4)             AS naics4,
@@ -68,9 +69,9 @@ SELECT
 FROM read_csv_auto('{GLOB}', ALL_VARCHAR=true, sample_size=-1, union_by_name=true)
 """)
 
-# Resolved-loan helpers reused below.
-RESOLVED = "status IN ('PIF','CHGOFF')"
-PRIMARY = f"{RESOLVED} AND fy BETWEEN {PRIMARY_MIN_FY} AND {PRIMARY_MAX_FY}"
+# Resolved-loan helpers reused below (imported from _lib/cohort.py).
+# RESOLVED and PRIMARY_FY come from cohort; PRIMARY combines both.
+PRIMARY = f"{RESOLVED} AND {PRIMARY_FY}"
 
 
 def write_csv(sql, path):
@@ -82,11 +83,11 @@ def write_csv(sql, path):
 naics2_sql = f"""
 SELECT naics2,
        count(*)                                              AS n_resolved,
-       sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END)      AS n_chgoff,
-       sum(CASE WHEN status='PIF'    THEN 1 ELSE 0 END)      AS n_pif,
-       round(sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END)*1.0/count(*), 4) AS chargeoff_rate
+       sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END)      AS n_chgoff,
+       sum(CASE WHEN status_norm='PIF'    THEN 1 ELSE 0 END)      AS n_pif,
+       round(sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END)*1.0/count(*), 4) AS chargeoff_rate
 FROM loans
-WHERE {PRIMARY} AND naics2 IS NOT NULL AND naics2 <> '' AND naics2 <> '0'
+WHERE {PRIMARY} AND {VALID_NAICS2}
 GROUP BY naics2
 ORDER BY chargeoff_rate DESC
 """
@@ -104,8 +105,8 @@ naics4_sql = f"""
 SELECT naics4,
        min(naics_desc)                                       AS naics_desc,
        count(*)                                              AS n_resolved,
-       sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END)      AS n_chgoff,
-       round(sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END)*1.0/count(*), 4) AS chargeoff_rate,
+       sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END)      AS n_chgoff,
+       round(sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END)*1.0/count(*), 4) AS chargeoff_rate,
        (count(*) < {THIN_N})                                 AS thin_cell
 FROM loans
 WHERE {PRIMARY} AND naics4 IS NOT NULL AND length(naics4)=4
@@ -116,13 +117,13 @@ ORDER BY chargeoff_rate DESC, naics4
 # ---- Output 3: cohort sensitivity (ALL fiscal years), shows censoring + vintage ----
 cohort_sql = """
 SELECT fy,
-       sum(CASE WHEN status IN ('PIF','CHGOFF') THEN 1 ELSE 0 END) AS n_resolved,
-       sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END)           AS n_chgoff,
-       sum(CASE WHEN status='CURR'   THEN 1 ELSE 0 END)           AS n_current,
-       round(sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END)*1.0
-             / nullif(sum(CASE WHEN status IN ('PIF','CHGOFF') THEN 1 ELSE 0 END),0), 4) AS chargeoff_rate,
-       round(sum(CASE WHEN status='CURR' THEN 1 ELSE 0 END)*1.0
-             / nullif(sum(CASE WHEN status IN ('PIF','CHGOFF','CURR') THEN 1 ELSE 0 END),0), 4) AS pct_still_current
+       sum(CASE WHEN status_norm IN ('PIF','CHGOFF') THEN 1 ELSE 0 END) AS n_resolved,
+       sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END)           AS n_chgoff,
+       sum(CASE WHEN status_norm='CURR'   THEN 1 ELSE 0 END)           AS n_current,
+       round(sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END)*1.0
+             / nullif(sum(CASE WHEN status_norm IN ('PIF','CHGOFF') THEN 1 ELSE 0 END),0), 4) AS chargeoff_rate,
+       round(sum(CASE WHEN status_norm='CURR' THEN 1 ELSE 0 END)*1.0
+             / nullif(sum(CASE WHEN status_norm IN ('PIF','CHGOFF','CURR') THEN 1 ELSE 0 END),0), 4) AS pct_still_current
 FROM loans
 WHERE fy BETWEEN 1991 AND 2026
 GROUP BY fy ORDER BY fy
@@ -135,8 +136,8 @@ write_csv(cohort_sql, os.path.join(HERE, "cohort_sensitivity.csv"))
 
 # ---- Console summary ----
 overall = con.execute(f"""
-SELECT count(*) n, sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END) co,
-       round(sum(CASE WHEN status='CHGOFF' THEN 1 ELSE 0 END)*1.0/count(*),4) rate
+SELECT count(*) n, sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END) co,
+       round(sum(CASE WHEN status_norm='CHGOFF' THEN 1 ELSE 0 END)*1.0/count(*),4) rate
 FROM loans WHERE {PRIMARY}
 """).fetchone()
 print(f"\nPRIMARY COHORT FY{PRIMARY_MIN_FY}-{PRIMARY_MAX_FY}, 7(a), resolved-only:")
