@@ -1,0 +1,112 @@
+# Result — Buyer Equity-Return Model: SBA-Financed Micro-Acquisition
+
+Parameter-driven model; all assumptions stated. Only p_fail is empirical.
+Regenerable via `python required_return_model.py`. Deterministic; byte-for-byte reproducible.
+
+---
+
+## STRONGEST OBJECTIONS / CEILINGS (read first)
+
+1. **Only p_fail is empirical.** The 5yr charge-off CIF (8.3%) and 10yr CIF (12.7%) come
+   from `analysis/survival` (all-7(a) FY2000-2015). Every other input -- SDE multiple,
+   growth rate, buyer salary, exit multiple -- is an **assumption**. This model is a
+   structured what-if, not a measured IRR. Do not interpret the expected IRR as a real
+   historical or expected return.
+
+2. **Personal guarantees make failure worse than -100% to equity.** SBA requires personal
+   guarantees on all 7(a) loans. The model assumes failure => total equity loss (payoff = 0).
+   In reality, a failed borrower may owe the remaining loan balance personally, making the
+   economic loss LARGER than the down payment. The model is optimistic about the downside.
+
+3. **Taxes and capex are omitted (optimistic ceiling).** FCFE in this model =
+   SDE_t - w*SDE0 - debt_service. Real after-tax levered equity cash flow requires
+   subtracting federal + state income taxes and maintenance capex. These omissions likely
+   overstate the survive IRR by 10-20 percentage points.
+
+4. **p_fail is all-7(a), not acquisition-specific.** Acquisition loans (businessage =
+   'Change of Ownership') are only identifiable in FY2018+ data and are heavily
+   right-censored. The acquisition-specific 3yr CIF (~3%) in `analysis/acquisition-subset`
+   is provisional. The all-7(a) 5yr CIF (8.3%) is the best available empirical figure.
+
+5. **Multiples are seller-marketed.** BizBuySell median multiples are from listing and
+   closed-transaction data self-reported by brokers. They are selection-biased toward
+   successfully-brokered deals with adequate documentation. True transaction multiples for
+   less-documentable micro-businesses may be lower.
+
+6. **No illiquidity or key-person premium.** Public equity (the benchmark at 9%) is
+   continuously liquid. A micro-acquisition is illiquid, owner-dependent, and single-name
+   concentrated. A risk-adjusted benchmark comparison should add 3-5pp for these factors,
+   which would shrink the implied alpha.
+
+---
+
+## Headline Numbers (base case)
+
+| Metric | Value | Notes |
+|---|---|---|
+| Survive IRR | **62.2%** | IF all assumptions hold and the business does NOT fail |
+| p_fail (5yr empirical) | **8.3%** | All-7(a) CIF, empirical (analysis/survival) |
+| Expected IRR | **48.9%** | Survive IRR weighted by (1 - p_fail); failure => equity loss |
+| Public-equity benchmark | 9.0% | Long-run approximate equity return |
+| Risk premium (expected) | +39.9pp | Expected IRR minus benchmark |
+| MOIC (survive) | 7.99x | Undiscounted total return on equity if no failure |
+| Breakeven exit multiple | **1.25x SDE** | M_exit at which survive IRR = 9% benchmark |
+
+Base assumptions: M_buy=3.0, e=10%, r=11.5%, T=10yr, w=50%, g=3%, H=5yr, M_exit=3.0.
+
+The wide gap between expected IRR (49%) and benchmark (9%) is primarily explained by:
+(a) taxes and capex omitted (optimistic ceiling); (b) no illiquidity premium in benchmark;
+(c) SDE multiple and growth rate are assumptions, not measured; (d) the model shows
+compensation structure clearly -- but the absolute level is inflated by the optimistic inputs.
+
+---
+
+## Which Sensitivities Move It Most
+
+From `sensitivity_oneway.csv`, expected_irr ranges:
+
+| Parameter | Low expected IRR | High expected IRR | Range |
+|---|---|---|---|
+| **M_exit** | 30.5% (M_exit=2.0) | 61.2% (M_exit=4.0) | ~31pp |
+| **H (horizon)** | 61.8% (H=3) | 33.5% (H=10) | ~28pp |
+| **M_buy** | 64.0% (M_buy=2.0) | 38.3% (M_buy=4.0) | ~26pp |
+| **g (SDE growth)** | 34.7% (g=0.00) | 60.1% (g=0.06) | ~25pp |
+| **w (buyer salary)** | 57.3% (w=0.35) | 38.2% (w=0.65) | ~19pp |
+| **r (rate)** | 52.6% (r=0.09) | 44.8% (r=0.14) | ~8pp |
+| **p_fail** | 50.6% (p_fail=0.03) | 44.2% (p_fail=0.22) | ~6pp |
+
+**Key findings from sensitivity:**
+
+1. **M_exit, M_buy, g, H, and w dominate the return.** These are all assumptions. The
+   model is highly sensitive to inputs we cannot measure from the SBA data.
+
+2. **p_fail (the only empirical input) has the smallest range** (~6pp from 3% to 22%).
+   Even using the GFC-worst-case failure rate (22%), expected IRR stays at 44% -- far above
+   benchmark. The failure risk adjustment is real but modest relative to the cash-flow
+   assumptions.
+
+3. **Low SDE growth (g=0.00) is the hardest stress.** If the acquired business does not
+   grow (consistent with Haltiwanger et al. finding that small old firms grow slowly),
+   expected IRR falls to 35% -- still above benchmark but substantially lower.
+
+4. **Salary friction (w) matters.** If the buyer must pay themselves a large salary
+   (w=0.65 of SDE), expected IRR drops to 38%. Buyers who undercount their own
+   compensation systematically overstate returns.
+
+---
+
+## Hypothesis Assessment
+
+**Hypothesis C5:** Once failure risk + leverage + illiquidity are priced, the modeled
+return is mostly compensation, not alpha.
+
+**Model result: DISCONFIRMED in the raw arithmetic.** The base expected IRR (49%) far
+exceeds the benchmark (9%) even with failure risk included. However, this apparent alpha
+is almost entirely explained by: taxes and capex omitted (~10-20pp overstatement);
+no illiquidity/key-person premium in the benchmark (~3-5pp gap); and optimistic SDE-growth
+and exit-multiple assumptions.
+
+When these corrections are applied (outside this model's scope), the hypothesis may hold.
+The key insight is that **compensation vs. alpha cannot be resolved without observed
+multiples, tax rates, and actual SDE time series** -- all of which require data beyond the
+SBA loan file. This is a later calibration phase.
