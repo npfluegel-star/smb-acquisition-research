@@ -69,4 +69,12 @@ for r in out_rows:
           f"matched={r['matched']:>2} ({(r['match_rate_of_ok'] or 0):.0%} of ok) -> "
           f"inactive {r['pct_inactive_of_matched'] or 0:.0%}, active {r['pct_active_of_matched'] or 0:.0%}")
 print(f"\n2x2 on matched: CHGOFF[inactive={a} active={b}]  PIF[inactive={c} active={d}]")
-print(f"Odds ratio (charge-off -> dissolved/inactive) = {orr:.2f}  (>>1 supports the proxy C4)")
+print(f"Odds ratio (charge-off -> dissolved/inactive) = {orr:.2f}")
+try:
+    from scipy.stats import fisher_exact
+    fp = fisher_exact([[a, b], [c, d]])[1]
+    sig = "NOT statistically significant" if fp > 0.05 else "significant"
+    print(f"Fisher exact p = {fp:.3f} -> {sig} at 0.05. At this N the data are consistent with NO")
+    print("association (OR=1); the OR is a descriptive hint only, not evidence. (Crosscheck 2026-06-22.)")
+except Exception as e:
+    print(f"(fisher p unavailable: {e})")

@@ -1,2 +1,2 @@
-M_buy,e,r,T,w,g,H,M_exit,benchmark,p_fail,loan_payment_A,equity_E,loan_L,SDE_H,net_exit_equity,survive_irr,moic_survive,expected_moic,expected_irr,risk_premium_survive,risk_premium_expected,breakeven_exit_multiple
-3.0,0.1,0.115,10,0.5,0.03,5,3.0,0.09,0.083,0.468118,0.3,2.7,1.159274,1.769247,0.621967,7.990215,7.327027,0.489312,0.531967,0.399312,1.25242
+M_buy,e,r,T,w,g,H,M_exit,benchmark,p_fail,loan_payment_A,equity_E,loan_L,SDE_H,net_exit_equity,survive_irr,moic_survive,expected_moic,expected_irr,annualized_expected_moic,risk_premium_survive,risk_premium_expected,breakeven_exit_multiple
+3.0,0.1,0.115,10,0.5,0.03,5,3.0,0.09,0.083,0.468118,0.3,2.7,1.159274,1.769247,0.621967,7.990215,7.327027,0.487344,0.489312,0.531967,0.397344,1.25242

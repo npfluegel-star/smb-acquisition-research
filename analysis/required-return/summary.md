@@ -3,6 +3,22 @@
 Parameter-driven model; all assumptions stated. Only p_fail is empirical.
 Regenerable via `python required_return_model.py`. Deterministic; byte-for-byte reproducible.
 
+> **CROSSCHECK CORRECTION (2026-06-22) — supersedes stale figures below.** An adversarial
+> cross-check found the prior headline "expected IRR" used `(E[MOIC])^(1/H)−1` (annualized
+> *expected* MOIC), which by Jensen's inequality **overstates** the probability-weighted return,
+> badly so at high p_fail. **`expected_irr` is now the honest probability-weighted per-path
+> return** `(1−p_fail)·survive_irr + p_fail·(−100%)`; the old quantity is retained as
+> `annualized_expected_moic`. Corrected numbers:
+> - **Base expected_irr ≈ 48.7%** (≈ the old 48.9% at base — they coincide only when p_fail is low).
+> - **At the GFC-vintage p_fail=0.22, expected_irr = 26.5%** (the old metric read 44.2%).
+> - **Consequently p_fail is now a MAJOR driver (~31pp range, 57%→26%), NOT "barely 6pp"** as
+>   previously stated — that earlier conclusion was an artifact of the wrong metric. Assumptions
+>   still dominate (M_buy ~86pp, operator salary w ~56pp), but failure risk matters a lot.
+> - This *strengthens* the C5 story: under a downturn-vintage failure rate the modeled return
+>   falls toward the benchmark, so the apparent "alpha" is even more fragile than first reported.
+> Figures in the body below that predate this correction should be read against the regenerated
+> `base_case.csv` / `sensitivity_oneway.csv`.
+
 ---
 
 ## STRONGEST OBJECTIONS / CEILINGS (read first)

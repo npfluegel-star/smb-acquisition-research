@@ -243,13 +243,17 @@ that they are now *labeled* and *defined in one place*, not silently divergent.
 **Claim.** A transparent, deterministic buyer equity-return model — combining the *empirical*
 default risk (all-7(a) charge-off CIF: 5yr 8.3%) with stated deal-economics assumptions — gives,
 at base assumptions (3.0× SDE entry, 10% equity, 11.5% rate, 10-yr term, 0.5×SDE operator
-salary, 3% growth, 5-yr hold, no multiple expansion): **survive-IRR ~62%, expected-IRR ~49%**
-(failure = total equity loss), MOIC-if-survive ~8×, breakeven exit multiple ~1.25× SDE. **The
-headline is NOT that number** — it is that the result is dominated by *assumptions we cannot
-measure* (exit multiple, entry multiple, SDE growth, horizon, operator salary each move expected
-IRR by ~20–30pp), while **the only empirical input, p_fail, barely moves it (~6pp from 3%→22%)**.
-The model is an optimistic **ceiling** (omits taxes/capex; treats failure as only −100% despite
-SBA personal guarantees; uses seller-marketed multiples; no illiquidity/key-person premium).
+salary, 3% growth, 5-yr hold, no multiple expansion): **survive-IRR ~62%, expected-IRR ~48.7%**
+(probability-weighted per-path: (1−p)·survive_irr + p·(−100%)), MOIC-if-survive ~8×, breakeven
+exit multiple ~1.25× SDE. **The headline is NOT that number** — it is that the result is dominated
+by *assumptions we cannot measure* (entry multiple ~86pp, operator salary ~56pp, SDE growth ~37pp,
+horizon/exit ~28–31pp). **[CORRECTED 2026-06-22 via adversarial crosscheck:** the prior version
+reported expected-IRR as `(E[MOIC])^(1/H)−1`, which overstates the probability-weighted return at
+high p_fail, and wrongly concluded "p_fail barely moves it (~6pp)." With the corrected metric
+**p_fail is a major driver — ~31pp range (57% at 3% → 26.5% at the GFC-vintage 22%)** — so failure
+risk matters a lot, and the apparent "alpha" collapses toward the benchmark under a downturn
+failure rate.**]** The model is an optimistic **ceiling** (omits taxes/capex; treats failure as
+only −100% despite SBA personal guarantees; uses seller-marketed multiples; no illiquidity premium).
 
 **Evidence tier.** `[INFERRED]` (a labeled model) built on one `[PRIMARY]`/`[INFERRED]` input
 (the survival CIF). **Not a measured or expected return.**
@@ -328,8 +332,13 @@ independent → SEs likely understated; clustered/mixed-effects is the follow-up
 proportional discrete hazard (the GFC vintage effect is plausibly non-proportional — a
 sector×vintage interaction is untested here). Cause-specific (PIF treated as censoring), so HRs are
 charge-off-specific, not all-exit. `projectstate='WI'` is project location, not borrower residence,
-and the WI HR could still partly reflect its concentrated community-bank lenders (lender identity
-is uncontrolled). Size-quintile is collinear with term/sector.
+and lender identity is uncontrolled. Size-quintile is collinear with term/sector. **[Crosscheck
+2026-06-22:** a critic argued the WI significance could be an artifact of lender clustering if WI
+loans were concentrated in a few lenders — but our `analysis/lenders` result refutes that premise:
+**WI has 554 distinct lenders and is *less* concentrated than the national median (HHI 0.039)**, so
+clustering would modestly widen the WI SE, not erase a 26%-lower-hazard effect (z=−12.4 survives
+even a 3× SE inflation). The clustered-SE computation remains the rigorous follow-up; the *direction
+and magnitude* are robust.**]**
 
 ---
 
@@ -339,7 +348,12 @@ is uncontrolled). Size-quintile is collinear with term/sector.
 **directional** signal supporting claim C4 (loan outcome tracks business outcome): among the 9
 borrowers we could match to a registered entity, **charged-off borrowers were dissolved 4/4 (100%)**
 while **paid-in-full borrowers were 2 dissolved / 2 active** (Haldane odds ratio ≈ **9.0** for
-charge-off → dissolved). **This is a weak hint, not a validation.**
+charge-off → dissolved). **This is NOT even a statistically significant hint: Fisher exact
+p = 0.43** (two-sided) — at N=9 the data are fully consistent with *no association* (OR=1).
+**[Added 2026-06-22 via adversarial crosscheck.]** Treat the OR as descriptive only. Moreover,
+WI "Administratively Dissolved" usually means *failure to file an annual report*, not business
+closure, so even the *direction* of the proxy is uncertain. **This is at most a feasibility
+demonstration, not evidence for C4.**
 
 **Evidence tier.** `[PRIMARY]` (WI DFI public registry) + `[INFERRED]` (our match/computation),
 but **preliminary**.
@@ -385,4 +399,10 @@ vintage, geography, and loan structure (the hazard model is the adjusted test; a
 effect / clustered model is the rigorous follow-up). `bankname` is the *current* assignee, not
 necessarily the originator, and secondary-market sales muddy attribution. HHI is computed on loan
 *counts*, not dollars. So "it's the lender" is a strong descriptive pattern whose causal share
-(lender underwriting vs the borrowers they select) is not identified here.
+(lender underwriting vs the borrowers they select) is not identified here. **[Added 2026-06-22 via
+adversarial crosscheck:** the *low* anchor is partly a **censoring/young-book artifact** —
+Live Oak's mean approval FY is **2020** (only ~1,651 of 17,477 loans are pre-2013, i.e. old enough
+to reach the 10-yr horizon), so its 2.7% 10-yr CIF is estimated off a small early cohort and is
+**not** established as genuine underwriting skill. The same vintage/censoring skepticism the writeup
+applied to the *high* anchors (Capital One/Popular, GFC-era) must apply symmetrically at the low end;
+a mature-cohort-only lender comparison is the fix.**]**

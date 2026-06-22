@@ -188,13 +188,21 @@ def run_model(
     # MOIC (survive)
     moic_survive = (sum(fcfe) + net_exit_equity) / E
 
-    # Expected returns (failure => total equity loss, recovery = 0)
+    # Expected returns (failure => total equity loss, recovery = 0).
+    # expected_moic = probability-weighted terminal wealth multiple.
     expected_moic = (1 - p_fail) * moic_survive + p_fail * 0.0
-    expected_irr = expected_moic ** (1.0 / H) - 1
+    # annualized_expected_moic = annualize the EXPECTED wealth: (E[MOIC])^(1/H)-1.  This is a
+    # legitimate convention but, by Jensen's inequality, it does NOT equal the probability-
+    # weighted per-path return and OVERSTATES it when p_fail is high (it under-penalizes the
+    # -100% failure tail).  [Crosscheck 2026-06-22: critic flagged this; base ~equal, but at
+    # p_fail=0.22 it reads 44% vs the honest 27%.]
+    annualized_expected_moic = expected_moic ** (1.0 / H) - 1
+    # expected_irr = the HONEST headline: probability-weighted per-path return, failure = -100%.
+    expected_irr = ((1 - p_fail) * survive_irr + p_fail * (-1.0)) if survive_irr is not None else None
 
     # Risk premiums
     risk_premium_survive = (survive_irr - benchmark) if survive_irr is not None else None
-    risk_premium_expected = expected_irr - benchmark
+    risk_premium_expected = (expected_irr - benchmark) if expected_irr is not None else None
 
     # Breakeven exit multiple: M_exit such that survive_IRR == benchmark
     # Breakeven exit multiple: M_exit such that survive_IRR == benchmark.
@@ -242,7 +250,8 @@ def run_model(
         "survive_irr": round(survive_irr, 6) if survive_irr is not None else None,
         "moic_survive": round(moic_survive, 6),
         "expected_moic": round(expected_moic, 6),
-        "expected_irr": round(expected_irr, 6),
+        "expected_irr": round(expected_irr, 6) if expected_irr is not None else None,
+        "annualized_expected_moic": round(annualized_expected_moic, 6),
         "risk_premium_survive": round(risk_premium_survive, 6) if risk_premium_survive is not None else None,
         "risk_premium_expected": round(risk_premium_expected, 6),
         "breakeven_exit_multiple": round(breakeven_exit_multiple, 6) if breakeven_exit_multiple is not None else None,
@@ -256,7 +265,7 @@ def run_model(
 BASE_CASE_COLUMNS = [
     "M_buy", "e", "r", "T", "w", "g", "H", "M_exit", "benchmark", "p_fail",
     "loan_payment_A", "equity_E", "loan_L", "SDE_H", "net_exit_equity",
-    "survive_irr", "moic_survive", "expected_moic", "expected_irr",
+    "survive_irr", "moic_survive", "expected_moic", "expected_irr", "annualized_expected_moic",
     "risk_premium_survive", "risk_premium_expected", "breakeven_exit_multiple",
 ]
 
@@ -269,7 +278,7 @@ def write_base_case(results: dict, path: str) -> None:
 
 
 SENSITIVITY_COLUMNS = [
-    "parameter", "value_label", "value", "survive_irr", "expected_irr",
+    "parameter", "value_label", "value", "survive_irr", "expected_irr", "annualized_expected_moic",
 ]
 
 # Sensitivity sweeps — (parameter_name, [(label, override_kwargs), ...])
@@ -335,6 +344,7 @@ def write_sensitivity(path: str) -> None:
                 "value": param_value,
                 "survive_irr": res["survive_irr"],
                 "expected_irr": res["expected_irr"],
+                "annualized_expected_moic": res["annualized_expected_moic"],
             })
 
     with open(path, "w", newline="") as fh:

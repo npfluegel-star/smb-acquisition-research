@@ -22,8 +22,10 @@ as often as paid-in-full ones (OR ≈ 1) — the loan record would then NOT trac
   Only **32 successful** lookups (16 per outcome). A robust validation needs the **bulk DFI file**
   (see `data/cards/wisconsin-entity-sources.md`), not scraping.
 - Among the 9 matched entities: **CHGOFF 4/4 dissolved (100%)**, **PIF 2 dissolved / 2 active / 1
-  unknown** → Haldane odds ratio ≈ **9.0**. **Directionally consistent with C4**, but N=9 is far too
-  small to validate anything.
+  unknown** → Haldane odds ratio ≈ **9.0**, but **Fisher exact p = 0.43 — NOT statistically
+  significant**; at N=9 the data are consistent with no association (OR=1). So this is a
+  *feasibility demonstration*, not even a significant hint. (Also: "Administratively Dissolved"
+  usually = failure-to-file an annual report, not closure — the proxy direction itself is uncertain.)
 - **Name matching is lossy:** only ~25–31% of *successful* lookups matched a registered entity —
   many SBA borrowers are sole proprietors / DBAs / registered under a different legal name. The
   validation can only ever speak to the matchable (more-formal-entity) subset.

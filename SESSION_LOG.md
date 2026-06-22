@@ -86,3 +86,12 @@
   WORST at 16.6%); ~10× spread across top-30 lenders (Live Oak 2.7% .. Popular 31.8% CIF); WI is
   LESS concentrated than median (HHI 0.039) so its advantage is NOT a concentration story.
   Descriptive (lender vs borrower selection unidentified). cub: 9/10 jobs passed.
+- **2026-06-22 — /cub-crosscheck (adversarial) on 4 artifacts + FIXES.** Ran reviewer+critic
+  independently on required-return, hazard, lenders, C4. **4/4 DIVERGED** (reviewer pass, critic
+  fail) — each critic found a real issue the reviewer-only checks missed. Fixes: (1) required-return
+  Expected_IRR was E[MOIC]^(1/H)-1 (overstates at high p_fail) → replaced with prob-weighted
+  per-path return; p_fail now a ~31pp driver (not "6pp"), base 48.7%, stress(p=.22) 26.5%.
+  (2) C4: added Fisher p=0.43 (NOT significant) + dissolved≠closure → demoted to feasibility demo.
+  (3) lenders: symmetric censoring caveat — Live Oak 2.7% is a young-book artifact (mean FY 2020).
+  (4) hazard: clustering caveat — critic's premise refuted (WI has 554 lenders/HHI 0.039), effect
+  robust; clustered-SE still the follow-up. All FINDINGS/READMEs corrected; determinism holds.
