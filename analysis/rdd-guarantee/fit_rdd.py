@@ -295,7 +295,10 @@ print(f"  Total RESOLVED loans FY{CLEAN_FY_MIN}-{CLEAN_FY_MAX}: {len(rdd_raw):,}
 # Build outcome + running variable
 rdd_raw["chgoff"] = (rdd_raw["status_norm"] == "CHGOFF").astype(float)
 rdd_raw["x"] = rdd_raw["approval_amt"] - CUTOFF
-rdd_raw["D"] = (rdd_raw["x"] >= 0).astype(float)
+# SBA rule: loans > $150k get the 75% (treatment) guarantee; loans AT exactly $150k get 85%
+# (control). So D = 1 iff x > 0 (NOT x >= 0). [Crosscheck 2026-06-22: the exact-$150,000 heap
+# (~38k loans) must sit on the CONTROL side; a donut spec below additionally drops the heap.]
+rdd_raw["D"] = (rdd_raw["x"] > 0).astype(float)
 
 overall_chgoff_rate = rdd_raw["chgoff"].mean()
 print(f"  Overall charge-off rate in sample: {overall_chgoff_rate:.4f}")
@@ -306,13 +309,17 @@ print(f"  Overall charge-off rate in sample: {overall_chgoff_rate:.4f}")
 # Robust HC1 SEs; round coef+se before deriving t/p
 # ---------------------------------------------------------------------------
 BANDWIDTHS = [25_000, 50_000]
+# spec: 'full' uses all loans in [-h,h]; 'donut2.5k' excludes |x|<=$2,500 to drop the
+# round-number heap at $150k (the standard remedy for heaping at an RDD cutoff).
+DONUTS = [("full", 0), ("donut2.5k", 2_500)]
 
 rdd_rows = []
-for h in BANDWIDTHS:
-    sub = rdd_raw[rdd_raw["x"].abs() <= h].copy()
+for spec_name, donut in DONUTS:
+  for h in BANDWIDTHS:
+    sub = rdd_raw[(rdd_raw["x"].abs() <= h) & (rdd_raw["x"].abs() > donut)].copy()
     n = len(sub)
     if n < 20:
-        print(f"  h={h}: too few observations ({n}), skipping")
+        print(f"  {spec_name} h={h}: too few observations ({n}), skipping")
         continue
 
     # Triangular kernel weights: w = 1 - |x|/h
@@ -349,6 +356,7 @@ for h in BANDWIDTHS:
     ci_high = round(coef + 1.96 * se, 6)
 
     rdd_rows.append({
+        "spec":                   spec_name,
         "bandwidth":              h,
         "n":                      n,
         "discontinuity_estimate": coef,
@@ -367,7 +375,7 @@ for h in BANDWIDTHS:
     print(f"    95% CI: [{ci_low:+.6f}, {ci_high:+.6f}]")
 
 rdd_path = os.path.join(OUT_DIR, "rdd_estimates.csv")
-fieldnames = ["bandwidth", "n", "discontinuity_estimate", "std_err", "t", "p_value",
+fieldnames = ["spec", "bandwidth", "n", "discontinuity_estimate", "std_err", "t", "p_value",
               "ci_low", "ci_high"]
 with open(rdd_path, "w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=fieldnames)

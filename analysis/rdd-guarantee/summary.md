@@ -1,5 +1,12 @@
 # Summary: RDD at the $150k SBA 7(a) Guarantee Threshold
 
+> **CROSSCHECK CORRECTION (2026-06-22) — supersedes figures below.** The exact-$150k heap was
+> mis-assigned to the treatment side; corrected to `D = x>0` (loans AT $150k get the 85% control
+> guarantee) plus a **donut** spec dropping the |x|≤$2,500 heap. Result: the discontinuity FLIPS to
+> **positive ~+2pp and stays insignificant (p=0.15–0.22), donut-robust** — the prior "negative, in
+> the hypothesized direction" was a boundary-assignment artifact. **No credible threshold effect;
+> the RDD is invalid (9.7× heaping; weak first stage).** See the regenerated `rdd_estimates.csv`.
+
 ## BUNCHING RESULT FIRST: The RDD is very likely invalid.
 
 The $150,000 approval amount bin [$150k, $155k) contains **38,671 loans** in the primary

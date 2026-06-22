@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/rdd-guarantee/ — a regression-discontinuity design at the $150,000 SBA 7(a)
+  loan-size threshold, where the SBA guarantee rate steps from 85% (loans <= $150k) to 75%
+  (loans > $150k). Test whether the guarantee-rate change causes a DISCONTINUITY in charge-off
+  at $150k (a lender-incentive / screening effect), after first checking for manipulation
+  (bunching) with a McCrary-style density test. Honest about the threshold-rule caveats. Resolved
+  7(a); data via analysis/_lib/paths.py + cohort.py.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/rdd-guarantee/rdd_estimates.csv && test -f analysis/rdd-guarantee/density_bins.csv && head -1 analysis/rdd-guarantee/rdd_estimates.csv | grep -qi 'discontinuity\\|estimate\\|coef'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/rdd-guarantee/fit_rdd.py first VERIFIES the institutional setup empirically: confirm the guarantee rate (sba_guar_amt/approval_amt) actually steps near $150k by tabulating mean guarantee fraction in $10k approval-amount bins around $150k (write guarantee_by_bin.csv). Restrict the RDD sample to approval fiscal years where the 85/75-at-$150k rule held cleanly (exclude Recovery-Act years ~FY2009-2010 and any window where guarantee% was temporarily raised — justify the window from the guarantee_by_bin pattern and document it)."
+  - "MANIPULATION CHECK: density_bins.csv — count of loans in fine approval-amount bins (e.g. $5k) in a window around $150k (e.g. $100k-$200k), to reveal bunching just below $150k. Report a simple McCrary-style log-density discontinuity estimate (or at minimum the bin counts + a clear statement of whether there is visible bunching just under $150k, which would INVALIDATE a clean RDD)."
+  - "RDD ESTIMATE: rdd_estimates.csv — local-linear RDD of charge-off (1/0 over the resolved set) on the running variable (approval_amt - 150000), with separate slopes on each side, within at least 2 bandwidths (e.g. ±$25k and ±$50k); columns: bandwidth, n, discontinuity_estimate (charge-off jump at $150k, treated side = above), std_err, t, p_value, ci_low, ci_high. Header contains 'discontinuity' or 'estimate'. Deterministic (round before deriving t/p)."
+  - "README.md (hypothesis + disconfirming up front: the lower 75% guarantee ABOVE $150k gives lenders more skin in the game => tighter screening => charge-off should DROP just above $150k (a negative discontinuity); DISCONFIRM if no discontinuity (guarantee% doesn't move charge-off, or borrower selection dominates) OR if the McCrary test shows bunching (RDD invalid)) and summary.md (the density/bunching result FIRST — is the RDD even valid? — then the discontinuity estimate + sign/significance; objections: heaping at round-number loan amounts ($150k is a focal point => mechanical bunching unrelated to the rule; other thresholds at $350k/$700k/$1M; guarantee-rule changes over time; charge-off!=loss; resolved-only/censoring)."
+  - "fit_rdd.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte. If the McCrary check shows severe bunching at $150k (likely — it's a round number), the honest headline is 'RDD likely invalid due to heaping; report the discontinuity only as suggestive' — state this plainly rather than overclaiming a causal estimate."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs: stable order; round floats; reproduce byte-for-byte across two runs."
+  - "Plain numpy/statsmodels (rdrobust is NOT installed) — implement local-linear RDD by hand (weighted OLS with a triangular or uniform kernel) and the McCrary density by binned log-counts. Module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/rdd-guarantee/* and the one SCRIPTS line."
+max_iterations: 5

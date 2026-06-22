@@ -1,5 +1,17 @@
 # RDD at the $150,000 SBA 7(a) Guarantee Threshold
 
+> **CROSSCHECK CORRECTION (2026-06-22) — supersedes the figures below.** A critic caught that the
+> exact-$150,000 heap (~38k loans) was assigned to the *treatment* side (`x>=0`), but the SBA rule
+> gives loans AT $150k the 85% (control) guarantee — treatment is `x>0`. Re-running with the
+> corrected boundary (`D = x>0`) AND a **donut** spec that drops the |x|≤$2,500 heap:
+> **the discontinuity FLIPS to POSITIVE, ~+2.1pp (h=$25k) / +1.3pp (h=$50k), and stays INSIGNIFICANT
+> (p=0.15–0.22); the donut spec agrees (+2.2 / +1.2pp).** So the earlier "negative, in the
+> hypothesized direction, suggestive" reading was an **artifact of the boundary mis-assignment** —
+> there is **no credible discontinuity** in either direction. The overall conclusion is unchanged
+> and cleaner: **the RDD is invalid (9.7× round-number heaping at $150k; weak ~6pp first stage), and
+> shows no causal guarantee-threshold effect on charge-off.** Use the regenerated
+> `rdd_estimates.csv` (now with `spec` = full/donut2.5k); the body figures below are superseded.
+
 ## Research Question
 
 Does the step-down in SBA guarantee rate from 85% to 75% at $150,000 loan size cause a

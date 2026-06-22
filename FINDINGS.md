@@ -473,3 +473,34 @@ crisis-vintage cohorts** — a *cohort* fact — but **not** a *macro* mechanism
 sector-specific-underwriting one. Also: LPM (pp, not hazard); `crisis`=approval-FY proxy; resolved-
 only (censoring); the negative Ag/Mining interactions are *relative to* Health Care, not absolute
 declines.
+
+---
+
+## 2026-06-22 — Causal (Phase 4) NULL: the SBA $150k guarantee-threshold RDD is INVALID (round-number heaping); no credible guarantee effect on charge-off
+
+**Claim.** The cleanest available causal design — a regression discontinuity at the $150,000 SBA
+7(a) loan-size threshold, where the guarantee steps 85%→75% — **does not work on SBA data.** (a)
+**Manipulation/heaping:** the [$150k,$155k) bin holds **38,671 loans vs ~3,986 in adjacent $5k bins
+(9.7× heap)**; McCrary log-density discontinuity −0.63 (p=0.03). $150k is an extreme round-number
+focal point, so the RDD smooth-density assumption is decisively violated. (b) **Weak first stage:**
+the guarantee only steps ~6pp (not the theoretical 10pp) in the cleanest window (FY2001–2008), since
+lenders routinely choose sub-maximum guarantee fractions. (c) **No credible discontinuity:** with the
+correct boundary (loans AT $150k get the 85% control rate; treatment = `x>0`) and a donut spec that
+drops the heap, the charge-off discontinuity is **+2pp and insignificant** (p=0.15–0.22), robust
+across bandwidths and donut. **Net: no identifiable causal effect of the guarantee rate on charge-off
+here; SBA loan amounts are too heaped to RDD.** (A useful methodological result that bounds future
+causal claims on this data.)
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]` (our estimation). An honest NULL/invalid.
+
+**Source / method.** `analysis/rdd-guarantee/fit_rdd.py` (guarantee_by_bin, density_bins,
+rdd_estimates [spec=full/donut2.5k]; local-linear WLS, triangular kernel, HC1 SE; McCrary log-density).
+Built via `/cub-do` job `rdd-guarantee-001`; **adversarial crosscheck (post-merge)**.
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-22:** the original run mis-assigned the
+exact-$150k heap to the treatment side, producing a spurious *negative* "in-the-hypothesized-direction"
+estimate (−1.1pp); fixing the boundary (`D=x>0`) + a donut flips it to **positive and insignificant**,
+confirming there's nothing there. The conclusion (RDD invalid) was unchanged, but the reported sign was
+wrong — caught only by the adversarial critic.**]** Other caveats: multiple nearby SBA thresholds
+($350k/$500k/$1M/$5M); guarantee-rule changes over time (Recovery-Act years excluded); loan amount is
+endogenous to borrower risk; charge-off ≠ lender loss; resolved-only ignores censoring.

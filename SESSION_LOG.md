@@ -109,3 +109,9 @@
   Crosscheck: initial critic false-negative (pre-merge path); re-ran post-merge -> VALID caveat
   (interaction can't separate macro GFC from boom-era sector underwriting laxity), folded in.
   Lesson: run crosschecks POST-merge or point agents at the worktree.
+- **2026-06-22 — Phase 4 causal RDD ($150k guarantee threshold) — via /cub-do + crosscheck (job rdd-guarantee-001).**
+  Honest NULL: RDD INVALID (9.7x round-number heaping at $150k; McCrary disc -0.63 p=0.03; weak ~6pp
+  first stage). Crosscheck (post-merge) caught a MATERIAL bug: exact-$150k heap mis-assigned to
+  treatment -> spurious negative discontinuity; fixed (D=x>0 + donut spec) -> flips to +2pp
+  insignificant. No credible guarantee effect on charge-off. 6/6 substantive crosschecks have found
+  real issues -> adversarial critic is now standard.
