@@ -1,0 +1,46 @@
+========================================================================
+SBA 7(a) Sector x Crisis Interaction — Charge-Off LPM
+========================================================================
+
+DATA
+  N observations (loans):       800,080
+  N lenders (clusters):           3,925
+  Crisis vintage (FY 2005-2009):      330,023 loans (41.2%)
+  Calm vintage (FY 2000-2004 or 2010-2015):  470,057 loans
+
+MODEL
+  chgoff ~ C(naics2)*crisis + log_approval + C(term_bucket)
+           + C(collateral) + C(revolver) | fy
+  SEs: CRV1 clustered by lender.  fy FE absorbs crisis main effect.
+  Reference sector: 62 (Health Care & Social Assistance)
+
+MODEL-FREE CROSS-SECTOR SPREAD
+  Calm vintages  (FY 2000-2004 / 2010-2015):
+    Max-min charge-off rate across sectors: 0.073826
+    SD across sectors:                      0.017195
+  Crisis vintages (FY 2005-2009):
+    Max-min charge-off rate across sectors: 0.209272
+    SD across sectors:                      0.052845
+  Crisis spread is WIDER than calm spread (0.2093 vs 0.0738 max-min).
+
+INTERACTION RESULTS
+  Sectors with significant POSITIVE crisis interaction (p<0.05): 19/23
+  After Bonferroni correction (alpha=0.0022):               19/23
+
+  Top 3 amplifying sectors (by crisis_interaction_coef):
+    1. naics2=53 (Real Estate & Rental/Leasing)
+       base_coef=0.018906  crisis_coef=0.144340  SE=0.014624  t=9.870  p=0.0000
+       implied crisis effect vs Health Care: 0.163246
+    2. naics2=52 (Finance & Insurance)
+       base_coef=0.007146  crisis_coef=0.130816  SE=0.006939  t=18.852  p=0.0000
+       implied crisis effect vs Health Care: 0.137962
+    3. naics2=55 (Mgmt of Companies)
+       base_coef=0.005525  crisis_coef=0.109502  SE=0.057905  t=1.891  p=0.0586
+       implied crisis effect vs Health Care: 0.115027
+
+CAVEATS
+  - LPM (not logit/hazard); coefs are pp differences, not hazard ratios.
+  - 'crisis' = approval FY 2005-2009 conflates boom origination (2005-2007)
+    with GFC origination (2008-2009); not a clean crisis-exposure proxy.
+  - Lender-clustered SEs but resolved-only; censoring ignored.
+  - Multiple testing: ~23 sectors; Bonferroni alpha ~ 0.0022.
