@@ -9,5 +9,12 @@ data/raw/*.csv
 data/raw/*.xlsx
 data/raw/*.zip
 
+# Derived parquet — regenerable from analysis/_ingest/to_parquet.py; manifest committed.
+data/parquet/*.parquet
+
+# Secrets (Census API key etc.) — commit only .env.example
+.env
+data/.env
+
 # OS
 .DS_Store

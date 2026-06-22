@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "filename": "sba_7a.parquet",
+      "rows": 1947098,
+      "bytes": 123857700,
+      "sha256": "625ba6e4046f1511a8273630266b6ed23a168354b9829bcc613894d07f4baffb"
+    },
+    {
+      "filename": "sba_504.parquet",
+      "rows": 227404,
+      "bytes": 12262244,
+      "sha256": "c47f02b5cf0b5c371fc2c77f0aef33212e6f21981329f39f3351b74ce807bac4"
+    }
+  ]
+}

@@ -21,6 +21,28 @@ This is a long-horizon expertise project, not a deliverable. Every session adds
 to a permanent, verifiable knowledge base. We optimize for *true and durable*,
 not *fast and impressive*.
 
+### Committed wedge (decided 2026-06-22)
+
+**SBA-financed micro-acquisition as an asset class.** *Treat the SBA-financed
+micro-acquisition as a leveraged, illiquid, owner-dependent, credit-like asset;
+estimate its survival and loss empirically at national scale, validate the
+"loan outcome ≈ business outcome" assumption in an entity-resolved **Wisconsin**
+laboratory, and translate that into the required return a buyer should demand.*
+
+- **Geography:** Wisconsin is the deep, entity-resolved laboratory; the nation is
+  the benchmark / base-rate backbone. (Federal-bulk layer first; WI entity joins
+  are the deliberately-last hard work — principle #4.)
+- **Outputs:** one living knowledge base that compiles into TWO artifacts — an
+  academic-style working **paper** (`/paper`) and a practitioner **book/guide**
+  (`/book`). Both are *compiled from* FINDINGS + `/analysis`, never the primary
+  store of numbers.
+- **Econometrics:** descriptive + robustness first, then causal (RDD/DiD/IV). The
+  shared method spec lives in `/docs/METHODS.md`; the wedge + falsifiable claims +
+  honest ceilings live in `/THESIS.md`.
+- **Honest ceiling:** SBA data yields *loan/credit* outcomes, not *equity* returns.
+  "Required return" is an explicit, assumption-driven model benchmarked to PME —
+  never a measured IRR.
+
 ## 1. Operating principles (read every session)
 
 1. **Cite or flag — never fabricate.** The single worst failure mode for an
@@ -153,23 +175,31 @@ Run one session type at a time; name the session for its type and target.
 tier, the supporting source(s) with verified citation, the method/sample, and
 the strongest objection to it. A finding with no stated objection is not done.
 
-## 7. Starting backlog (first ~6 sessions)
+## 7. Phased roadmap (wedge-focused; phases overlap, LITREVIEW threads throughout)
 
-1. **INGEST** SBA 7(a)/504 FOIA, all available files. Build the dataset card;
-   document the status field's categories and any coding changes over time.
-2. **ANALYSIS** Charge-off / paid-in-full rates by 2-digit then 4-digit NAICS,
-   national. Hypothesis up front. This is the fastest route to a real, possibly
-   counterintuitive finding. (Carve-out #1.)
-3. **LITREVIEW** Firm dynamics body (Haltiwanger et al.). The ground truth that
-   constrains every value-creation claim. (Sets up the carve-out #3 tension.)
-4. **INGEST** Census CBP via API for a target state; document suppression
-   behavior empirically in thin counties.
-5. **LITREVIEW** Search-fund / ETA body. Pin down exactly how the Stanford
-   headline IRR is constructed and what it excludes; log every methodological
-   caveat as a gap. (Carve-out #5.)
-6. **ANALYSIS** Reconcile the McKinsey / Project Equity / Gallup succession
-   numbers: reproduce each from its stated method, tabulate where they diverge,
-   and identify what public data could adjudicate. (Carve-out #2.)
+> Done so far: INGEST SBA 7(a)/504 FOIA (dataset card + manifest); ANALYSIS
+> charge-off by NAICS; ANALYSIS vintage-vs-industry + severity. See `SESSION_LOG.md`.
+
+- **Phase 0 — Re-architect.** Wedge into `CLAUDE.md`; `THESIS.md`; `docs/METHODS.md`;
+  econometrics tooling; SBA→parquet; `/paper` + `/book` + `/lit` skeletons.
+- **Phase 1 — National risk spine (survival + robustness).** `/analysis/survival`:
+  Kaplan-Meier + competing-risks (PIF vs CHGOFF), discrete-time cloglog hazard,
+  Cox PH (lender-clustered SE, vintage strat, Schoenfeld). Uses the true event
+  dates so censored `CURR` loans count. Supersedes the point-in-time rates.
+- **Phase 2 — Severity, lender economics & the required-return model.**
+  Guarantee-net LGD, dollar-weighted loss, lender-IRR proxy; assumption-driven
+  buyer-return model + PME benchmark + size-premium decomposition with sensitivity.
+- **Phase 3 — Wisconsin laboratory & entity resolution (centerpiece).** INGEST WI
+  DFI registry + UCC, WI DSPS licensing, WI assessor/parcel; resolve loan→registry→
+  license→property; VALIDATE charge-off≈dissolution / PIF≈still-active; owner-age &
+  real-estate-backing proxies; WI-vs-national.
+- **Phase 4 — Causal identification.** RDD on SBA guarantee-tier thresholds (McCrary
+  first); DiD around GFC / COVID-PPP / fee changes; 7(a) vs 504.
+- **Phase 5 — Context layers.** LITREVIEW (firm-dynamics, ETA, PE-returns,
+  relationship-lending, SBA-default); CBP/BDS/QCEW market-structure + fragmentation
+  (HHI) national & WI; ABS owner-age; BizBuySell pricing to calibrate returns.
+- **Phase 6 — Compile & audit.** Assemble `/paper` + `/book` from FINDINGS +
+  `/analysis`; robustness/citation audit; OPEN_QUESTIONS triage. Repeat the cycle.
 
 ## 8. Honest scope flags
 

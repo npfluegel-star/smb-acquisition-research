@@ -16,3 +16,10 @@
   is stable only in GFC vintages (Spearman ρ≈0.9 for 2004–09) and weak/negative in calm years;
   dollar-weighted loss reshuffles sectors (Retail worst at 10.2%; Real Estate highest count
   rate but lowest $-loss because failed RE loans are small, $35K vs $75K). Logged in `FINDINGS.md`.
+- **2026-06-22 — PHASE 0 — re-architect to the committed wedge.** Chose wedge (SBA-financed
+  micro-acquisition as an asset class), WI-deep + national-benchmark, paper+book outputs,
+  descriptive→causal econometrics. Added `THESIS.md`, `docs/METHODS.md` (verified method/citation
+  spec), `paper/` + `book/` outlines, seeded `lit/` (firm-dynamics, sba-default, pe-returns).
+  Rebuilt venv on **Python 3.11** (3.14 lacked wheels) with lifelines/statsmodels/pyfixest/
+  pyarrow; added `to_parquet.py` → analysis-ready parquet with survival event/time fields
+  (PIF 1.17M, CHGOFF 143K, CENSORED 372K, DROP 262K). `CLAUDE.md` backlog → phased roadmap.
