@@ -1,0 +1,85 @@
+========================================================================
+SBA 7(a) RDD at $150,000 Loan-Size Guarantee Threshold
+========================================================================
+
+INSTITUTIONAL CONTEXT
+  At $150,000 approval amount the SBA 7(a) guarantee rate steps from
+  85% (<= $150k) to 75% (> $150k).  This creates a potential RDD:
+  the running variable is approval_amt, the cutoff is $150,000, and
+  the 'treatment' is the lower (75%) guarantee above the cutoff.
+
+GUARANTEE FRACTION BY YEAR (130k-170k window, below vs above $150k)
+    FY   g_below   g_above      step
+  1998    0.7487    0.7489   +0.0002
+  1999    0.7363    0.7493   +0.0130
+  2000    0.7338    0.7495   +0.0157
+  2001    0.7942    0.7511   -0.0431
+  2002    0.8076    0.7466   -0.0610
+  2003    0.7964    0.7173   -0.0791
+  2004    0.7676    0.6802   -0.0874
+  2005    0.7573    0.6804   -0.0769
+  2006    0.7252    0.6723   -0.0529
+  2007    0.7226    0.6737   -0.0489
+  2008    0.7231    0.6698   -0.0533
+  2009    0.7547    0.7585   +0.0038
+  2010    0.7684    0.7631   -0.0053
+  2011    0.7323    0.7104   -0.0219
+  2012    0.7095    0.6587   -0.0508
+  2013    0.7302    0.6701   -0.0601
+  2014    0.7178    0.6546   -0.0632
+  2015    0.7157    0.6711   -0.0446
+
+CHOSEN FY WINDOW FOR RDD
+  FY2001-2008 (excluding FY2009-2010 Recovery Act years,
+  pre-2001 data where the step pattern is ambiguous).
+  Mean g_below $150k (2001-2008): 0.762
+  Mean g_above $150k (2001-2008): 0.699
+  Empirical step: ~-0.063 (theoretical: -0.10)
+  NOTE: The step in the data is ~5-9 pp (not the full theoretical 10 pp)
+  because lenders frequently choose guarantee fractions BELOW the SBA max.
+  The step is real but noisier than the regulation implies.
+
+DATA
+  Total RESOLVED loans FY2001-2008: 492,995
+  Overall charge-off rate: 0.1943
+  Running variable: x = approval_amt - $150,000
+  Treatment indicator: D = 1 if x >= 0 (above cutoff)
+
+BUNCHING / MCCRARY CHECK
+  $140k bin: 6,008 loans
+  $145k bin: 4,263 loans
+  $150k bin: 38,671 loans  <- MASSIVE HEAP
+  $155k bin: 2,085 loans
+  $160k bin: 3,587 loans
+  Avg adjacent bins: 3,986
+  Heap ratio ($150k / avg_adjacent): 9.7x
+  Log-density discontinuity (McCrary): -0.6336  se=0.2924  t=-2.17  p=0.0303
+  VERDICT: SEVERE bunching — RDD identification is COMPROMISED.
+
+RDD ESTIMATES (local-linear, triangular kernel)
+        BW         n        disc        se         t         p      ci_low     ci_high
+    25,000    39,158   -0.011160  0.008142   -1.3707    0.1705   -0.027118   +0.004798
+    50,000    88,892   -0.010827  0.005621   -1.9262    0.0541   -0.021844   +0.000190
+
+MODEL SPECIFICATION
+  Outcome:   chgoff = 1 if status_norm='CHGOFF' else 0
+  Formula:   chgoff ~ 1 + D + x + D*x  (local linear)
+  Weights:   triangular kernel  w = 1 - |x|/h
+  SEs:       HC1 heteroskedasticity-robust (not clustered)
+  t/p:       derived from rounded coef/se (deterministic)
+
+KEY CAVEATS
+  1. $150k IS A ROUND NUMBER -> severe mechanical heaping unrelated to
+     the guarantee rule. The RDD running-variable continuity assumption
+     is very likely violated. Any discontinuity estimate is confounded
+     by differential selection into the $150k bin.
+  2. The empirical guarantee step is ~5-9 pp (not 10 pp), suggesting
+     lenders exercise discretion; the 'first stage' is weak.
+  3. Resolved-only sample ignores right-censoring; loans just above $150k
+     may be less seasoned on average if the guarantee rule affects approval
+     timing or term length.
+  4. Loan AMOUNT may be endogenous: borrowers and lenders may negotiate
+     the amount precisely to land above or below $150k. This sorting
+     confounds the RDD.
+  5. Other guarantee/eligibility thresholds nearby ($350k, $500k, $1M,
+     $5M) create compound discontinuities in lender behavior.
