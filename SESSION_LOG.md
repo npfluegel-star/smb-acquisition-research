@@ -122,3 +122,10 @@
   removed): honest AUC 0.61, miscalibrated across the GFC->calm regime shift (over-predicts).
   term_months-leak documented as a data-quality finding (standard 0.11% vs non-standard 14% chgoff).
   7/7 crosschecks find real issues; this one prevented a flat-wrong headline. Added scikit-learn.
+- **2026-06-22 — SCOPE EXPANSION recon (3 scouts) -> docs/EXPANSION.md.** Mapped the frontier as
+  LAYERS on the loan spine: (A) macro/local-economy covariates — FHFA HPI [VERIFIED pullable now,
+  keyless], FRED/BLS/Census [free keys] — to replace vintage FE with measured shocks (attacks the
+  sector-vintage macro-vs-underwriting gap); (B) SBA-family — 504 [in hand], PPP ~11M [COVID
+  natural experiment], EIDL; (C) multi-state free SoS registries + USASpending -> C4 at scale
+  (beyond WI/N=9); (D) BizBuySell/DealStats/Search-Fund -> calibrate the required-return model (C5).
+  Zero-dependency next moves: FHFA-HPI macro merge + the 504 analysis.
