@@ -1,0 +1,11 @@
+tier,cohort_group,n_7a_borrowers,n_ppp_matched,pct_matched
+T1_name_state,overall,1947098,503139,25.8405
+T1_name_state,pre-2010,1027366,142441,13.8647
+T1_name_state,2010-2015,306986,126200,41.1094
+T1_name_state,2016-2019,238765,131366,55.019
+T1_name_state,2020+,373981,103132,27.5768
+T2_name_state_zip,overall,1947098,302817,15.5522
+T2_name_state_zip,pre-2010,1027366,66724,6.4947
+T2_name_state_zip,2010-2015,306986,77414,25.2174
+T2_name_state_zip,2016-2019,238765,89548,37.5047
+T2_name_state_zip,2020+,373981,69131,18.4852

@@ -1,0 +1,40 @@
+========================================================================
+SBA 7(a) — PPP Linkage Analysis: COVID Liquidity Question
+========================================================================
+
+MATCH RATES (7a borrowers linked to PPP)
+  T1 (name+state):           503,139 / 1,947,098  = 25.84%
+  T2 (name+state+zip5):      302,817 / 1,947,098  = 15.55%
+
+COVID COHORT
+  Criteria: fy 2010-2019, terminal date null or >= 2020-03-01
+  N (all statuses):     318,531
+  N (LPM valid):        318,531  (valid NAICS2 and log_approval)
+
+RAW CHARGE-OFF RATES (COVID cohort)
+  PPP T1-matched:    2.5058%  (n=168,647  chgoffs=4,226)
+  PPP T1-unmatched:  7.9642%  (n=149,884  chgoffs=11,937)
+  Raw gap (yes - no): -5.4584 pp  (PPP matched = lower chgoff)
+
+CONTROLLED ESTIMATE (LPM)
+  Formula: chgoff ~ ppp_t1 + C(naics2) + log_approval + C(term_bucket) | fy
+  SE type: CRV1 clustered by bankname (n_clusters=2577)
+  ppp_t1 coef:   -0.066574
+  ppp_t1 SE:      0.005122
+  ppp_t1 t:     -12.997657
+  ppp_t1 p:       0.000000
+  95% CI:       [-0.076613, -0.056535]
+
+INTERPRETATION
+  The controlled ppp_t1 coefficient is -0.0666 pp (significant (p<0.05)),
+  indicating lower charge-off probability for PPP-matched borrowers
+  after controlling for sector, vintage, loan size, and term.
+
+  *** SELECTION BIAS WARNING ***
+  This is an ASSOCIATION, NOT a causal estimate. PPP non-recipients are
+  disproportionately: (a) sole proprietors and very small businesses too
+  small or ineligible for PPP, (b) already-distressed borrowers unable to
+  satisfy PPP eligibility requirements, and (c) businesses in excluded
+  sectors. The controlled coefficient only narrows selection bias; it does
+  NOT eliminate it. The covariate controls (NAICS, vintage, size, term)
+  are incomplete proxies for pre-COVID borrower health.

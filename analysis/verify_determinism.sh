@@ -23,6 +23,7 @@ SCRIPTS=(
   "analysis/predictive/fit_predictive.py"
   "analysis/macro-hpi/fit_macro_hpi.py"
   "analysis/program-504/analyze_504.py"
+  "analysis/ppp-linkage/fit_ppp_linkage.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }

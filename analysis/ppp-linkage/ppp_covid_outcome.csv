@@ -1,0 +1,5 @@
+section,label,n,n_chargeoff,chgoff_rate_pct,ppp_t1_coef,ppp_t1_se,ppp_t1_t,ppp_t1_p,ppp_t1_ci_low,ppp_t1_ci_high,n_lpm,se_type,notes
+raw,ppp_t1_yes,168647,4226,2.5058,,,,,,,,,
+raw,ppp_t1_no,149884,11937,7.9642,,,,,,,,,
+raw,raw_gap_ppp_yes_minus_no_pp,,,-5.4584,,,,,,,,,positive = ppp_yes higher chgoff; negative = ppp_yes lower chgoff
+lpm_controlled,ppp_t1_controlled,,,,-0.066574,0.005122,-12.997657,0.0,-0.076613,-0.056535,318531,CRV1 clustered by bankname (n_clusters=2577),LPM chgoff~ppp_t1+C(naics2)+log_approval+C(term_bucket)|fy; COVID cohort fy2010-2019 still-at-risk 2020-03-01; ASSOCIATION ONLY - selection bias not eliminated
