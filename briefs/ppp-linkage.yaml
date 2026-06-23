@@ -1,0 +1,20 @@
+goal: >
+  Build analysis/ppp-linkage/ — link SBA 7(a) borrowers to PPP loans (data/parquet/ppp_borrowers.parquet)
+  by normalized name+state[+zip], and run the COVID-liquidity question: among 7(a) loans alive going
+  into COVID (approved 2010-2019, not resolved before 2020-03), did receiving PPP associate with lower
+  subsequent charge-off? Report it HONESTLY as an association heavily confounded by selection (PPP
+  take-up was near-universal among eligible active firms), not a clean causal effect.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/ppp-linkage/ppp_match_summary.csv && test -f analysis/ppp-linkage/ppp_covid_outcome.csv && head -1 analysis/ppp-linkage/ppp_covid_outcome.csv | grep -qi 'ppp\\|chargeoff\\|coef'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/ppp-linkage/fit_ppp_linkage.py reads data/parquet/ppp_borrowers.parquet and sba_7a.parquet via analysis/_lib/paths.py. Normalize the 7(a) borrower name IDENTICALLY to the PPP parquet: upper(trim(regexp_replace(regexp_replace(borrname,'[^A-Za-z0-9 ]',' ','g'),'\\s+',' ','g'))). Build a match flag at two confidence tiers: T1 = exact (norm_name, state); T2 = exact (norm_name, state, zip5). A 7(a) loan 'received PPP' if its borrower (name+state) appears in PPP."
+  - "ppp_match_summary.csv — match rates: tier (T1 name+state / T2 name+state+zip), n_7a_borrowers, n_matched, pct_matched; plus pct_matched broken out by approval-cohort group (pre-2010 / 2010-2015 / 2016-2019 / 2020+) to show the match is concentrated in COVID-era-alive vintages. Header includes 'ppp' or 'matched'."
+  - "ppp_covid_outcome.csv — the COVID cohort = 7(a) approved FY2010-2019 AND still in the risk set as of 2020-03-01 (event date is null/after 2020-03-01, i.e. not already PIF/CHGOFF before COVID). For this cohort: (a) RAW resolved charge-off rate for PPP-matched vs not-matched (T1), with n each; (b) a pyfixest LPM chgoff ~ ppp_matched + C(naics2) + log_approval + C(term_bucket) | fy (+ state FE), lender-clustered SE, reporting the ppp_matched coefficient (round coef/se before t/p, per analysis/lender-fe). Columns include the raw rates and the controlled ppp_matched coef/se/p. Header includes 'ppp'/'chargeoff'/'coef'."
+  - "README.md (hypothesis + disconfirming up front: PPP-matched 7(a) borrowers show LOWER subsequent charge-off — BUT this is an association confounded by selection (non-recipients are disproportionately ineligible/sole-prop/already-distressed), so it is NOT evidence PPP caused survival; DISCONFIRM the naive causal read; the controlled estimate only narrows, not removes, the bias) and summary.md (match rates; the raw + controlled PPP-vs-not charge-off gap; the SELECTION caveat front and center; other objections: name-only match (false pos/neg, no fuzzy/dedup of PPP2 second-draws so a borrower may match multiple PPP rows — dedup to borrower level; sole-props/DBAs under-matched); charge-off != closure; 7(a) snapshot asof-260331 so post-2020 outcomes are partially censored)."
+  - "fit_ppp_linkage.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs (round; stable ORDER BY; reproduce byte-for-byte). Dedup PPP to one row per (norm_name,state[,zip5]) before joining so a borrower with 2 PPP draws counts once."
+  - "Frame the result HONESTLY as association-with-selection-bias, NOT causal. Module docstring with hypothesis + disconfirming."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/ppp-linkage/* and the one SCRIPTS line."
+max_iterations: 6

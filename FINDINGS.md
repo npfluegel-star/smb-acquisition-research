@@ -595,3 +595,33 @@ status codes (504 uses CHARGED-OFF/PAIDINFULL/PREPAIDINFULL, not 7(a)'s CHGOFF/P
 events from status_norm+dates as a workaround. **to_parquet.py should be fixed for 504** (logged in
 OPEN_QUESTIONS). Other caveats: different borrower/use mix (owner-occupied RE/equipment); guarantee
 is on the CDC second lien (different loss structure); smaller N; censoring.
+
+---
+
+## 2026-06-22 — PPP↔7(a) COVID linkage: matched borrowers charge off far less (2.5% vs 8.0%), but ~1/3 is mechanical (immortal-time) and the rest is selection — NOT a causal PPP effect
+
+**Claim.** Linking 7(a) borrowers to the 11.47M PPP loans by normalized name+state: **25.8% of all
+7(a) borrowers match, rising to 55% for the 2016-2019 vintage** (loans still active when PPP
+launched). In the "alive into COVID" cohort (approved FY2010-2019, not resolved before 2020-03;
+N=318,531), **PPP-matched borrowers charge off at 2.51% vs 7.96% unmatched** (raw −5.46pp;
+LPM controlled for sector/size/vintage −6.7pp, p<0.001, lender-clustered). **This is NOT evidence
+PPP caused survival.** Two biases, both pushing the same way: (1) **immortal-time** — firms that
+charged off *during* the PPP window (Apr-2020→May-2021) couldn't apply, mechanically loading the
+unmatched arm (~32% of the gap, 1.76pp); (2) **selection** — non-recipients are disproportionately
+ineligible / sole-prop / already-distressed. After removing the mechanical component the residual
+gap is ≈ −3.7pp; the sign is robust but the magnitude and any causal reading are not.
+
+**Evidence tier.** `[PRIMARY]` (SBA 7(a) + PPP FOIA) + `[INFERRED]`.
+
+**Source / method.** `analysis/ppp-linkage/fit_ppp_linkage.py` (ppp_match_summary, ppp_covid_outcome;
+PPP normalized to data/parquet/ppp_borrowers.parquet, see data/cards/ppp-foia.md). Built via
+`/cub-do` job `ppp-linkage-001`; adversarial crosscheck.
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-22:** the original framing labeled the
+whole gap "selection (pre-COVID health)"; the critic showed a distinct **immortal-time / reverse-
+causation** component (failing→couldn't-get-PPP) accounts for ~32% (1.76pp of 5.46pp) — a mechanical
+artifact, not confounding. Documented; proper fix is a landmark design surviving past 2021-06-01.**]**
+Other objections: name-only match (false negatives via DBA/variant names contaminate the unmatched
+arm with real recipients; common-name false positives); charge-off ≠ closure; 7(a) snapshot
+asof-260331 partially right-censors post-2020 outcomes. **Even fully cleaned this is observational**
+(PPP take-up was near-universal among eligible firms) — no instrument, so no causal claim.

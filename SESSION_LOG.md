@@ -136,3 +136,8 @@
   reframed 'lower' -> 'comparable'); surfaced a to_parquet.py 504 event mis-map bug. PPP verified (13
   CSVs ~5.4GB, names present <$150k) + downloading; registries verified (FL/TX/OH free bulk; TX in hand).
   Crosschecks now 8/9 substantive catches real. Next: PPP match analysis + multi-state C4.
+- **2026-06-22 — PPP↔7(a) COVID linkage (job ppp-linkage-001).** 25.8% match (55% for 2016-19
+  vintage). COVID cohort: PPP-matched charge-off 2.51% vs 7.96% unmatched. Crosscheck found
+  IMMORTAL-TIME bias (failing-during-PPP-window -> couldn't apply) = ~32% of the gap mechanical;
+  selection = rest; residual ~-3.7pp, sign robust, NOT causal. Documented + landmark fix logged.
+  PPP ingest -> data/parquet/ppp_borrowers.parquet (11.47M). Next: multi-state C4 (TX/FL/OH).

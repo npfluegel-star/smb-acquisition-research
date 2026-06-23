@@ -1,5 +1,17 @@
 # PPP Linkage: Summary and Caveats
 
+> **CROSSCHECK CORRECTION (2026-06-22) — add IMMORTAL-TIME bias on top of selection.** The cohort
+> filter (`terminal_date >= 2020-03-01`) does NOT remove a second, structurally worse bias: PPP was
+> only open Apr-2020→May-2021, so a 7(a) borrower that **charged off *during* the PPP window could
+> not apply** and is forced into the unmatched arm. The critic recomputed from the parquet: **2,640
+> unmatched-arm charge-offs (22% of them) fall in the PPP window, inflating the unmatched rate from
+> 6.20% to 7.96% — i.e. ~32% of the raw −5.46pp gap is a MECHANICAL artifact** (reverse causation:
+> failing→no-PPP, not no-PPP→failing), not the "pre-COVID health selection" the body describes. The
+> **sign survives** (≈ −3.7pp residual after removing the immortal-time component), but the magnitude
+> is overstated and the result is more mechanically contaminated than "associational" implies. Proper
+> fix (follow-up): a **landmark** design — require cohort members to survive past 2021-06-01, then
+> compare only post-window charge-offs. Read the body figures with this on top of the selection caveat.
+
 ## SELECTION CAVEAT -- READ FIRST
 
 The lower charge-off rate among PPP-matched 7(a) borrowers is NOT evidence that PPP
