@@ -1,0 +1,66 @@
+========================================================================
+SBA 7(a) Macro Downturn Stress Model — Summary
+GFC-Anchored Reduced-Form Sensitivity (NOT a structural forecast)
+========================================================================
+
+MODEL SPEC
+  statsmodels Logit: chgoff ~ dHPI_3yr + dUR_3yr + C(naics2)
+  + log_approval + C(term_bucket) + C(collateral) + C(revolver)
+  Estimation sample: N = 787,132  (resolved FY2000-2015, NAICS valid,
+  non-null bankname, dHPI_3yr non-null)
+  Reference NAICS2: 62 (Health Care)
+
+MACRO ELASTICITIES
+  dHPI_3yr: coef = -0.972206  SE = 0.021587  t = -45.037  p = 0.000000
+  dUR_3yr:  coef = +0.171616  SE = 0.001594  t = 107.664  p = 0.000000
+  Finite-diff AME (from base):
+    +1pp UR  => chgoff rate change: +2.023 pp
+    -1% HPI  => chgoff rate change: +0.109 pp
+
+BASE-CASE vs GFC-ANALOG STRESS
+  Portfolio         Base (predicted)  GFC-analog (+6pp UR / -30% HPI)
+  Full book         14.6258%            35.1355%
+  Acquisition       14.6327%            35.1101%
+
+GFC-ANALOG VALIDATION
+  Observed FY2007 resolved charge-off rate:    31.5575%  (N=80,602)
+  Observed FY2005-2009 resolved charge-off:    24.3845%  (N=330,034)
+  GFC-analog predicted (full book):            35.1355%
+  Validation verdict: REPRODUCES
+
+  The GFC-analog scenario (+6pp UR / -30% HPI) produces a predicted
+  charge-off rate within ~5pp of the observed GFC-era resolved rate,
+  consistent with the macro elasticities extrapolating to crisis
+  magnitudes. Use with caution: the model was estimated largely ON
+  GFC-era variation, so in-sample reproduction is expected.
+
+ACQUISITION vs FULL BOOK
+  GFC-analog acquisition minus full: -0.0254%
+  Sector mix difference is SMALL (<0.5pp) — acquisition concentration
+  in Accommodation/Retail/Other Services does not materially alter
+  GFC-scenario stress relative to the full book.
+
+STRESS GRID SUMMARY
+  (Full book, predicted charge-off rate by UR x HPI shock)
+  Shock counterfactual: ADDITIVE — each loan's realized dHPI_3yr/dUR_3yr
+  is shifted by the shock amount. Interpet as: 'if every county had its
+  actual 3yr HPI/UR outcome made worse by X pp, what would portfolio
+  charge-off look like?'
+
+      dUR\dHPI      +0%     -10%     -20%     -30%
+  dUR=+0pp       14.6258%  15.7477%  16.9325%  18.1809%
+  dUR=+2pp       18.8690%  20.2150%  21.6246%  23.0972%
+  dUR=+4pp       23.9035%  25.4701%  27.0961%  28.7793%
+  dUR=+6pp       29.6944%  31.4597%  33.2747%  35.1355%
+
+CAVEATS
+  1. REALIZED-SHOCK MODEL: dHPI_3yr is post-origination. This is a
+     reduced-form co-movement estimate, not a clean causal effect.
+  2. Resolved-only: excludes active loans (censoring bias).
+  3. No FY fixed effects (removed to identify macro coefficients).
+  4. Extreme shocks push into logistic tail — may not extrapolate.
+  5. Acquisition sector mix from FY2018+ COO; pre-2018 acquisition
+     mix unobservable. Loan characteristics from estimation sample.
+  6. GFC-anchored: the sample spans FY2000-2015; the model is
+     estimated THROUGH the GFC. Scenarios are GFC-analogs, not novel
+     stress tests.
