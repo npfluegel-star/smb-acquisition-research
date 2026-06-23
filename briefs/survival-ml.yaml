@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/survival-ml/ — censoring-correct survival ML (scikit-survival): Random Survival
+  Forest + Gradient-Boosted survival on SBA 7(a) time-to-charge-off, the nonlinear analog of the
+  de-leaked binary GBM (analysis/predictive). Temporal train/test (FY2000-2010 / FY2011-2015),
+  ORIGINATION-time features only (MUST exclude term_months — it leaks the outcome per the predictive
+  finding), evaluated by Harrell's C-index + time-dependent AUC. Quantifies how forecastable
+  time-to-charge-off is once censoring is handled properly.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/survival-ml/survival_ml_metrics.csv && head -1 analysis/survival-ml/survival_ml_metrics.csv | grep -qi 'cindex\\|auc\\|model'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/survival-ml/fit_survival_ml.py builds the 7(a) risk set (cohort: PIF/CHGOFF/CENSORED; event=CHGOFF, time=t_months) with ORIGINATION features ONLY: log_approval, guarantee_fraction, init_rate, jobs, C(naics2), C(projectstate), C(businesstype), C(collateral), C(revolver), C(processingmethod). EXCLUDE term_months (snapshot-leak). Temporal split: train fy 2000-2010, test fy 2011-2015. Uses scikit-survival (sksurv): RandomSurvivalForest AND GradientBoostingSurvivalAnalysis (fixed random_state=0; OneHotEncoder for categoricals; cap/subsample train for tractability if needed, seeded)."
+  - "survival_ml_metrics.csv — per model (rsf, gbsa, + a Cox baseline via sksurv CoxPHSurvivalAnalysis): model, n_train, n_test, c_index_test (Harrell concordance), integrated_brier_score (sksurv, if computable), and time-dependent AUC at 36/60/84 months (sksurv cumulative_dynamic_auc). Header contains 'cindex'/'auc'/'model'."
+  - "feature_importance.csv — permutation importance (sksurv/sklearn, fixed seed, capped test subsample) per feature: feature, importance_mean, importance_std, sorted desc. (Confirm term_months is ABSENT.)"
+  - "model_summary.txt — the C-index for each model (how well origination features rank time-to-charge-off, censoring-correct); top features; comparison to the cloglog hazard (analysis/hazard-model) and the de-leaked binary GBM (AUC 0.61). Is time-to-charge-off modestly or strongly forecastable?"
+  - "README.md (hypothesis + disconfirming up front: censoring-correct survival ML achieves only MODEST discrimination (C-index ~0.62-0.70) from origination features — consistent with the binary GBM's 0.61 — because vintage/macro [not in origination features] dominates; DISCONFIRM = high C-index from origination features alone) and summary.md (metrics; top drivers; honest ceiling: predicts charge-off not closure; resolved+censored selection; categorical cardinality; term_months excluded as a leak; deterministic seeds)."
+  - "fit_survival_ml.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte (fixed seeds; round metrics to absorb any jitter; set OMP/threads if needed)."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (fixed random_state everywhere; round metrics; reproduce byte-for-byte). EXCLUDE term_months."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/survival-ml/* and the one SCRIPTS line."
+max_iterations: 6

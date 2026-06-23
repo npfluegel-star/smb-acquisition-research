@@ -793,3 +793,34 @@ by elapsed time). (4) **Name-match error** — false positives would attenuate t
 stricter name+zip tier gives a *higher* OR (9.44), arguing against false-positive dilution. The
 direction and magnitude are robust; the claim is "charge-off is a strong, validated proxy for business
 inactivity among formal entities," not "every charge-off is a closure."
+
+---
+
+## 2026-06-23 — Causal (ARRA-2009 guarantee DiD): a strong first stage but the guarantee→charge-off effect is NOT cleanly identified — suggestive of moral hazard, confounded by failed parallel trends
+
+**Claim.** Exploiting the 2009 Recovery Act, which raised the standard-7(a) guarantee (~+7.5pp, t=53,
+p≈0; SBA Express stayed flat at 50% = the control), a difference-in-differences finds treated×post
+charge-off **+4.1pp (p=0.024)** — the moral-hazard direction (higher guarantee → less lender
+screening → more default). **BUT the design does not cleanly identify this causally:** (a)
+**parallel trends fail** — the FY2007 pre-trend coefficient (−0.032, p=0.037) is ~89% of the
+post-period DiD magnitude, so a linear extrapolation of the pre-existing standard-7a-vs-Express
+divergence nearly fully explains the result; (b) **asymmetric censoring** — the Express control
+collapses ~5.7:1 post-period in the resolved-only sample (vs treated 3:1), mechanically suppressing
+Express post charge-off and biasing the DiD upward; (c) **bundling/composition** — treatment mixes
+the guarantee increase with the ARRA fee waiver (no fee field) and a volume/composition surge.
+**Honest verdict: SUGGESTIVE of moral hazard, not causal.** Echoing the $150k RDD null, **SBA
+guarantee effects are hard to identify in this data** — a useful methodological result that bounds
+causal claims about the guarantee.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]`. A suggestive/inconclusive causal cut.
+
+**Source / method.** `analysis/arra-did/fit_arra_did.py` (did_estimate, event_study; pyfixest DiD +
+event-study, lender-clustered). Built via `/cub-do` job `arra-did-001`; adversarial crosscheck FAIL
+(downgraded the causal claim).
+
+**Strongest objection.** Stated above and the crux: the pre-existing trend + differential GFC
+exposure of large standard-7(a) loans vs small Express working-capital lines means parallel trends
+is implausible at this product split; the +4.1pp is consistent with the credit crunch hitting
+standard-7(a) harder regardless of the guarantee. The first stage is solid; the second stage is not
+identified. (A future cleaner test would need group-specific trends, a censoring-balanced cohort, or
+a within-standard-7(a) discontinuity.)

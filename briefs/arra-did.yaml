@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/arra-did/ — a difference-in-differences / event-study exploiting the 2009 Recovery
+  Act (ARRA), which temporarily RAISED the SBA 7(a) guarantee (~75-85% -> ~90%) for standard 7(a)
+  loans in FY2009-2010 while SBA Express stayed FLAT at 50%. Treated = standard 7(a) (General/PLP);
+  Control = SBA Express. Estimand: the causal effect of the higher guarantee (bundled with the ARRA
+  fee waiver) on charge-off — the classic guarantee moral-hazard vs credit-access question. This is
+  the clean causal design the $150k RDD could not deliver.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/arra-did/did_estimate.csv && test -f analysis/arra-did/event_study.csv && head -1 analysis/arra-did/did_estimate.csv | grep -qi 'did\\|coef\\|treat'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/arra-did/fit_arra_did.py classifies each 7(a) loan by subprogram (the processingmethod / subprogram field) into TREATED (standard 7(a): General, Preferred/PLP — guarantee rose in FY2009-10) vs CONTROL (SBA Express — flat ~50%). VERIFY the classification by printing the median guarantee_fraction (sba_guar_amt/approval_amt) by (group × approval-year) — treated must show the 2009-10 jump, control must stay flat (this is the design's first stage). Drop subprograms that don't cleanly fit either arm. Cohort: resolved loans (cohort.RESOLVED), approval fy 2006-2012, chgoff=1 if CHGOFF."
+  - "did_estimate.csv — the 2x2 DiD: post = fy in 2009-2010, treated = standard 7(a). Report (a) the four group×period mean charge-off rates (the 2x2 table); (b) the DiD coefficient (treated×post) from pyfixest with controls C(naics2)+log_approval+C(term_bucket) and fy + group FE, lender-clustered SE (round coef/se before t/p as in analysis/lender-fe); (c) the FIRST-STAGE check: the treated×post effect on guarantee_fraction (confirming the guarantee actually jumped). Header contains 'did'/'coef'/'treat'."
+  - "event_study.csv — event-study coefficients: charge-off (and guarantee_fraction) for treated-vs-control by approval YEAR relative to 2008 (the omitted base), fy 2006-2012. Columns: year, coef, se, ci_low, ci_high (for the charge-off outcome). This is the PARALLEL-TRENDS test: pre-2009 coefficients should be ~flat/insignificant; the treatment effect appears 2009-2010."
+  - "model_summary.txt — the causal read: did the ARRA guarantee increase raise, lower, or not move charge-off (sign, magnitude, significance)? the first-stage guarantee jump (pp); the pre-trend test result; and the honest interpretation (moral hazard vs access)."
+  - "README.md (hypothesis + disconfirming up front: a higher guarantee raises charge-off via reduced lender screening [moral hazard] -> treated×post coef > 0; DISCONFIRM = coef ~0 or < 0 [access/selection dominates], OR pre-trends are non-parallel [design invalid]) and summary.md (the 2x2 + DiD + event-study; honest ceilings: the treatment BUNDLES the guarantee increase with the ARRA fee waiver [no fee field to separate] and any composition shift into the program; recession demand shock [differenced out only under parallel trends]; SBA Express borrowers differ from standard-7(a) borrowers [DiD assumes parallel trends, not identical levels]; resolved-only)."
+  - "fit_arra_did.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte; round coef/se before t/p). pyfixest + duckdb."
+  - "Module docstring with hypothesis + disconfirming. Report the first-stage guarantee jump + the pre-trend test prominently (the design stands or falls on them). Do NOT modify other analysis folders/outputs; only add analysis/arra-did/* and the one SCRIPTS line."
+max_iterations: 6

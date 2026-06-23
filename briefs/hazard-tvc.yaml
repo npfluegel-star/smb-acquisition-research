@@ -1,0 +1,20 @@
+goal: >
+  Build analysis/hazard-tvc/ — extend the discrete-time cloglog hazard with TIME-VARYING macro
+  covariates: the local house-price / unemployment shock enters at the calendar year the loan
+  actually experiences it (approval_year + loan_age), not as a single origination-time value. This
+  is the dynamic-hazard upgrade (deferred Spec E) — does charge-off risk spike in the person-periods
+  that coincide with a local downturn?
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/hazard-tvc/hazard_tvc_ratios.csv && head -1 analysis/hazard-tvc/hazard_tvc_ratios.csv | grep -qi 'hr\\|coef\\|term\\|hazard'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/hazard-tvc/fit_hazard_tvc.py reuses the person-period cell construction from analysis/hazard-model/fit_hazard.py (loan -> K yearly periods, event on final if CHGOFF), but for EACH person-period p (loan-age year) joins the macro shock at CALENDAR year = approval_fy + (p-1): loan -> geo_crosswalk -> macro_panel to attach the contemporaneous annual HPI change and unemployment (and/or the 1yr-forward dHPI/dUR at that calendar year). So a loan approved 2005 gets 2005's macro in period 1, 2006's in period 2, etc. — the shock is TIME-VARYING across the loan's life."
+  - "Fits the discrete-time cloglog (statsmodels GLM Binomial/cloglog, robust SE) on the aggregated cells with the time-varying macro covariate(s) PLUS the static covariates (naics2, log_approval, term_bucket, collateral, revolver) and a loan-age baseline. Compare to the static-covariate hazard (analysis/hazard-model)."
+  - "hazard_tvc_ratios.csv — hazard ratios (or coefs) with SE/z/p/CI for: the time-varying macro covariate(s) (contemporaneous dHPI, dUR), the loan-age baseline, and the key static covariates. Header contains 'hr'/'coef'/'hazard'. Plus a row/note on whether adding the time-varying macro improves fit (pseudo-R²/deviance) vs the static hazard."
+  - "model_summary.txt — does charge-off hazard rise materially in person-periods coinciding with a local house-price decline / unemployment spike (the dynamic-shock effect)? the time-varying dHPI/dUR HR; fit improvement vs static; interpretation."
+  - "README.md (hypothesis + disconfirming up front: charge-off hazard is elevated in the person-periods that coincide with a contemporaneous local downturn -> time-varying dHPI HR<1 for price declines... i.e. negative dHPI raises hazard; DISCONFIRM = the time-varying macro adds nothing beyond the static origination-time shock) and summary.md (the dynamic-hazard result; fit comparison; honest ceiling: macro is annual/state-or-county granularity; person-period aggregation; cloglog discrete-time; resolved+censored; the macro path is realized [endogeneity caveat carries from macro-mechanism])."
+  - "fit_hazard_tvc.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte). Build aggregated cells in duckdb (do NOT materialize the full person-period table; mirror fit_hazard.py)."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/hazard-tvc/* and the one SCRIPTS line."
+max_iterations: 6

@@ -71,10 +71,19 @@ PRE-TREND TEST (event-study, chgoff, years relative to 2008 base)
   Max |pre-trend coef|: 0.031616
   => PRE-TRENDS NON-FLAT: parallel-trends may be violated. Interpret DiD with caution.
 
-CAUSAL VERDICT
-  MORAL HAZARD SUPPORTED: Higher guarantee raised charge-off by 4.12 pp
-  in treated vs control (p=0.0241). Consistent with reduced
-  lender screening under higher SBA guarantee coverage.
+CAUSAL VERDICT  [DOWNGRADED 2026-06-23 per adversarial crosscheck — see correction below]
+  SUGGESTIVE / NOT CAUSALLY IDENTIFIED. The treated:post charge-off coefficient is +4.12 pp
+  (p=0.024) in the moral-hazard DIRECTION, BUT the parallel-trends assumption FAILS: the FY2007
+  pre-trend coef (-0.032, p=0.037) is ~89% of the post-period DiD magnitude, so a linear
+  extrapolation of the pre-existing standard-7a-vs-Express divergence nearly fully accounts for the
+  result without any guarantee effect. Compounding: the Express control collapses ~5.7:1 post-period
+  in resolved-only data (vs treated 3:1), mechanically suppressing Express post charge-off and
+  biasing the DiD upward. So this is NOT credible evidence that the higher guarantee raised
+  charge-off — it is consistent with standard-7a loans' differential GFC/credit-crunch exposure
+  (large RE/acquisition loans vs small Express working-capital lines). Honest read: even the
+  "clean" ARRA design cannot identify the guarantee effect — echoing the $150k RDD null, SBA
+  guarantee effects are hard to identify in this data. The first stage (+7.5pp guarantee jump) is
+  real; the charge-off effect is suggestive/associational, not causal.
 
 HONEST CEILINGS
   1. BUNDLING: Treatment = guarantee increase + ARRA fee waiver + potential
