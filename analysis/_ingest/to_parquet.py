@@ -28,7 +28,8 @@ RAW = raw_dir()
 OUT = parquet_dir()
 os.makedirs(OUT, exist_ok=True)
 
-DROP_STATUSES = "('CANCLD','COMMIT','NOTFUNDED')"
+# 7(a) uses CANCLD/COMMIT/NOTFUNDED; 504 uses CANCELED for never-funded.
+DROP_STATUSES = "('CANCLD','COMMIT','NOTFUNDED','CANCELED')"
 
 
 def select_sql(glob_path, is_7a):
@@ -55,8 +56,14 @@ def select_sql(glob_path, is_7a):
       FROM read_csv_auto('{glob_path}', ALL_VARCHAR=true, sample_size=-1, union_by_name=true)
     ), ev AS (
       SELECT *,
-        CASE WHEN status_norm = 'CHGOFF' THEN 'CHGOFF'
-             WHEN status_norm = 'PIF'    THEN 'PIF'
+        -- Program-agnostic event mapping. 7(a): CHGOFF / PIF. 504 uses different codes:
+        -- CHARGED-OFF, PAIDINFULL, PREPAIDINFULL (clean payoffs), and PAIDINFULL(LIQ) (a
+        -- liquidation payoff — a distressed workout). We default PAIDINFULL(LIQ) -> 'PIF' (SBA
+        -- labels it paid-in-full), but status_norm is preserved so analyses can reclassify it as
+        -- a loss (see analysis/program-504, which reports it both ways).
+        CASE WHEN status_norm IN ('CHGOFF','CHARGED-OFF') THEN 'CHGOFF'
+             WHEN status_norm IN ('PIF','PAIDINFULL','PREPAIDINFULL')
+                  OR status_norm LIKE 'PAIDINFULL(LIQ%' THEN 'PIF'
              WHEN status_norm IN {DROP_STATUSES} THEN 'DROP'
              ELSE 'CENSORED' END AS event
       FROM base
