@@ -1,0 +1,125 @@
+# The Risk and Required Return of SBA-Financed Micro-Acquisitions: Evidence from 1.9M Loans and a Florida Entity-Resolution Validation
+
+*Working paper — compiled from FINDINGS.md + /analysis. Every number traces to a reproducible script
+and a tiered, adversarially-crosschecked FINDINGS entry. Status: draft.*
+
+## Abstract
+Using the full SBA 7(a)/504 FOIA loan universe (~1.95M 7(a) + 227K 504 loans, FY1991–present) we
+characterize the credit risk, loss, and implied buyer required return of SBA-financed small-business
+acquisitions, and validate the central measurement assumption — that a loan's charge-off tracks the
+underlying business's failure — against the Florida business registry (N≈17.5k matched, OR≈8, p≈0).
+Four results: (C1) sector is a **crisis amplifier**, not a stable predictor — the cross-sector
+charge-off spread is 2.8–3.9× wider in GFC-era vintages; (C2) **loan vintage dominates** sector
+~12×, and that vintage variance co-moves almost entirely with the realized local macro path
+(house prices + unemployment); (C3) **frequency ≠ severity** — Real Estate defaults most often but
+loses least per dollar; (C4) **the loan tracks the business** — charge-off↔entity-inactivity validated
+at scale. The implied buyer return clears a public-equity benchmark in normal states but **falls below
+it under a GFC-analog macro shock**, and is in any case an assumption-bounded ceiling. We separate
+macro transmission from underwriting and find both matter, sector-heterogeneously, with neither
+dominant on clean (within-vintage, cross-locality) identification.
+
+## 1. Introduction
+[Gap: firm-dynamics literature (entry/exit/survival) vs the ETA/search-fund returns literature; SBA
+micro-acquisition as an asset class sits between, under-measured. The wedge: treat the SBA loan book
+as a 1.9M-observation laboratory for acquisition risk. State C1–C5. Note the honest ceilings up front:
+no equity returns; charge-off is a lender event; SBA-guaranteed selection.]
+
+## 2. Data
+SBA 7(a)/504 FOIA loan-level records, snapshot asof-260331 (data/cards/sba-7a-504-foia.md). Per-file
+sha256 in data/raw/MANIFEST.json; deterministic parquet pipeline (analysis/_ingest/to_parquet.py;
+verify_determinism.sh re-runs all 25 analyses twice and hashes outputs). **Data-quality notes
+surfaced by adversarial review:** (a) raw status codes do NOT match the published data dictionary
+(`P I F` etc.); (b) **`term_months` reflects the snapshot maturity date — modified during distress —
+so it LEAKS the outcome and must be excluded from any origination-time model** (a contribution in its
+own right: non-standard terms carry 14% charge-off vs 0.11% for standard, inflating a naive model to
+AUC 0.96 vs an honest 0.61); (c) the 504 status codes required a program-specific event mapping.
+Event-time construction (approval→charge-off/payoff), right-censoring at snapshot, and the
+SBA-guaranteed selection caveat are carried throughout. Canonical cohort: resolved 7(a) FY2000–2015,
+N=815,101, overall charge-off **14.4%** (reconciled to one definition across all scripts).
+
+## 3. Survival of the loan
+Kaplan–Meier + competing-risks (PIF vs CHGOFF; Aalen–Johansen, cross-checked vs lifelines) and a
+discrete-time cloglog hazard (1.68M loans / 10.8M person-periods / 143K events, lender-clustered).
+- Charge-offs land **early** (median ~4.3 yr to charge-off vs ~5.9 to payoff); CIF plateaus ~year 8.
+- Censoring-correct lifetime charge-off **13.5%** (8.3% by 5yr, 12.7% by 10yr) — slightly below the
+  resolved-only 14.4% (resolved-only modestly overstates).
+- **C2 — vintage dominates:** approval-year explains ~12× the loan-level charge-off variance of
+  2-digit sector (eta² 0.069 vs 0.006); GFC cohort (FY2005–09) 10-yr CIF **21.6%** vs ~5–7% calm.
+  FY2007 cohort resolved charge-off **31.6%**.
+- Covariate-adjusted hazard: Wisconsin HR 0.74 (survives controls); sector HRs 1.07–1.94 (survives);
+  term dominates structure (>120mo HR 0.18).
+- Lender effects: a ~10× spread across top lenders (Live Oak 2.7% — a young-book/censoring artifact —
+  to Capital One/Popular ~31%); scale non-monotone; Wisconsin's advantage is **lender composition**
+  (community/regional banks), not market concentration (WI HHI 0.039 < US median 0.064), and largely
+  vanishes under lender FE (−3.9pp → −1.6pp NS).
+
+## 4. Loss and lender economics
+Dollar-weighted loss reshuffles the count ranking (**C3**): Retail is worst per dollar (10.2%) while
+Real Estate — highest by count (18.8%) — is among the lowest per dollar because its failed loans are
+small (median charged-off $35K vs $75K PIF). Guarantee-net decomposition: of charge-off dollars the
+**taxpayer bears ~⅔, the lender ~⅓**; the guarantee fraction is flat across sectors (~0.59–0.70) so
+it does not re-order them. Caveat: gross of recoveries (overstates net loss); this is lender/taxpayer
+economics, NOT the buyer's equity loss (§5 must supply that from assumptions).
+
+## 5. The required-return model (C5)
+A transparent buyer equity-return model (probability-weighted expected IRR), benchmarked to a
+public-equity PME (~9%, Kaplan–Schoar) and the Stanford GSB Search Fund study (~30–35%). **Macro-
+conditioned** failure probability from the stress model (§7): expected IRR **48.7% at base p_fail
+(0.083) → 31.6% at moderate stress → 5.2% at a GFC-analog p_fail (0.351), which FALLS BELOW PME.**
+So the asset class is compensatory in normal/moderate states but **not robustly compensatory in a
+severe downturn**. Crucially this is an **optimistic ceiling**: it omits taxes, capex, illiquidity
+(~−10–20pp + −3–5pp) and assumes the entry SDE multiple (no transaction-multiple data). "Compensation
+vs alpha" cannot be settled without realized equity/transaction returns.
+
+## 6. Does the loan track the business? A Florida + Wisconsin validation
+The wedge's load-bearing assumption (charge-off ≈ business failure) is tested by entity resolution.
+- **Wisconsin pilot:** 9 borrowers matched to the WI DFI registry; CHGOFF 4/4 dissolved vs PIF 2/5 —
+  directional (OR≈9) but **not significant (Fisher p=0.43, N=9)** — a feasibility demo only.
+- **Florida at scale:** 24,325 recent (FY2010+) resolved FL 7(a) loans matched to the Sunbiz
+  corporate registry (12.6M entities; 79.8% match). **P(entity inactive | CHGOFF) = 80.3% vs
+  P(inactive | PIF) = 33.3%; OR = 8.15, Fisher p ≈ 0** (T2 name+zip: OR 9.44). The WI directional
+  signal is **confirmed at ~1,900× the sample with overwhelming significance — C4 validated.**
+- Ceiling: Sunbiz covers corps/LLCs (not sole-props/DBAs), so the proxy is validated for the formal-
+  entity subset; "administratively dissolved" often = failure-to-file not literal closure; registry
+  status is current, not as-of-resolution; name-only match has error (T2 robustness mitigates).
+
+## 7. Causal cuts and the macro-vs-underwriting decomposition
+- **RDD at the $150K guarantee threshold — NULL (and invalid):** 9.7× round-number heaping (McCrary
+  log-density −0.63, p=0.03), weak ~6pp first stage; discontinuity +2pp, insignificant. No credible
+  guarantee-threshold effect; SBA loan amounts are too heaped to RDD. (An adversarial crosscheck
+  caught and corrected an initial boundary mis-assignment that had flipped the sign.)
+- **Macro vs underwriting (C1 mechanism):** the crisis amplification is *observationally equivalent*
+  between macro shock and boom-era underwriting. Entering county/MSA house-price + state-unemployment
+  shocks at the sector-interaction order appears to absorb ~66% of the sector×crisis interaction — but
+  this is mostly **mechanical between-year collinearity** (crisis vintages *are* when prices fell);
+  on **clean within-year cross-locality** variation absorption is only ~3%. A triple-difference (with
+  locality FE) finds a **genuine but modest** local-macro channel — harder-hit places amplified
+  property defaults more (RE φ=−0.28, p<0.001; sand states AZ/FL/NV/CA +14.4pp) — that is **GFC-
+  specific for Real Estate/Construction**, durable for Finance/Accommodation. Measured underwriting
+  laxity (loan structure) absorbs ~0% beyond macro, so the residual is **unobserved** (selection/
+  demand). **Verdict: both macro and underwriting matter, sector-heterogeneously; neither dominates
+  on clean identification.** A downturn stress model (logit on the shocks) implies a +6pp-unemployment
+  / −30%-HPI shock roughly doubles charge-off to ~35%.
+
+## 8. Robustness & external validity
+Censored vs resolved-only (CIF 13.5% vs 14.4%); lender clustering; thin-cell/Bonferroni; the
+predictive-model data-leak audit; the macro collinearity/circularity corrections (§7). **External
+validation:** our 14.4%/31.6%/13.5% reconcile with SBA's published record (Loss Report ~2–4% annual /
+~12% FY2008; GAO/CBO purchase rate ~2.8%/yr; Glennon-Nigro year-2 default hazard) once definitions are
+aligned (annual-%-of-UPB vs lifetime-cumulative; charge-off vs default vs purchase vs subsidy;
+snapshot vs fully-seasoned; resolved vs censoring-correct). No authoritative figure contradicts ours.
+
+## 9. Discussion & limits
+Honest ceilings: (i) no equity/transaction returns — §5 is a model, not an estimate; (ii) charge-off
+is a lender accounting event (validated as a strong business-failure proxy for formal entities in §6,
+not proof of closure); (iii) SBA-guaranteed-borrower selection — not a population base rate; (iv)
+pre-FY2018 the acquisition use-of-proceeds is not cleanly isolated (the acquisition-only cut is FY2018+
+and heavily censored); (v) the macro decomposition bounds, not eliminates, the underwriting residual
+(realized-shock ceiling; GFC dominates the identifying variation). Methodologically, the program is
+fully reproducible and every substantive result passed an adversarial reviewer+critic crosscheck —
+which corrected real overclaims in 12 of 13 cases.
+
+## 10. References
+[SBA 7(a)/504 FOIA; FHFA HPI; FRED; Florida Sunbiz. Kaplan & Meier 1958; Fine & Gray 1999; Allison
+discrete-time hazard; Glennon & Nigro 2005; Kaplan & Schoar 2005; Stanford GSB Search Fund Study;
+GAO/CBO 7(a) subsidy reports. See lit/ + docs/METHODS.md for verified citations.]
