@@ -1,0 +1,42 @@
+========================================================================
+SBA 7(a) Macro Mechanism Test — Sector x Local-Shock Absorption
+========================================================================
+
+HEADLINE
+  Does a sector x local-shock interaction (C(naics2):dHPI_3yr +
+  C(naics2):dUR_3yr, county/MSA-level) ABSORB the sector x crisis
+  dummy interaction from A0?
+
+SAMPLE
+  Full (dHPI_3yr non-null):   N =   787,132
+  MSA-subsample (PRIMARY):    N =   754,402
+
+MACRO MAIN COEFFICIENTS (A1)
+  dHPI_3yr [full]:  coef=-0.040538  SE= 0.010750  t=  -3.771  p=0.000163
+  dUR_3yr  [full]:  coef= 0.014329  SE= 0.002932  t=   4.887  p=0.000001
+  dHPI_3yr [msa]:   coef=-0.039269  SE= 0.011030  t=  -3.560  p=0.000371
+  dUR_3yr  [msa]:   coef= 0.014388  SE= 0.002997  t=   4.801  p=0.000002
+
+KEY SECTOR x CRISIS ABSORPTION (sector:crisis delta_A0 -> delta_A1)
+  Sector      Sample    delta_A0    delta_A1    pct_absorbed
+  RE(53)      full      0.144386    0.023803           83.51%
+  RE(53)      msa       0.148298    0.029231           80.29%
+  Const(23)   full      0.092199    0.030815           66.58%
+  Const(23)   msa       0.095625    0.033720           64.74%
+  Fin(52)     full      0.129972    0.063506           51.14%
+  Fin(52)     msa       0.131458    0.065890           49.88%
+  Accom(72)   full      0.063653    0.019922           68.70%
+  Accom(72)   msa       0.066226    0.021187           68.01%
+
+  Joint Wald p on all sector:crisis in A1 (full): 0.000000
+  Joint Wald p on all sector:crisis in A1 (msa):  0.000000
+
+MACRO-VS-UNDERWRITING VERDICT (MSA-PRIMARY)
+  Average absorption across RE/Construction/Finance/Accommodation (MSA): 65.73%
+  => SUPPORTS MACRO TRANSMISSION channel: sector x local-shock
+     explains a substantial fraction of the crisis interaction.
+
+NOTE: dHPI_3yr is a REALIZED forward shock (post-origination) — this is
+a DECOMPOSITION WITH A LABELED RESIDUAL, not clean causal identification.
+Even a small measured absorption is informative: it bounds how much of
+the crisis amplification can be attributed to local price dynamics.
