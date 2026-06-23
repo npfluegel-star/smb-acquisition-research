@@ -1,0 +1,5 @@
+tier,status,chgoff,n_total,n_matched,n_inactive,n_active,pct_inactive,or,fisher_p,match_rate
+T1_name_only,CHGOFF,1,2765,2318,1861,457,0.8028,8.1534,0.0,0.7976
+T1_name_only,PIF,0,19122,15140,5040,10100,0.3329,8.1534,0.0,0.7976
+T2_name_zip5,CHGOFF,1,2765,1342,1119,223,0.8338,9.4433,0.0,0.4687
+T2_name_zip5,PIF,0,19122,8916,3090,5826,0.3466,9.4433,0.0,0.4687

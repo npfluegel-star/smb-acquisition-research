@@ -1,0 +1,59 @@
+=== FL C4 Validation: SBA 7(a) Charge-Off -> Business Inactivity ===
+
+Hypothesis (C4): Among FL SBA 7(a) borrowers matched to the Florida Sunbiz
+corporate registry, CHGOFF loans are significantly more likely to map to an
+INACTIVE entity than PIF loans (OR >> 1, p < 0.05).
+
+Disconfirming: No significant association (OR ≈ 1, p > 0.05).
+
+--- COHORT ---
+  FL 7(a) resolved loans (approvalfy >= 2010): 21,887 unique borrower-name x outcome pairs
+  Source: SBA 7(a) parquet; FL = projectstate OR borrstate = 'FL'
+
+--- TIER 1 (name-only match) ---
+  Matched: 17,458 / 21,887  (match rate = 79.8%)
+  CHGOFF: 2,318 matched  -> 1,861 inactive  (80.3%)
+  PIF:    15,140 matched  -> 5,040 inactive  (33.3%)
+  Odds ratio (CHGOFF -> inactive): 8.15
+  Fisher exact p: 0.00e+00
+  Significant at 0.05: YES
+
+--- TIER 2 (name + zip5 match) ---
+  Matched: 10,258 / 21,887  (match rate = 46.9%)
+  CHGOFF: 1,342 matched  -> 1,119 inactive  (83.4%)
+  PIF:    8,916 matched  -> 3,090 inactive  (34.7%)
+  Odds ratio (CHGOFF -> inactive): 9.44
+  Fisher exact p: 0.00e+00
+  Significant at 0.05: YES
+
+--- WI PILOT COMPARISON ---
+  WI pilot (N=9 matched, p=0.43): OR≈9.0, NOT statistically significant.
+  FL validation (T1): N=17,458 matched, p=0.00e+00 — SIGNIFICANT at 0.05.
+  The FL analysis provides 1,939x more matched observations.
+
+--- C4 VERDICT ---
+  C4 (loan outcome -> business outcome proxy): VALIDATED
+
+  RESULT: Charge-off is SIGNIFICANTLY associated with entity inactivity at scale.
+  P(inactive|CHGOFF) = 80.3% vs P(inactive|PIF) = 33.3%;
+  OR = 8.15, p = 0.00e+00.
+  This validates C4: a charge-off is a strong (though imperfect) proxy for
+  business failure — the FL evidence at scale overcomes the WI pilot's
+  statistical weakness (N=9, p=0.43).
+
+--- CAVEATS ---
+  1. Sunbiz covers corps/LLCs, not sole proprietors/DBAs -> under-match toward
+     formal entities; match is not a random sample of all FL borrowers.
+  2. 'Inactive/Administratively Dissolved' often = failure to file an annual
+     report, not literal closure; direction is correct but status is a noisy proxy.
+  3. Name-only match (T1) has false positives (same name, different business)
+     and false negatives (legal name differs from SBA record).
+  4. Registry status is CURRENT (as of data pull), not as-of-resolution date;
+     PIF businesses may have closed subsequently; CHGOFF ones may have revived.
+  5. Selection: FL + recent (>=2010) + matched subset; results may not generalize
+     to other states, older cohorts, or unmatched (sole-prop/DBA) borrowers.
+  6. A borrower name matching multiple entities is resolved as any_active=1 if
+     any entity is active; this biases toward active, uniformly across outcomes.
+  7. Comparison to WI pilot: WI used manual scrape (N=9 matched); FL uses bulk
+     automated name match at scale — methodologically stronger but different
+     registry (Sunbiz vs WI DFI) and matching approach.
