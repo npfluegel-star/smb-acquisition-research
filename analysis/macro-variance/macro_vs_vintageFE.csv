@@ -1,0 +1,5 @@
+metric,description,value
+vintage_fe_increment,R2(M2) - R2(M1): raw vintage FE adds (the ceiling),0.05717113
+macro_increment,R2(M3) - R2(M1): measured macro adds (no FE),0.06163198
+macro_share_of_vintage,(R2(M3)-R2(M1))/(R2(M2)-R2(M1)): share of vintage effect measured macro accounts for,1.07802627
+residual_vintage_beyond_macro,R2(M4) - R2(M3): residual vintage FE R^2 beyond measured macro,0.00670429
