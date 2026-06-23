@@ -1,0 +1,71 @@
+========================================================================
+SBA 7(a) Time-Varying Cloglog Hazard — Contemporaneous Macro Shock
+========================================================================
+
+DATA
+  N loans (risk set):         1,684,943
+  N person-periods:          10,790,827
+  N events (CHGOFF):            143,075
+  N TVC cells:                   88,631
+
+MODEL SPECIFICATION
+  Family:   Binomial
+  Link:     CLogLog (complementary log-log)
+  SEs:      Robust HC1
+  TVC formula:
+    events + I(exposures-events) ~ C(p) + C(naics2) + C(term_bucket)
+    + C(collateral) + C(revolver) + C(dHPI_bin) + C(dUR_bin) + macro_miss
+  Static formula (same cells, no macro bins):
+    events + I(exposures-events) ~ C(p) + C(naics2) + C(term_bucket)
+    + C(collateral) + C(revolver)
+
+TIME-VARYING MACRO CONSTRUCTION
+  calendar_year = approval_fy + (p - 1)
+  Join: loan -> geo_crosswalk (fips5) -> macro_panel on (fips5, year=calendar_year)
+  dHPI_1yr: 1-year % change in local house price index (county/MSA)
+  dUR_1yr:  1-year pp change in state unemployment rate
+  Imputation: median dHPI=0.0380, dUR=-0.2000 when geo/macro missing
+  macro_miss flag included as covariate
+
+FIT COMPARISON
+  TVC model  — deviance:  111387.4619  pseudo-R2: 0.634999
+  Static     — deviance:  150241.7268  pseudo-R2: 0.507679
+  Deviance improvement (static - TVC): 38854.2649  df gained: 11
+  Pct improvement in deviance: 25.8612%
+
+KEY TVC RESULTS — CONTEMPORANEOUS MACRO HAZARD RATIOS
+
+  Reference dHPI bin: hpi_0_5 (0% to +5% HPI growth)
+  Reference dUR  bin: ur_-1_0  (−1% to 0% UR change; slight improvement)
+
+  House-price bins (vs hpi_0_5 reference):
+    C(dHPI_bin)[T.hpi_-10_-5]                      HR=3.4577  p=0.0000
+    C(dHPI_bin)[T.hpi_-5_0]                        HR=2.3951  p=0.0000
+    C(dHPI_bin)[T.hpi_5_10]                        HR=0.8587  p=0.0000
+    C(dHPI_bin)[T.hpi_ge_10]                       HR=0.6908  p=0.0000
+    C(dHPI_bin)[T.hpi_lt_-10]                      HR=3.8273  p=0.0000
+
+  Unemployment bins (vs ur_-1_0 reference):
+    C(dUR_bin)[T.ur_-2_-1]                         HR=1.5323  p=0.0000
+    C(dUR_bin)[T.ur_0_1]                           HR=0.9021  p=0.0000
+    C(dUR_bin)[T.ur_1_2]                           HR=0.7126  p=0.0000
+    C(dUR_bin)[T.ur_ge_2]                          HR=0.7647  p=0.0000
+    C(dUR_bin)[T.ur_lt_-2]                         HR=1.4287  p=0.0000
+
+INTERPRETATION
+
+  Question: Does charge-off hazard spike in person-periods coinciding
+  with a contemporaneous local house-price decline or unemployment spike?
+
+  CONFIRM (dHPI): Severe local HPI declines (< -10%) raise the hazard
+  ratio by 3.83x (p=0.0000) vs stable-growth periods.
+
+  MIXED/WEAK (dUR): Large UR-spike HR = 0.7647  p=0.0000
+  -> Limited evidence that contemporaneous UR spikes elevate hazard.
+
+  Fit improvement: 25.86% reduction in deviance.
+  -> Time-varying macro DOES improve fit meaningfully over static model.
+
+  Ceiling note: macro is annual + state/county level; person-period
+  aggregation; realized-shock endogeneity (surviving loans are selected);
+  imputed missing geo/macro; cloglog discrete-time; right-censored.
