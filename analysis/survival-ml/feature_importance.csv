@@ -1,0 +1,47 @@
+feature,importance_mean,importance_std
+log_approval,0.352984,0.0
+processingmethod_Community Express,0.130851,0.0
+projectstate_CA,0.120792,0.0
+projectstate_FL,0.083106,0.0
+init_rate,0.045868,0.0
+jobs,0.044698,0.0
+guarantee_fraction,0.04235,0.0
+naics2_72,0.029113,0.0
+revolverstatus_TRUE,0.027519,0.0
+revolverstatus_FALSE,0.016632,0.0
+processingmethod_SBA Express Program,0.015275,0.0
+naics2_81,0.014767,0.0
+naics2_56,0.011789,0.0
+collateralind_TRUE,0.010928,0.0
+naics2_42,0.010431,0.0
+projectstate_GA,0.008107,0.0
+naics2_unk,0.007316,0.0
+projectstate_MI,0.005562,0.0
+naics2_44,0.005402,0.0
+naics2_62,0.004139,0.0
+naics2_45,0.003508,0.0
+naics2_48,0.002544,0.0
+projectstate_MN,0.001968,0.0
+collateralind_FALSE,0.001666,0.0
+projectstate_UT,0.001397,0.0
+naics2_33,0.001173,0.0
+projectstate_PA,0.000114,0.0
+businesstype_CORPORATION,0.0,0.0
+businesstype_INDIVIDUAL,0.0,0.0
+businesstype_PARTNERSHIP,0.0,0.0
+naics2_23,0.0,0.0
+naics2_51,0.0,0.0
+naics2_54,0.0,0.0
+naics2_71,0.0,0.0
+processingmethod_7a General,0.0,0.0
+processingmethod_Low Documentation Program,0.0,0.0
+processingmethod_Preferred Lenders Program,0.0,0.0
+projectstate_CO,0.0,0.0
+projectstate_IL,0.0,0.0
+projectstate_MA,0.0,0.0
+projectstate_NJ,0.0,0.0
+projectstate_NY,0.0,0.0
+projectstate_OH,0.0,0.0
+projectstate_TX,0.0,0.0
+projectstate_WA,0.0,0.0
+projectstate_WI,0.0,0.0
