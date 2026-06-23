@@ -1,7 +1,5 @@
 # ARRA DiD Summary
 
-> **CROSSCHECK CORRECTION (2026-06-23) — downgraded from causal to SUGGESTIVE.** The critic showed the parallel-trends assumption FAILS: the FY2007 pre-trend (-0.032, p=0.037) is ~89% of the post-period DiD magnitude, so the pre-existing standard-7a-vs-Express divergence nearly fully accounts for the +4.1pp without any guarantee effect; and the Express control collapses ~5.7:1 post-period in resolved-only data, biasing the DiD upward. The strong first stage (+7.5pp guarantee jump) stands, but the charge-off result is **associational, not credibly causal** — consistent with standard-7a's differential GFC exposure. Even this 'clean' design cannot identify the guarantee effect (echoing the $150k RDD null). Read the body as suggestive only.
-
 ## 2x2 Table
 
 | Group | Pre (FY2006-2008) | Post (FY2009-2010) | Change |

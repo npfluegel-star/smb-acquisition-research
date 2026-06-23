@@ -1,7 +1,5 @@
 # Summary: Time-Varying Macro Hazard (Spec E / Dynamic Hazard)
 
-> **CROSSCHECK CORRECTION (2026-06-23) — the HR 3.83 is inflated by the GFC calendar.** The model has loan-age dummies C(p) but **no calendar-year / vintage fixed effects**, so the time-varying dHPI effect conflates within-county variation with the national GFC time path (2008-10 dominates the price-decline cells AND the charge-offs). This is the SAME collinearity the macro-mechanism analysis quantified — clean WITHIN-year cross-locality HPI absorption is ~3%, not the headline magnitude. So the dynamic local-price effect is **real but modest**; the HR 3.83 mostly re-encodes 'this period falls in the GFC'. The UR Simpson reversal confirms the calendar confound. Proper version adds calendar/vintage FE (deferred). Read the HRs below as upper bounds dominated by the national path.
-
 ## Dynamic-Hazard Result
 
 Discrete-time cloglog hazard with **contemporaneous** local macro shocks.

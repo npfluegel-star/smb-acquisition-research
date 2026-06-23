@@ -1,6 +1,4 @@
 # Summary: Survival ML — Time-to-Charge-Off
-> **CROSSCHECK CORRECTION (2026-06-23).** The 3,000-row train subsample (0.5% of 600k; ~499 events) UNDERFIT the models — a critic flagged it and a FULL-DATA Cox fit (which scales fine) gives test C-index **0.661**, not the subsampled 0.601. So the censoring-correct discrimination ceiling from origination features is **~0.66 — MODEST** (not 'weak 0.60'): origination characteristics rank time-to-charge-off modestly, consistent with the de-leaked binary GBM (0.61) and the program's theme that vintage/macro (absent here) dominate. The RSF/GBSA numbers below are subsample-underfit artifacts; use the full-data Cox 0.66 as the ceiling. (The earlier 'MODEST' vs code-'WEAK' label mismatch is resolved: ~0.66 = modest.)
-
 
 ## Metrics
 

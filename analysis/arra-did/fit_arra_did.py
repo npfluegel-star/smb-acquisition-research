@@ -599,14 +599,24 @@ with open(summary_path, "w") as f:
     f.write("CAUSAL VERDICT\n")
     if did_reg:
         pp_did = round(did_reg["coef"] * 100, 2)
-        if did_reg["p"] >= 0.05:
+        if not pre_flat:
+            # Parallel trends violated -> the DiD is NOT causally identified, whatever its sign.
+            f.write(f"  SUGGESTIVE / NOT CAUSALLY IDENTIFIED: the treated:post charge-off coef is\n")
+            f.write(f"  {pp_did:+.2f} pp (p={did_reg['p']:.4f}), but PARALLEL TRENDS FAIL (a significant\n")
+            f.write(f"  pre-2009 trend, |coef| up to {pre_max_abs*100:.1f}pp ~ the post effect), so a\n")
+            f.write(f"  pre-existing standard-7a-vs-Express divergence can account for it without any\n")
+            f.write(f"  guarantee effect. Compounded by asymmetric resolved-only censoring of the\n")
+            f.write(f"  Express control post-period. Read as associational, NOT causal: consistent with\n")
+            f.write(f"  standard-7a's differential GFC exposure. Echoes the $150k RDD null -- SBA\n")
+            f.write(f"  guarantee effects are hard to identify in this data. (First stage is solid.)\n")
+        elif did_reg["p"] >= 0.05:
             f.write(f"  NULL RESULT: The ARRA guarantee increase did not significantly move\n")
             f.write(f"  relative charge-off in standard 7a vs Express (coef={did_reg['coef']:.4f},\n")
             f.write(f"  p={did_reg['p']:.3f}). This DISCONFIRMS moral hazard (H1).\n")
         elif did_reg["coef"] > 0:
-            f.write(f"  MORAL HAZARD SUPPORTED: Higher guarantee raised charge-off by {abs(pp_did):.2f} pp\n")
-            f.write(f"  in treated vs control (p={did_reg['p']:.4f}). Consistent with reduced\n")
-            f.write(f"  lender screening under higher SBA guarantee coverage.\n")
+            f.write(f"  MORAL HAZARD (suggestive): treated:post charge-off +{abs(pp_did):.2f} pp\n")
+            f.write(f"  (p={did_reg['p']:.4f}) with parallel pre-trends -- consistent with reduced\n")
+            f.write(f"  lender screening under higher guarantee, but still bundles the fee waiver.\n")
         else:
             f.write(f"  ACCESS STORY (or composition): Higher guarantee LOWERED charge-off\n")
             f.write(f"  by {abs(pp_did):.2f} pp (p={did_reg['p']:.4f}). Consistent with ARRA enabling\n")
