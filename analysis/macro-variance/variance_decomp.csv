@@ -1,0 +1,5 @@
+model,formula,r2,incremental_r2_vs_prev
+M1,chgoff ~ log_approval + C(term_bucket) + C(collateral) + C(revolver) + C(naics2),0.03625478,0.0
+M2,chgoff ~ log_approval + C(term_bucket) + C(collateral) + C(revolver) + C(naics2) | fy,0.09342591,0.05717113
+M3,chgoff ~ log_approval + C(term_bucket) + C(collateral) + C(revolver) + C(naics2) + dHPI_3yr + dUR_3yr + gdp_state + C(naics2):dHPI_3yr + C(naics2):dUR_3yr,0.09788676,0.06163198
+M4,chgoff ~ log_approval + C(term_bucket) + C(collateral) + C(revolver) + C(naics2) + dHPI_3yr + dUR_3yr + gdp_state + C(naics2):dHPI_3yr + C(naics2):dUR_3yr | fy,0.10459105,0.00670429

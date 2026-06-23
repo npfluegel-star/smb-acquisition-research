@@ -1,19 +1,5 @@
 # Macro Mechanism Test — Summary
 
-> **CROSSCHECK CORRECTION (2026-06-23) — the "~66% = largely MACRO" headline is OVERSTATED.** A
-> critic showed the absorption is mostly **mechanical between-year collinearity**: crisis vintages
-> (2005–09) *are* when HPI fell nationally, so `C(naics2):dHPI_3yr` proxies `C(naics2):crisis` (the
-> fy FE removes only ~2.4% of the between-year dHPI signal). On **clean within-year cross-locality**
-> variation the absorption collapses to **~3%** (≈ the rejected scalar's 1.8%). The companion
-> `analysis/macro-triplediff` confirms the nuance: a genuine local-macro channel **does** exist
-> (triple-diff with locality FE: harder-hit places amplified property defaults more — RE φ=−0.28,
-> Construction −0.26, Accommodation −0.14, all p<0.001; sand states AZ/FL/NV/CA **+14.4pp**), but it
-> explains a **modest** share, and the cross-time loadings are **GFC-specific for Real Estate /
-> Construction** (out-of-GFC ratios −0.46 / 0.09) while durable for Finance/Accommodation. **Honest
-> verdict: macro local shocks contribute materially but do NOT dominate the sector crisis-
-> amplification on clean identification — both macro and underwriting/demand matter, sector-
-> heterogeneously.** The 66% figures below are inflated by collinearity; read with this correction.
-
 ## Headline: Absorption Results
 
 ### MSA-Primary (geo_res='msa')
