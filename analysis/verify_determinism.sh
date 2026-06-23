@@ -26,6 +26,7 @@ SCRIPTS=(
   "analysis/ppp-linkage/fit_ppp_linkage.py"
   "analysis/macro-mechanism/fit_macro_mechanism.py"
   "analysis/macro-triplediff/fit_macro_triplediff.py"
+  "analysis/underwriting-proxy/fit_underwriting_proxy.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }

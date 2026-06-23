@@ -1,0 +1,49 @@
+========================================================================
+SBA 7(a) Underwriting Proxy Horse-Race
+Macro vs Underwriting Absorption of Sector x Crisis Interaction
+========================================================================
+
+HEADLINE
+  Does a boom-era underwriting laxity index (origination-structure
+  proxy) absorb the sector x crisis dummy BEYOND the local macro shock?
+
+SAMPLE
+  N = 787,132 loans (geo+macro join, dHPI_3yr non-null, lax non-null)
+
+MODELS
+  M0      = chgoff ~ C(naics2)*crisis + X | fy
+  M_macro = M0 + C(naics2):dHPI_3yr + C(naics2):dUR_3yr + dHPI + dUR
+  M_lax   = M0 + lax + C(naics2):lax
+  M_both  = M0 + macro terms + lax terms
+  X = log_approval + C(term_bucket) + C(collateral) + C(revolver)
+  SE: CRV1 by lender; coef/SE rounded to 6dp before t/p
+
+SECTOR x CRISIS ABSORPTION (C(naics2)[T.s]:crisis)
+  Sector          M0 delta    Macro%      Lax%     Both%
+  ----------------------------------------------------
+  RE(53)          0.144386    83.51%     2.50%    91.72%
+  Const(23)       0.092199    66.58%     2.51%    72.99%
+  Fin(52)         0.129972    51.14%    -3.77%    57.83%
+  Accom(72)       0.063653    68.70%    -5.37%    56.21%
+
+  Average absorption (key sectors):
+    M_macro: 67.48%
+    M_lax:   -1.03%
+    M_both:  69.69%
+
+VERDICT — MACRO vs UNDERWRITING
+  COMPLEMENTARY: M_both absorbs more than either channel alone.
+  Both macro transmission and underwriting laxity are operative,
+  though the residual remains substantial.
+
+MACRO-MECHANISM CROSSCHECK
+  The macro-mechanism analysis found only ~modest absorption on
+  CLEAN (within-year cross-locality) variation in the MSA-primary
+  specification. The large sector:crisis residual persists after
+  conditioning on local price dynamics. This analysis tests whether
+  that residual is explained by measured underwriting structure.
+  Result: M_lax absorbs -1.03% on average; M_both absorbs 69.69%.
+  The measured laxity proxy is insufficient to explain the residual.
+  The sector:crisis amplification is NOT primarily attributable to
+  observable boom-era loan structure (term length, collateral,
+  revolving status, approval size, initial rate).
