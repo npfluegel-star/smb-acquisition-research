@@ -166,3 +166,8 @@
   subsidy; snapshot vs seasoned; resolved vs censoring-correct). analysis/external-validation/ (web
   benchmarks source-tiered: SBA/GAO/CBO/academic authoritative; trade indicative). Done while awaiting
   the FL download for C4.
+- **2026-06-23 — FL C4 validation at scale (job entity-resolution-fl-001) + COMPILE.** Florida Sunbiz
+  zip (Deflate64, cracked via inflate64) -> 12.6M-entity parquet -> matched 24k recent FL 7(a)
+  borrowers (79.8%): P(inactive|CHGOFF) 80.3% vs P(inactive|PIF) 33.3%, OR 8.15, p~0 (T2 zip OR 9.44);
+  holds within every vintage (timing confound defused). C4 VALIDATED at scale (vs WI pilot N=9 p=0.43).
+  Then COMPILED paper/PAPER.md (10 sections) + book/BOOK.md (8 chapters) from the knowledge base.

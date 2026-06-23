@@ -11,3 +11,4 @@ pyfixest>=0.18          # fast high-dimensional fixed-effects regressions
 matplotlib>=3.8,<4      # survival-curve figures for the book/paper
 scikit-learn>=1.4,<2   # predictive charge-off model (temporal OOS validation + calibration)
 xlrd>=2,<3            # read Census CBSA .xls delineation
+inflate64>=1,<2        # Deflate64 codec for the FL Sunbiz zip

@@ -761,3 +761,35 @@ re-estimate documents (some not machine-readable); and SBA's published rates use
 (dollar) while ours are loan-count, a further (smaller) definitional difference. The core claim —
 that our estimates are not anomalous and align with the public record once definitions match — is
 robust to these.
+
+---
+
+## 2026-06-23 — C4 VALIDATED AT SCALE: an SBA 7(a) charge-off strongly tracks the borrower's business going inactive (Florida, OR≈8, p≈0, N=17.5k)
+
+**Claim.** The wedge's load-bearing assumption — that a loan charge-off proxies business failure —
+holds. Matching recent (approval FY≥2010) resolved Florida 7(a) borrowers to the Florida Sunbiz
+corporate registry (12.6M entities) by normalized name: **P(entity inactive | CHGOFF) = 80.3% vs
+P(inactive | PIF) = 33.3%; odds ratio 8.15, Fisher exact p ≈ 0, N = 17,458 matched (79.8% match
+rate)**; the higher-confidence name+zip tier gives OR 9.44. This **confirms the Wisconsin pilot's
+directional signal (OR≈9) — which was not significant at N=9 (Fisher p=0.43) — at ~1,900× the sample
+with overwhelming power.** Robustness: the gap holds **within every approval vintage** (FY2011 91% vs
+46%; FY2015 88% vs 34%; FY2019 76% vs 28%), so it is NOT a loan-age/timing artifact — and charged-off
+loans are if anything *newer* (mean FY 2017.2 vs 2016.3), so timing works against the finding.
+
+**Evidence tier.** `[PRIMARY]` (SBA 7(a) FOIA + FL Sunbiz registry) + `[INFERRED]`.
+
+**Source / method.** `analysis/entity-resolution-fl/fit_fl_c4.py` (fl_c4_validation.csv); FL registry
+ingested by `analysis/_ingest/fl_cordata_to_parquet.py` (Deflate64 zip decoded via the inflate64
+codec; data/cards/state-registries.md). Built via `/cub-do` job `entity-resolution-fl-001`;
+adversarial crosscheck.
+
+**Strongest objection.** (1) **Selection to formal entities** — Sunbiz covers corporations/LLCs, not
+sole proprietors/DBAs, and only 79.8% matched, so C4 is validated for the *formally-registered matched
+subset*, not literally every borrower. (2) **"Inactive" ≠ closure** — administrative dissolution often
+means a missed annual filing, not that the business stopped operating; so the registry status is a
+strong proxy, not proof of closure. (3) **Current-vs-resolution timing** — registry status is as of
+2026, not loan resolution; mitigated by the within-vintage robustness above (the gap is not explained
+by elapsed time). (4) **Name-match error** — false positives would attenuate toward OR=1, yet the
+stricter name+zip tier gives a *higher* OR (9.44), arguing against false-positive dilution. The
+direction and magnitude are robust; the claim is "charge-off is a strong, validated proxy for business
+inactivity among formal entities," not "every charge-off is a closure."
