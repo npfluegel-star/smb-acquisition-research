@@ -1,0 +1,23 @@
+goal: >
+  Build analysis/macro-mechanism/ — the headline test that separates MACRO (local house-price/
+  unemployment shock) from UNDERWRITING in the SBA 7(a) sector "crisis amplification". The prior
+  scalar-HPI attempt (analysis/macro-hpi) failed because a state-level scalar shock is orthogonal by
+  construction to a sector-specific crisis interaction. The fix: enter the shock at the SAME
+  interaction order — C(naics2) x local-shock — using county/MSA-level dHPI (and state dUR), and ask
+  whether the measured sector x shock ABSORBS the sector x crisis dummy interaction. Data via
+  analysis/_lib/paths.py + cohort.py + the new geo_crosswalk.parquet + macro_panel.parquet; pyfixest.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/macro-mechanism/interaction_absorption.csv && head -1 analysis/macro-mechanism/interaction_absorption.csv | grep -qi 'absorb\\|delta\\|pct'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/macro-mechanism/fit_macro_mechanism.py builds the resolved 7(a) cohort (cohort.RESOLVED + VALID_NAICS2, fy 2000-2015, chgoff=1 if CHGOFF). Joins each loan to its local shock: loan (projectstate, projectcounty) -> geo_crosswalk.parquet (fips5, cbsa, geo_res) -> macro_panel.parquet on (fips5, fy) to attach dHPI_3yr and (if dUR_3yr coverage is adequate) dUR_3yr. crisis = 1 if fy in 2005-2009. Controls X = log_approval + C(term_bucket) + C(collateral) + C(revolver). Drop loans missing the shock; run nested models on the IDENTICAL sample."
+  - "Fits (pyfixest feols, CRV1 lender-clustered SE via bankname; determinism: round coef/se to 6dp before deriving t/p — reuse the helper pattern from analysis/macro-hpi/fit_macro_hpi.py): A0 = chgoff ~ C(naics2)*crisis + X | fy ; A1 = chgoff ~ C(naics2)*crisis + C(naics2):dHPI_3yr [+ C(naics2):dUR_3yr] + dHPI_3yr [+ dUR_3yr] + X | fy. Run BOTH on the full sample AND on the MSA-covered subsample (geo_res='msa') as the sharp-shock primary."
+  - "interaction_absorption.csv — for each sector's C(naics2):crisis interaction (focus rows: Real Estate 53, Construction 23, Finance 52, Accommodation 72, plus all sectors): sector, sample (full/msa), delta_A0, se_A0, delta_A1, se_A1, pct_absorbed (=(delta_A0-delta_A1)/delta_A0*100), and a joint_wald_p on all sector:crisis terms in A1. Header contains 'absorb'/'delta'/'pct'. (Pre-registered: delta surviving ~intact => amplification is NOT explained by the measured local shock = UNDERWRITING residual; delta collapsing => MACRO.)"
+  - "model_summary.txt — the headline number: by what % does the measured sector x local-shock absorb the RE/Finance/Construction/Accommodation crisis interactions (vs the rejected scalar's ~1.8%)? State the macro-vs-underwriting read for the MSA primary sample."
+  - "README.md (hypothesis + disconfirming up front: a PROPERLY-specified sector x local-shock will absorb a SUBSTANTIAL share of the sector x crisis interaction [=> the amplification is largely macro transmission of local shocks]; DISCONFIRM = it absorbs little [<~15%], leaving the amplification as a sector-specific underwriting/demand residual orthogonal to measured local conditions) and summary.md (the absorption result MSA-primary + full-sample; tie to analysis/sector-vintage + analysis/macro-hpi; honest ceiling: forward shocks are REALIZED not ex-ante so this is a decomposition with a LABELED RESIDUAL not clean point identification; state HPI/MSA coverage; dUR is state-level; resolved-only; LPM)."
+  - "fit_macro_mechanism.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only in committed code (data via analysis/_lib/paths.py); absolute paths only in the runtime check command."
+  - "Deterministic outputs (round; stable ORDER BY; reproduce byte-for-byte; round coef/se before t/p)."
+  - "pyfixest + duckdb. Module docstring with hypothesis + disconfirming. Identical sample across A0/A1."
+  - "Do NOT modify other analysis folders/outputs; only add analysis/macro-mechanism/* and the one SCRIPTS line."
+max_iterations: 6
