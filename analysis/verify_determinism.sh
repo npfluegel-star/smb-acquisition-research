@@ -29,6 +29,7 @@ SCRIPTS=(
   "analysis/macro-variance/fit_macro_variance.py"
   "analysis/underwriting-proxy/fit_underwriting_proxy.py"
   "analysis/macro-stress/fit_macro_stress.py"
+  "analysis/required-return/c5_benchmark.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }

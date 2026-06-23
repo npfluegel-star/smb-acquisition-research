@@ -1,0 +1,6 @@
+scenario,pfail,survive_irr,expected_irr,benchmark_irr,benchmark_name,benchmark_cite,clears_pme,clears_search_fund,vs_pme_pp,vs_search_fund_pp,macro_source,row_type
+base,0.083,0.621967,0.487344,,,,yes,yes,0.397344,0.167344,"5yr empirical CIF (analysis/survival, FY2000-2015 all-7a pooled)",scenario
+moderate_stress,0.188713,0.621967,0.315881,,,,yes,no,0.225881,-0.004119,acquisition-weighted stress: dUR=+2pp dHPI=0% (acquisition_stress.csv),scenario
+gfc_analog,0.351101,0.621967,0.052493,,,,no,no,-0.037507,-0.267507,acquisition-weighted stress: dUR=+6pp dHPI=-30% GFC_analog (acquisition_stress.csv),scenario
+anchor_search_fund,,,,0.32,search_fund_irr,"Stanford GSB Search Fund Study 2022/2023 (Pease, Yee, Plummer et al.); median ~30-35% IRR, ~3-4x MOIC; gsb.stanford.edu/ces/search-funds",,,,,,benchmark
+anchor_public_equity_pme,,,,0.09,public_equity_pme,Kaplan & Schoar (2005) Journal of Finance 60(4):1791-1823; long-run U.S. equity ~9% nominal; consistent with Dimson-Marsh-Staunton,,,,,,benchmark

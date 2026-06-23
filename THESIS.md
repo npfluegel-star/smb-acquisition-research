@@ -39,8 +39,16 @@ Each is stated so it can be **disconfirmed**; we log whichever way the data land
 5. **C5 — The implied required return is high and mostly compensation, not alpha.**
    Once survival, loss, leverage, illiquidity, and size are priced, the modeled
    buyer return looks like fair compensation for those risks rather than excess
-   return. *Disconfirm:* the modeled return clears a PME/size-premium benchmark with
-   room to spare even under conservative assumptions.
+   return. *Disconfirm:* the modeled expected IRR falls below the PME benchmark
+   (~9%) under GFC-analog macro stress (p_fail≈0.35 from the stress grid), and
+   clears the search-fund upper anchor (~32%) only under base conditions.
+   **C5 is a LABELED CEILING** (assumption-driven; no observed equity returns or
+   transaction multiples; taxes/capex omitted). Macro-conditioned p_fail range from
+   `analysis/macro-stress/acquisition_stress.csv`: base p_fail=0.083 (5yr CIF,
+   empirical), moderate-stress p_fail≈0.19 (dUR=+2pp), GFC-analog p_fail≈0.35
+   (dUR=+6pp, dHPI=-30%). Benchmarks: Stanford GSB Search Fund Study 2022/2023
+   (~32% IRR upper anchor) and Kaplan-Schoar (2005) PME (~9% lower anchor).
+   See `analysis/required-return/c5_benchmark.py` + `c5_benchmark.csv`.
 
 ## What the data CAN say
 - Loan **survival / time-to-charge-off vs time-to-payoff** (we have `approvaldate`,
