@@ -171,3 +171,4 @@
   borrowers (79.8%): P(inactive|CHGOFF) 80.3% vs P(inactive|PIF) 33.3%, OR 8.15, p~0 (T2 zip OR 9.44);
   holds within every vintage (timing confound defused). C4 VALIDATED at scale (vs WI pilot N=9 p=0.43).
   Then COMPILED paper/PAPER.md (10 sections) + book/BOOK.md (8 chapters) from the knowledge base.
+- **FL C4 crosscheck PASSED (2026-06-23):** critic found no sustaining objection; timing confound inverted -> OR conservative. First clean crosscheck (13/14 prior found real issues).
