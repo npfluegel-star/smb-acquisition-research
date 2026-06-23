@@ -116,13 +116,35 @@ From `sensitivity_oneway.csv`, expected_irr ranges:
 **Hypothesis C5:** Once failure risk + leverage + illiquidity are priced, the modeled
 return is mostly compensation, not alpha.
 
-**Model result: DISCONFIRMED in the raw arithmetic.** The base expected IRR (49%) far
-exceeds the benchmark (9%) even with failure risk included. However, this apparent alpha
-is almost entirely explained by: taxes and capex omitted (~10-20pp overstatement);
-no illiquidity/key-person premium in the benchmark (~3-5pp gap); and optimistic SDE-growth
-and exit-multiple assumptions.
+**Model result (base): DISCONFIRMED in the raw arithmetic.** The base expected IRR (49%)
+far exceeds the benchmark (9%) even with failure risk included.
 
-When these corrections are applied (outside this model's scope), the hypothesis may hold.
-The key insight is that **compensation vs. alpha cannot be resolved without observed
-multiples, tax rates, and actual SDE time series** -- all of which require data beyond the
-SBA loan file. This is a later calibration phase.
+**Macro-conditioned p_fail range + free-benchmark bracketing:**
+See `c5_benchmark.py` / `c5_benchmark.csv` for the full C5 benchmark analysis.
+
+| Scenario | p_fail | expected_irr | Clears PME (9%) | Clears Search Fund (32%) |
+|---|---|---|---|---|
+| base | 0.083 (5yr empirical CIF) | ~48.7% | YES | YES |
+| moderate_stress | 0.189 (dUR=+2pp acquisition) | ~31.6% | YES | NO (barely) |
+| gfc_analog | 0.351 (dUR=+6pp dHPI=-30%) | ~5.2% | **NO** | NO |
+
+p_fail sourced from `analysis/macro-stress/acquisition_stress.csv`.
+Benchmarks: Stanford GSB Search Fund Study 2022/2023 (~32% IRR, upper anchor);
+Kaplan-Schoar (2005) PME (~9%, lower anchor). Both are FREE (no paid data).
+
+**DISCONFIRM (triggered under GFC-analog stress):** When p_fail rises to 0.35 (the
+stress-grid GFC-analog scenario), the modeled expected IRR falls to ~5.2% — BELOW the
+PME benchmark (9%). Under moderate stress (p_fail~0.19), expected IRR (~31.6%) clears
+PME but misses the search-fund anchor. The asset class is not robustly compensatory under
+macro deterioration.
+
+**However, ALL of this is a LABELED CEILING:**
+- Taxes and capex are OMITTED (~10-20pp overstatement of survive IRR).
+- No illiquidity/key-person premium in the benchmark (~3-5pp additional gap).
+- Entry/exit multiple, SDE growth, buyer salary are all ASSUMPTIONS.
+- No observed equity returns or transaction multiples are used.
+- Even "clears PME" under base conditions is an upper bound, not a measured IRR.
+- "Compensation vs. alpha" cannot be resolved without observed multiples, tax rates,
+  and actual SDE time series — all require data beyond the SBA loan file.
+
+C5 remains **explicitly a ceiling** and a labeled open question.

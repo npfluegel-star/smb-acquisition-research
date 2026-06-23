@@ -1,0 +1,78 @@
+C5 BENCHMARK — Honest Verdict: Macro-Conditioned Buyer IRR vs Free Benchmarks
+================================================================================
+
+LABELED CEILING (read first)
+----------------------------------------
+This model is ASSUMPTION-DRIVEN arithmetic, not a measured or calibrated IRR.
+Only p_fail is empirical (SBA 7(a) charge-off data). All other inputs are
+assumptions: entry multiple (M_buy=3.0x SDE), exit multiple (M_exit=M_buy),
+SDE growth (g=3%), buyer salary fraction (w=50%), hold horizon (H=5yr),
+note rate (r=11.5%). Taxes and capex are OMITTED — this is an upper bound.
+No observed equity returns, SDE time series, or exit multiples are used.
+'Compensation vs alpha' is unsettled without transaction/return data.
+Even 'clears PME' is an UPPER BOUND on the modeled return.
+
+FREE BENCHMARK ANCHORS
+----------------------------------------
+  Search fund upper anchor: 32%
+    Source: Stanford GSB Search Fund Study 2022/2023 (Pease, Yee, Plummer et al.)
+    Median ~30-35% IRR, ~3-4x MOIC (practitioner-reported, selection-prone)
+  Public equity PME lower anchor: 9%
+    Source: Kaplan & Schoar (2005), Journal of Finance 60(4):1791-1823
+    Long-run U.S. equity ~9% nominal (consistent with Dimson-Marsh-Staunton)
+
+MACRO-CONDITIONED p_fail RANGE + MODELED EXPECTED IRR
+----------------------------------------
+  BASE
+    p_fail           = 0.0830  (5yr empirical CIF (analysis/survival, FY2000-2015 all-7a pooled))
+    survive_irr      = 0.6220
+    expected_irr     = 0.4873  [48.7%]
+    clears PME (9%)  = YES  (gap: +0.3973 = 39.7%)
+    clears SF (32%)  = YES   (gap: +0.1673 = 16.7%)
+
+  MODERATE_STRESS
+    p_fail           = 0.1887  (acquisition-weighted stress: dUR=+2pp dHPI=0% (acquisition_stress.csv))
+    survive_irr      = 0.6220
+    expected_irr     = 0.3159  [31.6%]
+    clears PME (9%)  = YES  (gap: +0.2259 = 22.6%)
+    clears SF (32%)  = NO   (gap: -0.0041 = -0.4%)
+
+  GFC_ANALOG
+    p_fail           = 0.3511  (acquisition-weighted stress: dUR=+6pp dHPI=-30% GFC_analog (acquisition_stress.csv))
+    survive_irr      = 0.6220
+    expected_irr     = 0.0525  [5.2%]
+    clears PME (9%)  = NO  (gap: -0.0375 = -3.8%)
+    clears SF (32%)  = NO   (gap: -0.2675 = -26.8%)
+
+C5 VERDICT
+----------------------------------------
+
+Modeled expected IRR across the macro-conditioned p_fail range:
+  Base (p_fail=0.083): 48.7% => YES PME, YES search-fund anchor
+  Moderate stress (p_fail=0.189): 31.6% => YES PME, NO search-fund anchor
+  GFC-analog (p_fail=0.351): 5.2% => NO PME, NO search-fund anchor
+
+HYPOTHESIS ASSESSMENT:
+  Under base p_fail the expected IRR far exceeds both benchmarks (consistent
+  with the model being an optimistic ceiling). Under moderate stress it falls
+  near the search-fund anchor. Under GFC-analog stress it falls BELOW PME,
+  meaning the asset class is NOT robustly compensatory: expected IRR 5.2% < PME 9%.
+
+DISCONFIRM:
+  TRIGGERED: Under GFC-analog stress (p_fail=0.351), expected IRR = 5.2%
+  falls BELOW the PME benchmark (9%). The asset class is NOT
+  robustly compensatory under macro stress. This is the disconfirm condition:
+  'under stress p_fail the expected IRR falls below PME'.
+  Additionally, moderate stress (p_fail=0.189) just clears PME at 31.6%
+  but misses the search-fund anchor, consistent with 'compensation fragility'.
+  NOTE: this model OMITS taxes (~10-20pp), capex, and illiquidity premium (~3-5pp).
+  Even the 'base' expected_irr of 48.7% is an upper-bound ceiling.
+  'Compensation vs alpha' is unsettled without observed equity/transaction data.
+
+CEILING STATEMENT:
+  C5 is an ASSUMPTION-DRIVEN CEILING. Omitted: federal/state income taxes;
+  maintenance capex; illiquidity and key-person risk premiums; entry-multiple
+  uncertainty; personal-guarantee downside (failure worse than -100% to equity).
+  No realized equity returns or transaction-level return data are used.
+  'Compensation vs alpha' is unsettled. This verdict stands until observed
+  equity/transaction data are available.
