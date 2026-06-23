@@ -1,0 +1,19 @@
+goal: >
+  Build analysis/macro-variance/ — give the "vintage dominates" finding (C2: approval-year FE explain
+  ~12x the variance of sector) a MECHANISM by asking how much of the raw vintage-fixed-effect variance
+  in charge-off is explained by MEASURED macro covariates (local HPI shock + state unemployment + GDP).
+  An R-squared ladder. (Note: this is about total charge-off variance / vintage FE, NOT the sector x
+  crisis interaction — distinct from analysis/macro-mechanism.)
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/macro-variance/variance_decomp.csv && head -1 analysis/macro-variance/variance_decomp.csv | grep -qi 'r2\\|model\\|increment'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/macro-variance/fit_macro_variance.py reuses the macro-mechanism cohort + local-shock join (loan->geo_crosswalk->macro_panel dHPI_3yr/dUR_3yr, also attach gdp growth/level and ur_state; cohort.RESOLVED+VALID_NAICS2, fy 2000-2015, chgoff). IDENTICAL sample across all models (drop loans missing the shocks once)."
+  - "variance_decomp.csv — an R^2 ladder (LPM, report R^2 or within-R^2; CRV1 not required for R^2 but keep deterministic): (M1) chgoff ~ X[log_approval+C(term_bucket)+C(collateral)+C(revolver)+C(naics2)]; (M2) M1 + C(fy) [raw vintage FE — the ceiling vintage explains]; (M3) M1 + measured macro (dHPI_3yr + dUR_3yr + gdp + their sector interactions) with NO fy FE; (M4) M3 + C(fy). Columns: model, r2, incremental_r2_vs_prev. Header contains 'r2'/'model'/'increment'."
+  - "macro_vs_vintageFE.csv — the headline ratio: R^2 added by measured macro (M3-M1) divided by R^2 added by raw vintage FE (M2-M1) = the share of the 'vintage effect' that measured macro accounts for. Plus the residual vintage-FE R^2 beyond measured macro (M4 vs M3)."
+  - "README.md (hypothesis + disconfirming up front: measured local macro covariates explain a SUBSTANTIAL share [say >40%] of the charge-off variance that raw vintage FE explain => 'vintage dominates' is largely a measurable macro mechanism; DISCONFIRM = measured macro explains little of the vintage-FE variance => vintage carries a large non-macro component [policy/cohort-selection/underwriting]) and summary.md (the ladder + ratio; tie to vintage-vs-industry finding; honest ceiling: realized forward shocks; LPM R^2; resolved-only; macro covariates are a subset of what vintage FE absorb [also captures national credit conditions, SBA policy, secular trends])."
+  - "fit_macro_variance.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte). pyfixest + duckdb. Identical sample across M1-M4."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/macro-variance/* and the one SCRIPTS line."
+max_iterations: 5

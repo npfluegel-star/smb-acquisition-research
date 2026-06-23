@@ -666,3 +666,36 @@ fips5 FE absorb fixed but not crisis-sector-specific selection; dUR is state-lev
 sparse in rural areas (MSA-primary subsample used); the GFC still dominates the identifying
 variation (non-GFC local downturns are small), so RE/Construction macro loadings cannot be
 distinguished from GFC-specific underwriting; resolved-only; LPM.
+
+---
+
+## 2026-06-23 — Macro layer (cont'd): vintage variance co-moves with the realized local-macro path; observable underwriting structure adds nothing; a GFC-anchored downturn stress tool
+
+**Claim (three results, all honestly bounded).** (1) **Vintage ≈ macro path (descriptive).** In an
+R² ladder, measured macro covariates (county/MSA dHPI + state UR + GDP, sector-interacted) account
+for ~all of the charge-off variance that raw approval-year fixed effects explain (M2 +vintage-FE R²
++0.057; M3 +measured-macro R² +0.062). So "vintage dominates" (C2) **co-moves almost entirely with
+the realized local-macro path each cohort/place experienced** — though, since the shocks are
+realized-forward (vintage×place by construction), this is a descriptive re-encoding, not a causal
+mechanism. (2) **Observable underwriting structure is NOT the residual.** A boom-era sector laxity
+index built from loan structure (term, collateral, revolving, size, rate) absorbs ~0% of the
+sector×crisis interaction beyond the macro shock — so the sector amplification residual is
+**unobserved** (borrower selection / demand / unrecorded underwriting), not visible loan structure.
+(3) **Downturn stress tool.** A logit charge-off model on dHPI/dUR (both p<0.001) gives a usable
+GFC-anchored sensitivity: base 14.6% → a +6pp-unemployment / −30%-HPI stress ≈ 35% charge-off (UR
+elasticity ~+2pp per +1pp; acquisition portfolio ≈ full book).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA + FHFA + FRED) + `[INFERRED]`.
+
+**Source / method.** `analysis/macro-variance/`, `analysis/underwriting-proxy/`,
+`analysis/macro-stress/` (built via `/cub-do` jobs macro-variance-001, underwriting-proxy-001,
+macro-stress-001; all crosschecked).
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-23, both reframed:** (1) the variance
+"108% ⇒ vintage IS macro" overclaim is withdrawn — the realized-forward shocks re-encode
+(vintage×place) and capture extra within-vintage geographic variance, so it's descriptive
+co-movement, not causal mechanism (clean test needs ex-ante macro or year+geo FE). (3) the stress
+model's "GFC-analog VALIDATION" is withdrawn — it's circular (fit on GFC-inclusive data; additive
+shocks double-count for already-shocked FY2007 loans, overshooting 35% vs 31.6%); it is a
+GFC-anchored reduced-form sensitivity, not an out-of-sample forecast.**]** (2) laxity index is
+coarse + endogenous to demand. All resolved-only, LPM/logit, realized-shock ceilings carry over.

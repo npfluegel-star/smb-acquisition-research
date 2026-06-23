@@ -1,5 +1,17 @@
 # Macro-Variance Decomposition — Summary
 
+> **CROSSCHECK CORRECTION (2026-06-23) — "vintage IS the measurable macro mechanism (108%)" is
+> reframed to a DESCRIPTIVE co-movement, not a causal mechanism.** A critic noted the ratio is
+> near-tautological: dHPI_3yr / dUR_3yr are **realized FORWARD shocks indexed by (place × approval-
+> year)**, so they re-encode (vintage × geography). The year FE (M2) absorb only the *temporal*
+> component; the macro covariates (M3) absorb temporal **and** within-vintage *geographic*
+> dispersion — a strictly larger space — which is why the ratio mechanically exceeds 100%. So this
+> does NOT show macro causally explains vintage; it shows the vintage variance **co-moves almost
+> entirely with the realized local-macro path** (a meaningful descriptive decomposition — "vintage
+> ≈ the macro path each cohort/place lived through"), but the forward-realized construction makes it
+> partly circular. A clean test needs an EX-ANTE origination-level macro variable, or a
+> year+geography-FE ceiling. Read the figures below as descriptive co-movement, not mechanism.
+
 ## R^2 Ladder
 
 Sample: N = 787,157 resolved SBA 7(a) loans (FY2000-2015, valid NAICS2, macro covariates non-null).

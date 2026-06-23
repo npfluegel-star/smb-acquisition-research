@@ -1,0 +1,20 @@
+goal: >
+  Build analysis/macro-stress/ — a forward-looking DOWNTURN STRESS model for an SBA-acquisition
+  charge-off rate. The local macro shocks (dHPI, dUR) are strong predictors of charge-off LEVELS
+  (dHPI_3yr coef -0.039, dUR_3yr +0.014, p<0.001), so fit a charge-off model on policy-shockable
+  inputs and predict the portfolio charge-off rate under a grid of unemployment x house-price shocks
+  — the bridge from the survival/loss work to "what would an acquisition book do in a downturn?"
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/macro-stress/stress_grid.csv && test -f analysis/macro-stress/acquisition_stress.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/macro-stress/fit_macro_stress.py reuses the macro-mechanism cohort + local-shock join (loan->geo_crosswalk->macro_panel dHPI_3yr/dUR_3yr; cohort.RESOLVED+VALID_NAICS2, fy 2000-2015, chgoff). Fits a charge-off model with the macro shocks as the policy-shockable inputs: chgoff ~ dHPI_3yr + dUR_3yr + C(naics2) + log_approval + C(term_bucket) + C(collateral) + C(revolver) (LPM; or a calibrated logit for bounded predictions). Deterministic; round."
+  - "stress_grid.csv — hold the loan/sector mix FIXED and predict the mean charge-off rate over a grid: rows = dUR shock {0, +2, +4, +6 pp}, cols = dHPI shock {0, -10%, -20%, -30%}. Each cell = predicted portfolio charge-off rate. Include the observed base rate for reference. (A GFC-analog corner is +6pp UR / -25..-30% HPI.)"
+  - "acquisition_stress.csv — the same grid but for an ACQUISITION-style portfolio: restrict to the business-acquisition mix (reuse the analysis/acquisition-subset definition / 'Change of Ownership' where available, else the sector mix of acquisition loans) and report predicted charge-off under the same shock grid; compare to the full-portfolio grid."
+  - "model_summary.txt — the headline: base-case vs GFC-analog-stress predicted charge-off rate for the full and acquisition portfolios; the unemployment and HPI elasticities. Frame as a GFC-ANCHORED reduced-form sensitivity, NOT a structural forecast."
+  - "README.md (hypothesis + disconfirming up front: predicted charge-off rises materially under the stress grid, with a GFC-analog roughly reproducing the observed GFC-cohort rate [~22% CIF / ~31% FY2007 resolved] as a validation; DISCONFIRM = the stress grid does NOT reproduce GFC-era charge-off => the reduced-form macro elasticities don't extrapolate) and summary.md (the grids; the GFC-analog validation; honest ceiling: elasticities estimated off largely GFC variation so the scenario is 'GFC-analog' not arbitrary; realized-shock model; resolved-only; LPM can predict outside [0,1] at extreme shocks — note clipping)."
+  - "fit_macro_stress.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte; fixed seeds). pyfixest/statsmodels + duckdb."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/macro-stress/* and the one SCRIPTS line."
+max_iterations: 6

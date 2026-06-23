@@ -149,3 +149,9 @@
   Accom phi<0 sig; sand-state +14.4pp), GFC-specific for RE/Const. Honest verdict: BOTH macro &
   underwriting, sector-heterogeneous; macro is a strong predictor of charge-off LEVELS (dHPI/dUR
   p<0.001). Also fixed 504 event-mapping bug at source. 10/11 crosschecks find real issues.
+- **2026-06-23 — macro layer cont'd: macro-variance + underwriting-proxy + macro-stress (+ crosschecks).**
+  Variance: measured macro co-moves with ~all vintage-FE variance (but realized-forward => descriptive,
+  not mechanism - crosscheck reframed). Underwriting-proxy: observable loan-structure laxity absorbs ~0
+  beyond macro -> sector residual is UNOBSERVED. Macro-stress: GFC-anchored sensitivity (base 14.6% ->
+  +6pp UR/-30% HPI ~35%; crosscheck withdrew the circular 'validation' framing). 12/13 crosschecks find
+  real issues. Macro layer (mechanism + variance + stress) complete; remaining: PPP landmark, FL C4, compile.
