@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/macro-triplediff/ — stress-test the macro-mechanism headline (sector x local-shock
+  absorbs ~66% of the sector x crisis interaction) against the worry that it is mechanical
+  collinearity (crisis vintages ARE when HPI fell). Two designs: (Spec B) a sector x crisis x
+  local-shock-intensity TRIPLE difference with locality fixed effects — does the amplification
+  concentrate where the local shock was worst?; (Spec C) re-estimate the sector x local-shock
+  loadings EXCLUDING the GFC (drop fy 2006-2009) and on non-GFC local downturns — do the same sectors
+  amplify with local shocks OUTSIDE the GFC? Data via geo_crosswalk + macro_panel; pyfixest.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/macro-triplediff/triple_diff_coefs.csv && test -f analysis/macro-triplediff/nongfc_stability.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/macro-triplediff/fit_macro_triplediff.py builds the same resolved 7(a) cohort + local-shock join as analysis/macro-mechanism/fit_macro_mechanism.py (reuse that join: loan->geo_crosswalk->macro_panel for dHPI_3yr, dUR_3yr, fips5, cbsa, geo_res). Controls X = log_approval + C(term_bucket) + C(collateral) + C(revolver); CRV1 lender SE; round coef/se before t/p."
+  - "Spec B (triple difference): define shockint per locality (e.g. the locality's worst realized 3yr HPI decline over 2006-2010, or a sand-state AZ/FL/NV/CA flag). Fit chgoff ~ C(naics2)*crisis + C(naics2):crisis:shockint + C(naics2):shockint + crisis:shockint + X | fips5 (+ fy). Output triple_diff_coefs.csv: sector, phi (the C(naics2):crisis:shockint coef), se, t, p_value — focus RE 53 / Construction 23 / Finance 52 / Accommodation 72. (phi>0 sig => amplification concentrates where the local shock was worst = MACRO.)"
+  - "Spec C (out-of-GFC stability): re-fit the macro-mechanism A1 sector x dHPI_3yr loadings (gamma_s) on (i) the FULL sample and (ii) a GFC-EXCLUDED subsample (drop fy 2006-2009). Output nongfc_stability.csv: sector, gamma_full, se_full, gamma_exclgfc, se_exclgfc, ratio (=gamma_exclgfc/gamma_full). (Stable gamma out-of-GFC => sector cyclicality to local house prices is a DURABLE property, not a GFC-only artifact.) Also a sand_state.csv: charge-off rate for property sectors (53/23/52) in crisis vintages, sand states (AZ/FL/NV/CA) vs rest (the probe found 39.3% vs 24.9%)."
+  - "README.md (hypothesis + disconfirming up front: if the absorption is genuine MACRO transmission, then (B) the triple-diff phi>0 for property/cyclical sectors AND (C) the sector x dHPI loadings survive dropping the GFC; DISCONFIRM = phi~0 or the loadings vanish out-of-GFC => the macro-mechanism absorption was GFC-collinearity, not a durable mechanism) and summary.md (the triple-diff + out-of-GFC results; what they imply for the macro-vs-underwriting verdict; honest ceiling: realized shocks, locality FE absorb fixed selection but not crisis-vintage-and-sector-specific selection, GFC may still dominate the identifying variation if non-GFC local downturns are too small)."
+  - "fit_macro_triplediff.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte; round coef/se before t/p). pyfixest + duckdb."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/macro-triplediff/* and the one SCRIPTS line."
+max_iterations: 6

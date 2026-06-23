@@ -141,3 +141,11 @@
   IMMORTAL-TIME bias (failing-during-PPP-window -> couldn't apply) = ~32% of the gap mechanical;
   selection = rest; residual ~-3.7pp, sign robust, NOT causal. Documented + landmark fix logged.
   PPP ingest -> data/parquet/ppp_borrowers.parquet (11.47M). Next: multi-state C4 (TX/FL/OH).
+- **2026-06-23 — MACRO LAYER (centerpiece): geo-crosswalk + macro panel + macro-mechanism + triplediff.**
+  Built geo_crosswalk (county->FIPS->CBSA, 96.5%) + macro_panel (HPI county/MSA/state cascade, FRED
+  state UR/GDP; dHPI_3yr 90%, GFC-correct). macro-mechanism (Spec A): sector x local-shock appears to
+  absorb ~66% of sector x crisis -- but crosscheck caught this is mostly between-year collinearity;
+  clean within-year ~3%. macro-triplediff (Spec B+C): genuine but MODEST local-macro signal (RE/Const/
+  Accom phi<0 sig; sand-state +14.4pp), GFC-specific for RE/Const. Honest verdict: BOTH macro &
+  underwriting, sector-heterogeneous; macro is a strong predictor of charge-off LEVELS (dHPI/dUR
+  p<0.001). Also fixed 504 event-mapping bug at source. 10/11 crosschecks find real issues.

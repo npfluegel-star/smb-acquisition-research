@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/underwriting-proxy/ — make the UNDERWRITING channel measurable (not just a residual)
+  and horse-race it against the local macro shock as a competing absorber of the sector x crisis
+  interaction. Since the macro-mechanism crosscheck showed the macro absorption on clean variation is
+  modest, the large residual needs a measured underwriting explanation. Build a boom-era sector
+  laxity index from LOAN STRUCTURE ONLY (no outcomes) and test whether it absorbs the sector x crisis
+  interaction better than / alongside the local shock.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/underwriting-proxy/horserace_absorption.csv && test -f analysis/underwriting-proxy/laxity_index.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/underwriting-proxy/fit_underwriting_proxy.py reuses the macro-mechanism cohort + local-shock join (loan->geo_crosswalk->macro_panel dHPI_3yr/dUR_3yr; cohort.RESOLVED+VALID_NAICS2, fy 2000-2015, chgoff, crisis=fy in 2005-2009). CRV1 lender SE; round coef/se before t/p."
+  - "laxity_index.csv — a sector x fy (x state optional) underwriting-laxity summary from ORIGINATION structure only (NO outcomes): per (naics2, fy) the mean log_approval, share term>120mo, share no/low collateral, share revolving, mean init_rate (7a). Output the cells; this is lax_{s,t}. (Higher laxity = looser origination.)"
+  - "horserace_absorption.csv — nested LPMs on the IDENTICAL sample, reporting the RE 53 / Construction 23 / Finance 52 / Accommodation 72 C(naics2):crisis interaction under: M0 = C(naics2)*crisis + X | fy (baseline delta); M_macro = + C(naics2):dHPI_3yr + C(naics2):dUR_3yr (+ mains); M_lax = + lax_{s,t} + C(naics2):lax; M_both = macro + lax. Columns: sector, model, delta, se, pct_absorbed_vs_M0. (Which measured channel — macro shock or underwriting laxity — shrinks the sector:crisis interaction more, and do they absorb additively?)"
+  - "model_summary.txt — the horse-race verdict: macro vs underwriting absorption of the sector:crisis interaction (RE/Finance/Construction/Accommodation), and whether they are complementary (M_both > each alone). Tie explicitly to the macro-mechanism correction (clean macro ~modest) — is the residual underwriting?"
+  - "README.md (hypothesis + disconfirming up front: a measured boom-era laxity index absorbs a MEANINGFUL share of the sector x crisis interaction beyond the local macro shock => the amplification is partly sector-specific underwriting; DISCONFIRM = lax adds ~nothing beyond macro => underwriting laxity (as measured by loan structure) is not the residual) and summary.md (results; honest ceiling: lax is partly ENDOGENOUS to demand/borrower mix, observational; loan-structure proxies are coarse; resolved-only; LPM))."
+  - "fit_underwriting_proxy.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte; round coef/se before t/p). pyfixest + duckdb. Identical sample across M0/M_macro/M_lax/M_both."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/underwriting-proxy/* and the one SCRIPTS line."
+max_iterations: 6

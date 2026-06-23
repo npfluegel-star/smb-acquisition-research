@@ -625,3 +625,44 @@ Other objections: name-only match (false negatives via DBA/variant names contami
 arm with real recipients; common-name false positives); charge-off ≠ closure; 7(a) snapshot
 asof-260331 partially right-censors post-2020 outcomes. **Even fully cleaned this is observational**
 (PPP take-up was near-universal among eligible firms) — no instrument, so no causal claim.
+
+---
+
+## 2026-06-23 — Macro-vs-underwriting (the central open question), decomposed: local house-price/unemployment shocks DO drive sector crisis-amplification, but modestly on clean identification — BOTH macro and underwriting matter, sector-heterogeneously
+
+**Claim.** Bringing a county/MSA-level local macro panel (FHFA HPI cascade + FRED state UR, joined
+by FIPS×approval-year) onto the loan spine to adjudicate whether the sector "crisis amplification"
+(C1: cross-sector charge-off spread 2.8–3.9× wider in GFC vintages) is MACRO (local shock) or
+UNDERWRITING (boom-era sector-specific laxity). **Result is nuanced and honest:** (1) local shocks
+are **strong predictors of charge-off LEVELS** — dHPI_3yr coef −0.039 and dUR_3yr +0.014 (both
+p<0.001); HPI<−20% → 38.5% charge-off. (2) Entered at the sector-interaction order
+(`C(naics2):dHPI`), they appear to absorb ~66% of the sector×crisis dummy — **BUT a crosscheck
+showed that is mostly mechanical between-year collinearity** (crisis vintages *are* when HPI fell
+nationally); on **clean within-year cross-locality** variation the absorption is only **~3%** (≈ the
+rejected scalar's 1.8%). (3) The triple-difference (locality FE) nonetheless finds a **genuine but
+modest** local-macro channel: harder-hit places amplified property-sector defaults more (RE
+φ=−0.28, Construction −0.26, Accommodation −0.14, all p<0.001; **sand states AZ/FL/NV/CA +14.4pp**),
+and it is **GFC-specific for Real Estate/Construction** (out-of-GFC loadings vanish: ratios −0.46 /
+0.09) but durable for Finance/Accommodation. **Verdict: neither macro nor underwriting dominates on
+clean identification — both contribute, sector-heterogeneously.** Macro is a real, significant
+predictor of charge-off levels; it explains only a modest share of the *sector-specific* crisis
+amplification, leaving a large sector residual consistent with underwriting/demand.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA + FHFA HPI + FRED) + `[INFERRED]`.
+
+**Source / method.** `analysis/macro-mechanism/fit_macro_mechanism.py` (Spec A absorption; N full
+787k / MSA 754k), `analysis/macro-triplediff/fit_macro_triplediff.py` (Spec B triple-diff + Spec C
+out-of-GFC + sand-state). Macro panel: `analysis/_ingest/build_{geo_crosswalk,macro_panel}.py`
+(see data/cards/{geo-crosswalk,macro-panel}.md). Built via `/cub-do` jobs `macro-mechanism-001`,
+`macro-triplediff-001`; adversarial crosscheck.
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-23:** the macro-mechanism's
+headline "~66% absorption ⇒ largely MACRO" was OVERSTATED — it is mostly between-year collinearity
+(`sector:dHPI` proxying `sector:crisis`; fy FE removes only ~2.4% of the between-year dHPI signal).
+Clean within-year cross-locality absorption is ~3%. Retracted to "modest macro share; both channels
+matter." The triple-diff + out-of-GFC + sand-state evidence is the clean basis.**]** Other ceilings:
+forward shocks are **realized** (decomposition with a labeled residual, not causal identification);
+fips5 FE absorb fixed but not crisis-sector-specific selection; dUR is state-level; county/MSA HPI
+sparse in rural areas (MSA-primary subsample used); the GFC still dominates the identifying
+variation (non-GFC local downturns are small), so RE/Construction macro loadings cannot be
+distinguished from GFC-specific underwriting; resolved-only; LPM.
