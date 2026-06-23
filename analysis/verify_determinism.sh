@@ -33,6 +33,7 @@ SCRIPTS=(
   "analysis/required-return/c5_benchmark.py"
   "analysis/entity-resolution-fl/fit_fl_c4.py"
   "analysis/arra-did/fit_arra_did.py"
+  "analysis/survival-ml/fit_survival_ml.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }

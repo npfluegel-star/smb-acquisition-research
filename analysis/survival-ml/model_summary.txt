@@ -1,0 +1,57 @@
+========================================================================
+SBA 7(a) Survival ML — Time-to-Charge-Off
+RandomSurvivalForest + GradientBoostingSurvivalAnalysis + Cox
+========================================================================
+
+DATA
+  Risk set: status_norm IN ('PIF','CHGOFF','CENSORED'), FY2000-2015
+  Train: FY2000-2010 (subsampled to 3,000, seed=0)
+  Test:  FY2011-2015  (n=214,926)
+  Train CHGOFF events: 499 (16.6%)
+  Test  CHGOFF events: 12,958 (6.0%)
+
+C-INDEX (Harrell's C-index, test FY2011-2015)
+  RSF:  0.601028
+  GBSA: 0.592977
+  Cox:  0.556086
+  Comparison: binary GBM (predict) honest AUC = 0.61
+  Comparison: cloglog hazard model pseudo-R2 (see analysis/hazard-model/)
+
+TIME-DEPENDENT AUC (cumulative/dynamic, test set)
+  RSF:  36m=0.661036  60m=0.613325  84m=0.589513
+  GBSA: 36m=0.653835  60m=0.605593  84m=0.570682
+
+INTEGRATED BRIER SCORE (lower = better; null model ~ 0.08-0.12)
+  RSF:  0.029409
+  GBSA: 0.029515
+
+TOP 5 FEATURES (GBSA impurity-based importance, seeded, deterministic)
+  (term_months confirmed ABSENT)
+  1. log_approval                    0.3530 (+/- 0.0000)
+  2. processingmethod_Community Express  0.1309 (+/- 0.0000)
+  3. projectstate_CA                 0.1208 (+/- 0.0000)
+  4. projectstate_FL                 0.0831 (+/- 0.0000)
+  5. init_rate                       0.0459 (+/- 0.0000)
+
+ASSESSMENT: IS TIME-TO-CHARGE-OFF FORECASTABLE FROM ORIGINATION FEATURES?
+  Verdict: WEAK
+  The best C-index is below 0.62 — only marginally above the 0.5 null model — indicating that origination-time features have very limited ability to rank the timing of charge-off. This would confirm that vintage and macro environment dominate survival time.
+
+  Comparison to other analyses:
+  - Binary GBM (analysis/predictive): honest AUC=0.61 after removing term_months.
+    Survival C-index is not directly comparable to binary AUC (different tasks),
+    but both measure origination-time discriminative power.
+  - Cloglog hazard model (analysis/hazard-model): provides adjusted HRs but no
+    OOS C-index; pseudo-R2 is an in-sample fit measure only.
+
+NOTES ON METHODOLOGY
+  - Train subsample: 3,000 (of 600,164 full train), seed=0
+  - RSF: n_estimators=25, max_depth=5, min_samples_leaf=50, n_jobs=1 (deterministic)
+  - GBSA: n_estimators=25, learning_rate=0.1, max_depth=4
+  - Cox: alpha=0.1 (ridge), ties=efron
+  - Feature importance: GBSA built-in impurity-based (feature_importances_), sums to 1.0; seeded via random_state=0; deterministic
+    Note: sksurv RSF raises NotImplementedError for feature_importances_;
+    GBSA's is used as the impurity-based importance proxy
+  - Test subsample (all metrics): 10,000 rows (seed=123)
+  - One-hot cat. cap: min_freq=60 training occurrences
+  - AUC time points: [36, 60, 84] months; IBS over 20-point grid [6,84] months
