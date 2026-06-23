@@ -1,0 +1,5 @@
+section,label,ppp,n,n_chargeoff,chgoff_rate_pct,landmark,coef,ppp_t1_se,ppp_t1_t,ppp_t1_p,ppp_t1_ci_low,ppp_t1_ci_high,n_lpm,se_type,notes
+raw_landmark,ppp_t1_yes,yes,145706,4035,2.7693,landmark_cutoff_2021-06-01,,,,,,,,,
+raw_landmark,ppp_t1_no,no,127003,8934,7.0345,landmark_cutoff_2021-06-01,,,,,,,,,
+raw_landmark,raw_gap_ppp_yes_minus_no_pp,gap,,,-4.2652,landmark_cutoff_2021-06-01,,,,,,,,,positive = ppp_yes higher chgoff; negative = ppp_yes lower chgoff
+lpm_controlled_landmark,ppp_t1_controlled,ppp_t1,,,,landmark_cutoff_2021-06-01,-0.053581,0.004499,-11.909535,0.0,-0.062399,-0.044763,272709,CRV1 clustered by bankname (n_clusters=2517),LPM chgoff~ppp_t1+C(naics2)+log_approval+C(term_bucket)|fy; LANDMARK cohort fy2010-2019 must survive past 2021-06-01; ASSOCIATION ONLY - selection bias not eliminated; immortal-time bias removed vs COVID cohort

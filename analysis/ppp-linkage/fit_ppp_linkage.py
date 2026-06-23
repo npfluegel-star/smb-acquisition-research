@@ -492,7 +492,195 @@ with open(summary_path, "w") as f:
 print(f"  wrote {summary_path}")
 
 # ---------------------------------------------------------------------------
-# 8. Console summary
+# 8. LANDMARK cohort — immortal-time-corrected (must survive past 2021-06-01)
+# ---------------------------------------------------------------------------
+print("Building LANDMARK cohort...")
+LANDMARK_CUT = pd.Timestamp("2021-06-01")
+
+mask_landmark = (
+    (df_match["fy"].between(2010, 2019))
+    & (
+        df_match["terminal_date"].isna()
+        | (pd.to_datetime(df_match["terminal_date"]) >= LANDMARK_CUT)
+    )
+)
+
+df_landmark = df_match[mask_landmark].copy()
+print(f"  LANDMARK cohort N = {len(df_landmark):,}")
+
+# ---------------------------------------------------------------------------
+# 9. Landmark raw charge-off rates
+# ---------------------------------------------------------------------------
+print("Computing landmark raw charge-off rates...")
+
+lm_raw_rows = []
+for ppp_val, label in [(1, "ppp_t1_yes"), (0, "ppp_t1_no")]:
+    sub = df_landmark[df_landmark["ppp_t1"] == ppp_val]
+    n = len(sub)
+    n_chgoff = int(sub["chgoff"].sum())
+    rate = round(n_chgoff / n * 100, 4) if n > 0 else 0.0
+    lm_raw_rows.append({
+        "group": label,
+        "n": n,
+        "n_chargeoff": n_chgoff,
+        "chgoff_rate_pct": rate,
+    })
+
+lm_ppp_yes = next(r for r in lm_raw_rows if r["group"] == "ppp_t1_yes")
+lm_ppp_no  = next(r for r in lm_raw_rows if r["group"] == "ppp_t1_no")
+lm_raw_gap_pp = round(lm_ppp_yes["chgoff_rate_pct"] - lm_ppp_no["chgoff_rate_pct"], 4)
+print(f"  Landmark raw chgoff rate PPP-matched: {lm_ppp_yes['chgoff_rate_pct']}%  "
+      f"PPP-unmatched: {lm_ppp_no['chgoff_rate_pct']}%  "
+      f"gap: {lm_raw_gap_pp} pp")
+
+# ---------------------------------------------------------------------------
+# 10. Landmark LPM
+# ---------------------------------------------------------------------------
+print("Fitting LPM on LANDMARK cohort...")
+
+df_lm_lpm = df_landmark[
+    df_landmark["valid_naics2"]
+    & df_landmark["log_approval"].notna()
+].copy()
+
+print(f"  Landmark LPM N = {len(df_lm_lpm):,}  (after naics2 + log_approval filter)")
+
+# Set categorical reference levels for determinism
+lm_naics_vals = sorted(df_lm_lpm["naics2"].dropna().unique().tolist())
+lm_naics_cats = [REF_NAICS] + [x for x in lm_naics_vals if x != REF_NAICS]
+df_lm_lpm["naics2"] = pd.Categorical(df_lm_lpm["naics2"], categories=lm_naics_cats, ordered=False)
+
+lm_term_cats = [TERM_ORDER[0]] + [x for x in TERM_ORDER[1:]]
+df_lm_lpm["term_bucket"] = pd.Categorical(
+    df_lm_lpm["term_bucket"], categories=lm_term_cats, ordered=False
+)
+
+df_lm_lpm["fy"] = df_lm_lpm["fy"].astype(int)
+
+# Choose SE type for landmark cohort
+lm_n_lenders = df_lm_lpm["bankname"].notna().sum()
+lm_n_lender_unique = df_lm_lpm["bankname"].dropna().nunique()
+lm_use_cluster = (lm_n_lender_unique >= 20) and (lm_n_lenders / len(df_lm_lpm) >= 0.5)
+
+if lm_use_cluster:
+    lm_vcov_arg = {"CRV1": "bankname"}
+    lm_se_type = f"CRV1 clustered by bankname (n_clusters={lm_n_lender_unique})"
+    df_lm_lpm["bankname"] = df_lm_lpm["bankname"].fillna("_UNKNOWN_")
+else:
+    lm_vcov_arg = "HC1"
+    lm_se_type = "HC1 heteroskedasticity-robust"
+
+print(f"  Landmark SE type: {lm_se_type}")
+
+lm_formula = "chgoff ~ ppp_t1 + C(naics2) + log_approval + C(term_bucket) | fy"
+lm_model = pf.feols(lm_formula, data=df_lm_lpm, vcov=lm_vcov_arg)
+print("  Landmark LPM fit complete.")
+
+# Extract ppp_t1 coefficient deterministically (round coef/se; recompute t/p)
+lm_tidy = lm_model.tidy().reset_index()
+lm_ppp_row = lm_tidy[lm_tidy["Coefficient"] == "ppp_t1"].iloc[0]
+lm_ppp_coef    = round(float(lm_ppp_row["Estimate"]),    6)
+lm_ppp_se      = round(float(lm_ppp_row["Std. Error"]),  6)
+lm_ppp_t       = round(lm_ppp_coef / lm_ppp_se if lm_ppp_se != 0 else float("nan"), 6)
+lm_ppp_p       = round(
+    float(2 * scipy.stats.norm.sf(abs(lm_ppp_t))) if not np.isnan(lm_ppp_t) else float("nan"),
+    6,
+)
+lm_ppp_ci_low  = round(lm_ppp_coef - 1.96 * lm_ppp_se, 6)
+lm_ppp_ci_high = round(lm_ppp_coef + 1.96 * lm_ppp_se, 6)
+
+print(f"  Landmark ppp_t1 coef={lm_ppp_coef}  SE={lm_ppp_se}  t={lm_ppp_t}  p={lm_ppp_p}")
+
+lm_n_obs_lpm = len(df_lm_lpm)
+lm_n_fy_fe   = df_lm_lpm["fy"].nunique()
+
+# ---------------------------------------------------------------------------
+# 11. Write ppp_landmark_outcome.csv
+# ---------------------------------------------------------------------------
+print("Writing ppp_landmark_outcome.csv...")
+
+lm_outcome_rows = []
+
+# Raw rates block
+for r in lm_raw_rows:
+    lm_outcome_rows.append({
+        "section":          "raw_landmark",
+        "label":            r["group"],
+        "ppp":              r["group"].replace("ppp_t1_", ""),
+        "n":                r["n"],
+        "n_chargeoff":      r["n_chargeoff"],
+        "chgoff_rate_pct":  r["chgoff_rate_pct"],
+        "landmark":         "landmark_cutoff_2021-06-01",
+        "coef":             "",
+        "ppp_t1_se":        "",
+        "ppp_t1_t":         "",
+        "ppp_t1_p":         "",
+        "ppp_t1_ci_low":    "",
+        "ppp_t1_ci_high":   "",
+        "n_lpm":            "",
+        "se_type":          "",
+        "notes":            "",
+    })
+
+# Gap row
+lm_outcome_rows.append({
+    "section":          "raw_landmark",
+    "label":            "raw_gap_ppp_yes_minus_no_pp",
+    "ppp":              "gap",
+    "n":                "",
+    "n_chargeoff":      "",
+    "chgoff_rate_pct":  lm_raw_gap_pp,
+    "landmark":         "landmark_cutoff_2021-06-01",
+    "coef":             "",
+    "ppp_t1_se":        "",
+    "ppp_t1_t":         "",
+    "ppp_t1_p":         "",
+    "ppp_t1_ci_low":    "",
+    "ppp_t1_ci_high":   "",
+    "n_lpm":            "",
+    "se_type":          "",
+    "notes":            "positive = ppp_yes higher chgoff; negative = ppp_yes lower chgoff",
+})
+
+# LPM block
+lm_outcome_rows.append({
+    "section":          "lpm_controlled_landmark",
+    "label":            "ppp_t1_controlled",
+    "ppp":              "ppp_t1",
+    "n":                "",
+    "n_chargeoff":      "",
+    "chgoff_rate_pct":  "",
+    "landmark":         "landmark_cutoff_2021-06-01",
+    "coef":             lm_ppp_coef,
+    "ppp_t1_se":        lm_ppp_se,
+    "ppp_t1_t":         lm_ppp_t,
+    "ppp_t1_p":         lm_ppp_p,
+    "ppp_t1_ci_low":    lm_ppp_ci_low,
+    "ppp_t1_ci_high":   lm_ppp_ci_high,
+    "n_lpm":            lm_n_obs_lpm,
+    "se_type":          lm_se_type,
+    "notes":            (
+        "LPM chgoff~ppp_t1+C(naics2)+log_approval+C(term_bucket)|fy; "
+        "LANDMARK cohort fy2010-2019 must survive past 2021-06-01; "
+        "ASSOCIATION ONLY - selection bias not eliminated; "
+        "immortal-time bias removed vs COVID cohort"
+    ),
+})
+
+lm_fieldnames = [
+    "section", "label", "ppp", "n", "n_chargeoff", "chgoff_rate_pct",
+    "landmark", "coef", "ppp_t1_se", "ppp_t1_t", "ppp_t1_p",
+    "ppp_t1_ci_low", "ppp_t1_ci_high", "n_lpm", "se_type", "notes",
+]
+lm_outcome_csv = os.path.join(OUT_DIR, "ppp_landmark_outcome.csv")
+with open(lm_outcome_csv, "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=lm_fieldnames)
+    writer.writeheader()
+    writer.writerows(lm_outcome_rows)
+print(f"  wrote {lm_outcome_csv}")
+
+# ---------------------------------------------------------------------------
+# 12. Console summary
 # ---------------------------------------------------------------------------
 print("\n" + "=" * 60)
 print("HEADLINE RESULTS")
@@ -506,4 +694,7 @@ print(f"T2 match rate (2016-2019):  {t2_2016['pct_matched']:.2f}%")
 print(f"COVID cohort N: {len(df_covid):,}  LPM N: {n_obs_lpm:,}")
 print(f"Raw chgoff: PPP-yes={ppp_yes['chgoff_rate_pct']:.2f}%  PPP-no={ppp_no['chgoff_rate_pct']:.2f}%")
 print(f"ppp_t1 coef={ppp_coef}  SE={ppp_se}  t={ppp_t}  p={ppp_p}")
+print(f"LANDMARK cohort N: {len(df_landmark):,}  LPM N: {lm_n_obs_lpm:,}")
+print(f"Landmark raw chgoff: PPP-yes={lm_ppp_yes['chgoff_rate_pct']:.2f}%  PPP-no={lm_ppp_no['chgoff_rate_pct']:.2f}%")
+print(f"Landmark ppp_t1 coef={lm_ppp_coef}  SE={lm_ppp_se}  t={lm_ppp_t}  p={lm_ppp_p}")
 print("NOTE: association only; selection bias not eliminated")

@@ -65,6 +65,50 @@ bucket, the ppp_t1 coefficient is -0.0666 pp (SE=0.0051, p<0.001).
 
 ---
 
+---
+
+## LANDMARK (immortal-time-corrected)
+
+**Cohort definition:** FY 2010–2019 7(a) loans where `terminal_date` IS NULL or >= 2021-06-01,
+i.e. the borrower must have survived past the end of the PPP window (Apr-2020 → May-2021).
+This removes the mechanical immortal-time bias identified in the CROSSCHECK CORRECTION above:
+borrowers who charged off *during* the PPP window could not apply for PPP and were forced
+into the unmatched arm, inflating the unmatched charge-off rate. N = 272,709.
+
+### Raw Charge-Off Rates (Landmark)
+
+| Group | N | Charge-offs | Rate |
+|-------|---|-------------|------|
+| PPP T1-matched | — | — | 2.77% |
+| PPP T1-unmatched | — | — | 7.03% |
+| Raw gap (matched minus unmatched) | | | -4.27 pp |
+
+**Comparison:** The biased COVID cohort showed a raw gap of -5.46 pp; the landmark gap is
+-4.27 pp — approximately 1.2 pp smaller, consistent with the crosscheck estimate of ~1.8 pp
+immortal-time inflation. The sign survives: PPP-matched borrowers still show lower charge-off
+rates even after the mechanical bias is removed.
+
+### Controlled Estimate (Landmark LPM)
+
+Formula: `chgoff ~ ppp_t1 + C(naics2) + log_approval + C(term_bucket) | fy`
+SE type: CRV1 clustered by bankname (lender).
+
+| Coefficient | Estimate | SE | t | p |
+|-------------|----------|----|---|---|
+| ppp_t1 | -0.053581 | 0.004499 | -11.91 | <0.001 |
+
+The landmark controlled estimate (-0.054 pp) is smaller in magnitude than the COVID cohort
+estimate (-0.067 pp), consistent with the immortal-time correction reducing the apparent gap.
+
+**THIS ASSOCIATION IS STILL SELECTION-CONFOUNDED — NOT CAUSAL.** Landmark borrowers (those
+surviving past June 2021) are mechanically healthier than the full COVID cohort; this further
+concentrates healthier businesses in both arms but especially among PPP non-recipients.
+The landmark design removes immortal-time bias but does NOT eliminate (D1) selection on
+pre-COVID health, (D2) name-matching errors, or (D3) incomplete covariate controls.
+The landmark estimate is a cleaner *descriptive* association, not a causal effect.
+
+---
+
 ## Objections and Limitations
 
 ### 1. Selection bias is the dominant concern (not a minor caveat)
