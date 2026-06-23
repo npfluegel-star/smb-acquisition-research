@@ -1,0 +1,19 @@
+portfolio,scenario,dUR_shock,dHPI_shock,predicted_chgoff_rate,note
+full,observed_base,0,0.0,0.146258,observed FY2000-2015 resolved base rate
+full,predicted_base,0,0.0,0.146258,model in-sample predicted (no shock)
+full,dUR=+0_dHPI=+0pct,0,0.0,0.146258,
+full,dUR=+0_dHPI=-10pct,0,-0.1,0.157477,
+full,dUR=+0_dHPI=-20pct,0,-0.2,0.169325,
+full,dUR=+0_dHPI=-30pct,0,-0.3,0.181809,
+full,dUR=+2_dHPI=+0pct,2,0.0,0.18869,
+full,dUR=+2_dHPI=-10pct,2,-0.1,0.20215,
+full,dUR=+2_dHPI=-20pct,2,-0.2,0.216246,
+full,dUR=+2_dHPI=-30pct,2,-0.3,0.230972,
+full,dUR=+4_dHPI=+0pct,4,0.0,0.239035,
+full,dUR=+4_dHPI=-10pct,4,-0.1,0.254701,
+full,dUR=+4_dHPI=-20pct,4,-0.2,0.270961,
+full,dUR=+4_dHPI=-30pct,4,-0.3,0.287793,
+full,dUR=+6_dHPI=+0pct,6,0.0,0.296944,
+full,dUR=+6_dHPI=-10pct,6,-0.1,0.314597,
+full,dUR=+6_dHPI=-20pct,6,-0.2,0.332747,
+full,dUR=+6_dHPI=-30pct,6,-0.3,0.351355,GFC_analog

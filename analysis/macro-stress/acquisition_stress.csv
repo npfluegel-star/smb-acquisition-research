@@ -1,0 +1,19 @@
+portfolio,scenario,dUR_shock,dHPI_shock,predicted_chgoff_rate,note
+acquisition,observed_base,0,0.0,0.146326,"weighted observed base rate (estimation sample, acq sector weights)"
+acquisition,predicted_base,0,0.0,0.146327,"model in-sample predicted (no shock, acq sector weights)"
+acquisition,dUR=+0_dHPI=+0pct,0,0.0,0.146327,
+acquisition,dUR=+0_dHPI=-10pct,0,-0.1,0.157536,
+acquisition,dUR=+0_dHPI=-20pct,0,-0.2,0.169372,
+acquisition,dUR=+0_dHPI=-30pct,0,-0.3,0.181841,
+acquisition,dUR=+2_dHPI=+0pct,2,0.0,0.188713,
+acquisition,dUR=+2_dHPI=-10pct,2,-0.1,0.202156,
+acquisition,dUR=+2_dHPI=-20pct,2,-0.2,0.216232,
+acquisition,dUR=+2_dHPI=-30pct,2,-0.3,0.230935,
+acquisition,dUR=+4_dHPI=+0pct,4,0.0,0.238986,
+acquisition,dUR=+4_dHPI=-10pct,4,-0.1,0.254626,
+acquisition,dUR=+4_dHPI=-20pct,4,-0.2,0.270858,
+acquisition,dUR=+4_dHPI=-30pct,4,-0.3,0.287659,
+acquisition,dUR=+6_dHPI=+0pct,6,0.0,0.296793,
+acquisition,dUR=+6_dHPI=-10pct,6,-0.1,0.314414,
+acquisition,dUR=+6_dHPI=-20pct,6,-0.2,0.332529,
+acquisition,dUR=+6_dHPI=-30pct,6,-0.3,0.351101,GFC_analog
