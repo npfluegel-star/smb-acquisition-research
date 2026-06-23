@@ -29,6 +29,7 @@ SCRIPTS=(
   "analysis/macro-variance/fit_macro_variance.py"
   "analysis/underwriting-proxy/fit_underwriting_proxy.py"
   "analysis/macro-stress/fit_macro_stress.py"
+  "analysis/external-validation/validate.py"
   "analysis/required-return/c5_benchmark.py"
 )
 

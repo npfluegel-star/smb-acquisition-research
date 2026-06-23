@@ -56,3 +56,5 @@
   AZ/FL/NV/CA concentration analysis) — the scalar HPI control in analysis/macro-hpi could not
   identify this. Needs MSA/county HPI ideally (state HPI too coarse).
 - **PPP linkage + multi-state C4** — data verified/in-progress (see docs/EXPANSION.md, data/cards).
+
+- **OPEN_QUESTIONS #8 CLOSED (2026-06-23):** external validation done -> analysis/external-validation/. Our 14.4%/31.6%/13.5% reconcile with SBA Loss Report + GAO/CBO + Glennon-Nigro once definitions aligned.

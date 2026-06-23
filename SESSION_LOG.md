@@ -160,3 +160,9 @@
   31.6% (moderate) -> 5.2% (GFC-analog, FALLS BELOW PME). Compensatory in normal states, NOT robust
   under severe stress; base case an optimistic ceiling. THESIS C5 updated. PPP landmark also merged.
   Remaining: FL C4 (download resuming ~900MB/1745), compile.
+- **2026-06-23 — External validation (OPEN_QUESTIONS #8).** Reconciled our 14.4% resolved / 31.6%
+  FY2007 / 13.5% CIF against SBA Loss Report + GAO/CBO + Glennon-Nigro. Verdict: credible & consistent
+  once definitions aligned (annual-UPB vs lifetime-cumulative; charge-off vs default vs purchase vs
+  subsidy; snapshot vs seasoned; resolved vs censoring-correct). analysis/external-validation/ (web
+  benchmarks source-tiered: SBA/GAO/CBO/academic authoritative; trade indicative). Done while awaiting
+  the FL download for C4.

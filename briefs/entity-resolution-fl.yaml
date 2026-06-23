@@ -1,0 +1,19 @@
+goal: >
+  Build analysis/entity-resolution-fl/ — the LARGE-N, multi-state C4 validation the WI pilot (N=9)
+  couldn't be: does an SBA 7(a) charge-off track the borrower's BUSINESS going inactive? Match
+  Florida 7(a) borrowers to the Florida Sunbiz corporate registry (data/parquet/fl_entities.parquet:
+  norm_name, status A/I, city, zip5) and test P(entity inactive | CHGOFF) vs P(inactive | PIF) on
+  RECENT resolved loans (current registry status is uninformative for old loans).
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/entity-resolution-fl/fl_c4_validation.csv && head -1 analysis/entity-resolution-fl/fl_c4_validation.csv | grep -qi 'inactive\\|chgoff\\|status\\|or'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/entity-resolution-fl/fit_fl_c4.py reads data/parquet/fl_entities.parquet and sba_7a.parquet via analysis/_lib/paths.py. Normalize the 7(a) borrower name IDENTICALLY to fl_entities.norm_name (reuse the PPP/ppp_borrowers normalization: upper, alnum-only, ws-collapsed). Restrict to FL 7(a) loans (projectstate='FL' or borrstate='FL'), RESOLVED (status_norm in PIF/CHGOFF), and RECENT (approval fy >= 2010, so current registry status is informative). Match borrower (norm_name [+ city/zip5 as a higher-confidence tier]) to fl_entities; an entity is INACTIVE if its registry status='I' (or absent from the active set — document which)."
+  - "fl_c4_validation.csv — the 2x2: for matched FL borrowers, P(entity inactive | CHGOFF) and P(inactive | PIF), with counts; the odds ratio + a Fisher exact or chi-square p-value; plus match rate (how many FL 7(a) borrowers matched). Header contains 'inactive'/'chgoff'/'status'/'or'. (Unlike WI N=9, this should be large N.)"
+  - "model_summary.txt — the C4 verdict: is charge-off significantly associated with entity inactivity at scale? the OR + p + N matched; how it compares to the WI pilot (OR~9, N=9, p=0.43). State plainly whether this VALIDATES the loan-outcome->business-outcome proxy or not."
+  - "README.md (hypothesis + disconfirming up front: charged-off FL borrowers are significantly MORE likely to map to an inactive/dissolved entity than paid-in-full borrowers [validates C4 at scale]; DISCONFIRM = no significant association => charge-off does NOT track business closure even at large N) and summary.md (the 2x2 + OR + p + match rate; honest ceiling: Sunbiz covers corps/LLCs not sole-props/DBAs [under-match]; 'Inactive/Administratively Dissolved' often = failure-to-file not closure; name-only match has false pos/neg; registry status is CURRENT not as-of-resolution; selection on FL + recent + matched)."
+  - "fit_fl_c4.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte). duckdb (+ scipy for Fisher/chi-square)."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/entity-resolution-fl/* and the one SCRIPTS line."
+max_iterations: 6

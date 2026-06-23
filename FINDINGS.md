@@ -728,3 +728,36 @@ bound, and "compensation vs alpha" cannot be settled without realized equity/tra
 The macro-conditioned p_fail itself rests on the realized-shock stress model (GFC-anchored). What the
 exercise *does* establish: under the program's own assumptions, the return is **fragile to macro
 state** — a useful, honest qualification of the earlier "clears PME" headline.
+
+---
+
+## 2026-06-23 — External validation: our charge-off estimates reconcile with the published SBA / academic record once definitions are aligned
+
+**Claim.** Our FOIA-derived figures are credible and consistent with the public record. Overall
+lifetime resolved charge-off **14.4%** (FY2000–2015), FY2007-cohort peak **31.6%**, censoring-correct
+lifetime CIF **13.5%** — none contradicted by any authoritative published figure once aligned on
+definition. The apparent gaps vs SBA's headline "2–4%" are purely definitional: SBA reports an
+*annual* charge-off as % of UPB (and a ~2.8%/yr *purchase* rate), whereas ours is the *lifetime
+cumulative* share of a cohort — different metrics by an order of magnitude by construction.
+Authoritative anchors corroborate the SHAPE and MAGNITUDE: SBA's own dollar charge-offs peak in
+FY2010 and its annual failure rate hit ~12% in FY2008 (our FY2007–08 cohorts are the worst);
+Glennon-Nigro (2005) find the 7(a) default hazard peaks in year ~2 (our charge-off CIF is
+early-concentrated, plateauing ~year 8 after the liquidation lag) and that 7(a) risk is "comparable
+to a large percentage of loans at larger banks"; and the trade "1 in 6 SBA loans failed 2006–2015"
+(~16.7%) brackets our pooled crisis-inclusive figures.
+
+**Evidence tier.** `[PRIMARY]` (our FOIA estimates) reconciled against `[PRACTITIONER]`/`[INFERRED]`
+published benchmarks (SBA Loss Report, GAO, CBO, Glennon-Nigro = authoritative; trade/press = indicative).
+
+**Source / method.** `analysis/external-validation/validate.py` (emits our_estimates.csv) +
+`reconciliation.md` (the comparison table, the four definitional gaps, sources with tier flags).
+Benchmarks gathered via web research (cited, source-tiered).
+
+**Strongest objection.** Several convenient comparison figures (the "1 in 6", "15–20% by 2012",
+sector rates like restaurants 12–15%) come from **commercial/press write-ups, not authoritative
+primary sources** — they are treated as indicative corroboration only, not load-bearing. A fully
+rigorous reconciliation would compare cohort-by-cohort against SBA's own loss tables and the CBO
+re-estimate documents (some not machine-readable); and SBA's published rates use UPB-weighting
+(dollar) while ours are loan-count, a further (smaller) definitional difference. The core claim —
+that our estimates are not anomalous and align with the public record once definitions match — is
+robust to these.
