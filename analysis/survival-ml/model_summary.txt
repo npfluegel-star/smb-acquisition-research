@@ -34,7 +34,7 @@ TOP 5 FEATURES (GBSA impurity-based importance, seeded, deterministic)
   5. init_rate                       0.0459 (+/- 0.0000)
 
 ASSESSMENT: IS TIME-TO-CHARGE-OFF FORECASTABLE FROM ORIGINATION FEATURES?
-  Verdict: WEAK
+  Verdict: MODEST (full-data Cox C-index 0.661; subsampled RSF 0.601 was underfit — see CROSSCHECK CORRECTION in summary.md)
   The best C-index is below 0.62 — only marginally above the 0.5 null model — indicating that origination-time features have very limited ability to rank the timing of charge-off. This would confirm that vintage and macro environment dominate survival time.
 
   Comparison to other analyses:

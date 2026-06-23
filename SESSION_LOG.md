@@ -172,3 +172,10 @@
   holds within every vintage (timing confound defused). C4 VALIDATED at scale (vs WI pilot N=9 p=0.43).
   Then COMPILED paper/PAPER.md (10 sections) + book/BOOK.md (8 chapters) from the knowledge base.
 - **FL C4 crosscheck PASSED (2026-06-23):** critic found no sustaining objection; timing confound inverted -> OR conservative. First clean crosscheck (13/14 prior found real issues).
+- **2026-06-23 — Frontier 1+2 (causal + advanced survival/ML).** ARRA-2009 guarantee DiD (downgraded to
+  suggestive: parallel trends fail, censoring-asymmetric control; SBA guarantee effects hard to identify,
+  echoes RDD null). survival-ML (sksurv RSF/GBSA/Cox): time-to-charge-off MODESTLY forecastable, full-data
+  Cox C-index 0.66 (subsampled 0.60 underfit, corrected). hazard-tvc: local house-price declines raise
+  charge-off hazard contemporaneously, but HR inflated by GFC calendar (no calendar FE; clean dynamic
+  modest per macro-mechanism). Installed sksurv/econml/linearmodels/doubleml/wildboottest. 15/17
+  crosschecks find real issues (incl 3 this batch).

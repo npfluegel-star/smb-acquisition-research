@@ -824,3 +824,53 @@ is implausible at this product split; the +4.1pp is consistent with the credit c
 standard-7(a) harder regardless of the guarantee. The first stage is solid; the second stage is not
 identified. (A future cleaner test would need group-specific trends, a censoring-balanced cohort, or
 a within-standard-7(a) discontinuity.)
+
+---
+
+## 2026-06-23 — Advanced survival/ML: time-to-charge-off is only MODESTLY forecastable from origination features (full-data Cox C-index ~0.66), censoring-correct — vintage/macro (absent at origination) dominate
+
+**Claim.** Censoring-correct survival ML (scikit-survival Random Survival Forest, Gradient-Boosted
+survival, Cox) on SBA 7(a) time-to-charge-off, temporal train (FY2000-2010) / test (FY2011-2015),
+ORIGINATION-time features only (term_months EXCLUDED as a snapshot leak): a **full-data Cox reaches
+test C-index ≈ 0.661** — MODEST discrimination, the censoring-correct analog of the de-leaked binary
+GBM (AUC 0.61). Origination characteristics rank which loans charge off only modestly; the dominant
+drivers (vintage, the realized local macro path) are not in the origination feature set. Confirms,
+with proper censoring handling, that SBA charge-off is not sharply forecastable at origination.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]`.
+
+**Source / method.** `analysis/survival-ml/fit_survival_ml.py` (sksurv RSF/GBSA/Cox; C-index +
+time-dependent AUC). Built via `/cub-do` job `survival-ml-001`; adversarial crosscheck.
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-23:** the worker trained on a 3,000-row
+subsample (GBSA's Cox loss is O(n·events)) and reported RSF C-index 0.601 — an UNDERFIT artifact, and
+mislabeled "weak" vs "modest". A FULL-DATA Cox (which scales) gives **0.661**, the corrected ceiling.
+Conclusion (modest discrimination) holds; the specific 0.60 was subsample-underfit.**]** Predicts
+charge-off not closure; resolved+censored selection; high-cardinality categoricals one-hot'd;
+term_months correctly excluded.
+
+---
+
+## 2026-06-23 — Dynamic hazard (time-varying macro): charge-off hazard rises when local house prices fall — but the headline magnitude is inflated by the GFC calendar (no calendar FE)
+
+**Claim.** A discrete-time cloglog hazard with TIME-VARYING macro covariates (the local annual HPI
+change / unemployment joined at calendar year = approval + loan-age, over 1.68M loans / 10.8M
+person-periods / 143K events) shows charge-off hazard is **elevated in person-periods coinciding with
+local house-price decline** (reported HR up to 3.83 for severe declines, p<0.001; TVC cuts deviance
+26%). The dynamic-shock channel is real. **BUT the magnitude is overstated:** the model lacks
+calendar-year/vintage fixed effects, so the time-varying dHPI conflates within-county variation with
+the national GFC time path — the SAME collinearity the macro-mechanism analysis quantified (clean
+within-year cross-locality HPI absorption is ~3%, not the headline). So the genuine *local dynamic*
+effect is **real but modest**; the HR mostly re-encodes "this period falls in the GFC."
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA + macro panel) + `[INFERRED]`.
+
+**Source / method.** `analysis/hazard-tvc/fit_hazard_tvc.py` (person-period cloglog + time-varying
+macro). Built via `/cub-do` job `hazard-tvc-001`; adversarial crosscheck.
+
+**Strongest objection / correction.** **[Crosscheck 2026-06-23:** no calendar/vintage FE → the dHPI
+HR 3.83 is dominated by the national GFC calendar, not clean cross-locality identification; the UR
+"Simpson reversal" confirms the calendar confound; the 26% deviance drop is time-in-GFC absorption.
+The proper version (calendar/vintage FE) is deferred; per macro-mechanism the clean cross-locality
+dynamic is modest (~3%).**]** Realized-shock endogeneity; annual macro granularity; person-period
+aggregation; cloglog discrete-time; resolved+censored.
