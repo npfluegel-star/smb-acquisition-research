@@ -699,3 +699,32 @@ model's "GFC-analog VALIDATION" is withdrawn — it's circular (fit on GFC-inclu
 shocks double-count for already-shocked FY2007 loans, overshooting 35% vs 31.6%); it is a
 GFC-anchored reduced-form sensitivity, not an out-of-sample forecast.**]** (2) laxity index is
 coarse + endogenous to demand. All resolved-only, LPM/logit, realized-shock ceilings carry over.
+
+---
+
+## 2026-06-23 — C5 (buyer required return), macro-conditioned: compensatory in normal/moderate states but FALLS BELOW public equity under a GFC-analog shock; base case is an optimistic ceiling
+
+**Claim.** Conditioning the buyer required-return model's failure probability on the macro-stress
+grid (instead of a single number) and bracketing the modeled expected-IRR against FREE benchmarks
+(Stanford GSB Search Fund ~32% IRR upper anchor; Kaplan-Schoar public-equity PME ~9% lower anchor):
+the modeled buyer **expected-IRR is macro-state-dependent** — base p_fail 0.083 → 48.7% (clears PME
+by +39.7pp); moderate-stress p_fail 0.189 → 31.6% (clears PME, ≈ the search-fund anchor); **GFC-analog
+p_fail 0.351 → 5.2%, which falls BELOW PME by −3.8pp.** So the asset class is **compensatory in
+normal/moderate states but NOT robustly compensatory in a severe downturn** — the disconfirm
+condition (expected return < public equity under stress) triggers at GFC-magnitude p_fail. This links
+C5 to the macro layer: the required return is conditional on the macro state the book is exposed to.
+
+**Evidence tier.** `[INFERRED]` (transparent model) on `[PRIMARY]`/`[INFERRED]` inputs (survival CIF
++ macro-stress p_fail). NOT a measured return.
+
+**Source / method.** `analysis/required-return/c5_benchmark.py` (+ c5_benchmark.csv); p_fail from
+`analysis/macro-stress/`; IRR logic reused from required_return_model.py (the crosscheck-corrected
+probability-weighted expected_irr). Built via `/cub-do` job `c5-benchmark-001`. THESIS.md C5 updated.
+
+**Strongest objection.** The model is an **optimistic CEILING**: it omits taxes, capex, illiquidity
+(~−10–20pp + −3–5pp), assumes the entry SDE multiple (no transaction-multiple data — that's the
+deferred paid-data option), and uses a single survive-IRR. So even "clears PME at base" is an upper
+bound, and "compensation vs alpha" cannot be settled without realized equity/transaction-return data.
+The macro-conditioned p_fail itself rests on the realized-shock stress model (GFC-anchored). What the
+exercise *does* establish: under the program's own assumptions, the return is **fragile to macro
+state** — a useful, honest qualification of the earlier "clears PME" headline.

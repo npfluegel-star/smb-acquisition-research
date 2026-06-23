@@ -1,0 +1,20 @@
+goal: >
+  Extend analysis/required-return/ to CLOSE C5 on FREE benchmarks (no paid data): (1) replace the
+  single-number p_fail with a MACRO-CONDITIONED range taken from the macro-stress grid (base vs
+  GFC-analog predicted charge-off), and (2) bracket the modeled buyer IRR against published FREE
+  benchmarks — the Stanford GSB Search Fund study (~30-35% IRR, ~3-4x MOIC) as an upper anchor and
+  public-equity (~9%, Kaplan-Schoar PME) as a lower anchor. Keep C5 an explicitly LABELED CEILING
+  (assumption-driven; no equity/transaction data).
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/required-return/c5_benchmark.csv && head -1 analysis/required-return/c5_benchmark.csv | grep -qi 'irr\\|benchmark\\|pfail\\|scenario'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "Add analysis/required-return/c5_benchmark.py (do NOT break the existing required_return_model.py outputs). It reads the existing required-return model parameters/functions (reuse them; import or replicate the IRR calc) and the macro-stress grid (analysis/macro-stress/stress_grid.csv or acquisition_stress.csv) to source a macro-conditioned p_fail set: base-case p_fail (observed acquisition charge-off ~ the model's current base) and a GFC-analog p_fail (the stressed predicted charge-off ~35%), plus an intermediate. Recompute the buyer expected-IRR at each p_fail."
+  - "c5_benchmark.csv — rows = scenario (base / moderate-stress / GFC-analog), cols: p_fail, expected_irr, survive_irr; PLUS three benchmark anchor rows/cols: search_fund_irr (~0.30-0.35, cite Stanford GSB Search Fund Study), public_equity (~0.09, Kaplan-Schoar PME), and where the modeled expected-IRR sits relative to them. Header contains 'irr'/'benchmark'/'pfail'/'scenario'."
+  - "model_summary.txt — the C5 verdict, honestly: the modeled buyer expected-IRR across the macro-conditioned p_fail range, bracketed by the free benchmarks; whether it clears PME under each scenario; and the EXPLICIT statement that this remains an assumption-driven CEILING (omits taxes, capex, illiquidity; no realized equity returns; entry multiple assumed) and that the headline 'compensation vs alpha' cannot be settled without transaction-multiple/return data."
+  - "Update THESIS.md C5 + analysis/required-return/summary.md: reflect the macro-conditioned p_fail range and the free-benchmark bracketing; keep C5 labeled as a ceiling/honest-open."
+  - "c5_benchmark.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte; existing required-return outputs UNCHANGED."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte). Benchmark constants must cite their source in a comment (Stanford GSB Search Fund Study; Kaplan-Schoar 2005)."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analyses' outputs; only add analysis/required-return/c5_benchmark.* + the SCRIPTS line + the THESIS/summary edits."
+max_iterations: 5

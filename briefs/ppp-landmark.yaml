@@ -1,0 +1,18 @@
+goal: >
+  Extend analysis/ppp-linkage/ with a LANDMARK cohort that removes the immortal-time bias the
+  crosscheck found. The existing COVID cohort (terminal_date null or >= 2020-03-01) mechanically
+  loads firms that charged off DURING the PPP window (Apr-2020..May-2021) into the unmatched arm,
+  inflating the gap ~32%. Fix: a cohort that must SURVIVE PAST the PPP window (2021-06-01), then
+  compare PPP-matched vs not — the clean residual association.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/ppp-linkage/ppp_landmark_outcome.csv && head -1 analysis/ppp-linkage/ppp_landmark_outcome.csv | grep -qi 'ppp\\|chargeoff\\|landmark\\|coef'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "Edit analysis/ppp-linkage/fit_ppp_linkage.py to ADD a landmark cohort alongside the existing COVID cohort (do not remove the existing outputs): LANDMARK = 7(a) approved fy 2010-2019 AND still in the risk set as of 2021-06-01 (terminal_date = COALESCE(chargeoff_date, paidinfull_date) IS NULL OR >= 2021-06-01). On this cohort, recompute the same raw charge-off rates (ppp_t1 matched vs not, n each) and the same controlled LPM (chgoff ~ ppp_t1 + C(naics2) + log_approval + C(term_bucket) | fy, lender-clustered SE, round coef/se before t/p)."
+  - "ppp_landmark_outcome.csv — the landmark-cohort raw rates (ppp_t1_yes/no: n, n_chargeoff, chgoff_rate_pct) + the gap + the controlled ppp_t1 coef/se/t/p. Header contains 'ppp'/'chargeoff'/'landmark'/'coef'. (Compare to the immortal-time-biased COVID cohort: the landmark gap should be SMALLER, ~the -3.7pp residual the crosscheck estimated.)"
+  - "Update analysis/ppp-linkage/summary.md: add a 'LANDMARK (immortal-time-corrected)' subsection reporting the clean landmark gap vs the biased COVID gap, and state the residual is still selection-confounded (not causal). Keep the existing CROSSCHECK CORRECTION block."
+  - "fit_ppp_linkage.py still in SCRIPTS; guard passes byte-for-byte (existing ppp_match_summary.csv and ppp_covid_outcome.csv must be UNCHANGED — only ADD ppp_landmark_outcome.csv)."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte; round coef/se before t/p)."
+  - "Do NOT change the existing COVID-cohort outputs or other analyses; only add the landmark cohort + its CSV + the summary subsection."
+max_iterations: 5

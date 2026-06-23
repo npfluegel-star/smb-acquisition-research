@@ -155,3 +155,8 @@
   beyond macro -> sector residual is UNOBSERVED. Macro-stress: GFC-anchored sensitivity (base 14.6% ->
   +6pp UR/-30% HPI ~35%; crosscheck withdrew the circular 'validation' framing). 12/13 crosschecks find
   real issues. Macro layer (mechanism + variance + stress) complete; remaining: PPP landmark, FL C4, compile.
+- **2026-06-23 — C5 close on free benchmarks (job c5-benchmark-001).** Macro-conditioned p_fail
+  (from macro-stress) + free benchmarks (Stanford ETA ~32%, PME ~9%): expected-IRR 48.7% (base) ->
+  31.6% (moderate) -> 5.2% (GFC-analog, FALLS BELOW PME). Compensatory in normal states, NOT robust
+  under severe stress; base case an optimistic ceiling. THESIS C5 updated. PPP landmark also merged.
+  Remaining: FL C4 (download resuming ~900MB/1745), compile.
