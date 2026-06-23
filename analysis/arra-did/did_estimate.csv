@@ -1,0 +1,10 @@
+block,did,coef,se,t,p,ci_low,ci_high,treat,n,note
+did_chgoff,treated,0.04031,0.019661,2.050252,0.04034,0.001774,0.078846,nan,324505,DiD_LPM_CRV1_lender
+did_chgoff,treated_x_post,0.041217,0.018271,2.25587,0.024079,0.005406,0.077028,nan,324505,DiD_LPM_CRV1_lender
+first_stage_gf,treated,0.296921,0.002252,131.847691,0.0,0.292507,0.301335,nan,324505,first_stage_guarantee_fraction
+first_stage_gf,treated_x_post,0.075499,0.00142,53.16831,0.0,0.072716,0.078282,nan,324505,first_stage_guarantee_fraction
+twobytwo,group=control_post=0,0.230975,nan,nan,nan,nan,nan,0,185245,mean_chgoff_rate
+twobytwo,group=control_post=1,0.068429,nan,nan,nan,nan,nan,0,32413,mean_chgoff_rate
+twobytwo,group=treated_post=0,0.167422,nan,nan,nan,nan,nan,1,80139,mean_chgoff_rate
+twobytwo,group=treated_post=1,0.084357,nan,nan,nan,nan,nan,1,26708,mean_chgoff_rate
+twobytwo,naive_did,0.079481,nan,nan,nan,nan,nan,nan,324505,(t_post-t_pre)-(c_post-c_pre)

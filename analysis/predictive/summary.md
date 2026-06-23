@@ -23,7 +23,7 @@ A binary `is_non_standard_term` indicator alone achieves AUC ≈ 0.884 on the te
 
 ## Discrimination (AUC vs Baseline)
 
-- **GBM** test AUC = 0.6100, Brier = 0.0567, LogLoss = 0.2262
+- **GBM** test AUC = 0.6094, Brier = 0.0568, LogLoss = 0.2264
 - **Baseline** (constant train base rate = 0.1744): AUC = 0.5 by construction, Brier = 0.0697, LogLoss = 0.2854
 - **Logit** (numeric features only): AUC = 0.4842, Brier = 0.0681
 - Train set: 600,173 loans, base rate 0.1744 (FY2000-2010, GFC-inclusive)
@@ -37,19 +37,19 @@ The model over-predicts charge-off in **10/10** deciles.
 
 | Decile | N | Mean Predicted | Observed Rate |
 |--------|---|----------------|---------------|
-| 1 | 21,493 | 0.0298 | 0.0273 |  (over-predict)
-| 2 | 21,493 | 0.0431 | 0.0326 |  (over-predict)
-| 3 | 21,493 | 0.0519 | 0.0440 |  (over-predict)
-| 4 | 21,492 | 0.0597 | 0.0485 |  (over-predict)
-| 5 | 21,493 | 0.0674 | 0.0585 |  (over-predict)
-| 6 | 21,493 | 0.0757 | 0.0635 |  (over-predict)
-| 7 | 21,492 | 0.0851 | 0.0725 |  (over-predict)
-| 8 | 21,495 | 0.0966 | 0.0739 |  (over-predict)
-| 9 | 21,491 | 0.1125 | 0.0832 |  (over-predict)
-| 10 | 21,493 | 0.1565 | 0.0991 |  (over-predict)
+| 1 | 21,493 | 0.0296 | 0.0284 |  (over-predict)
+| 2 | 21,493 | 0.0433 | 0.0334 |  (over-predict)
+| 3 | 21,495 | 0.0520 | 0.0399 |  (over-predict)
+| 4 | 21,490 | 0.0596 | 0.0514 |  (over-predict)
+| 5 | 21,493 | 0.0675 | 0.0586 |  (over-predict)
+| 6 | 21,493 | 0.0759 | 0.0630 |  (over-predict)
+| 7 | 21,492 | 0.0852 | 0.0720 |  (over-predict)
+| 8 | 21,493 | 0.0967 | 0.0753 |  (over-predict)
+| 9 | 21,493 | 0.1134 | 0.0836 |  (over-predict)
+| 10 | 21,493 | 0.1587 | 0.0974 |  (over-predict)
 
-**Bottom decile (lowest predicted risk)**: mean_predicted=0.0298, observed=0.0273
-**Top decile (highest predicted risk)**: mean_predicted=0.1565, observed=0.0991
+**Bottom decile (lowest predicted risk)**: mean_predicted=0.0296, observed=0.0284
+**Top decile (highest predicted risk)**: mean_predicted=0.1587, observed=0.0974
 
 **Reading**: The model systematically over-predicts charge-off risk across the test period. Trained on GFC-era data where base rates were ~17%, it assigns predicted probabilities far above the ~6% actual rate in FY2011-2015. This confirms the calibration hypothesis: the model's absolute risk estimates are regime-specific, not portable across macro cycles.
 
@@ -59,11 +59,11 @@ The model over-predicts charge-off in **10/10** deciles.
 
 | Rank | Feature | Importance Mean | Std |
 |------|---------|-----------------|-----|
-| 1 | init_rate | 0.0464 | 0.0037 |
-| 2 | projectstate | 0.0230 | 0.0034 |
-| 3 | naics2 | 0.0217 | 0.0022 |
-| 4 | processingmethod | 0.0125 | 0.0023 |
-| 5 | log_approval | 0.0093 | 0.0020 |
+| 1 | init_rate | 0.0464 | 0.0031 |
+| 2 | naics2 | 0.0217 | 0.0022 |
+| 3 | projectstate | 0.0211 | 0.0039 |
+| 4 | processingmethod | 0.0111 | 0.0026 |
+| 5 | log_approval | 0.0106 | 0.0015 |
 
 ## Strongest Objections
 
