@@ -179,3 +179,9 @@
   charge-off hazard contemporaneously, but HR inflated by GFC calendar (no calendar FE; clean dynamic
   modest per macro-mechanism). Installed sksurv/econml/linearmodels/doubleml/wildboottest. 15/17
   crosschecks find real issues (incl 3 this batch).
+- **2026-06-24 — Frontier 2 advanced survival/ML complete (4 methods).** survival-ML (C-index 0.66
+  modest), hazard-TVC (local price decline -> 2.4-3.8x hazard, GFC-calendar-confounded), Fine-Gray
+  (subdistribution: long-term loans NOT safe for lifetime CIF, sHR 0.81 vs cs 0.18; IPCW bug found+fixed),
+  DML (collapsed to regularized-OLS under determinism -> ATE -0.13 recovers LPM by construction, framing
+  downgraded). All 4 had crosscheck FAILs corrected. Meta: method sophistication doesn't overcome the
+  data's structural limits. ~17/21 crosschecks find real issues.

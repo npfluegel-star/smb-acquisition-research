@@ -900,3 +900,32 @@ via `/cub-do` job `dml-hetfx-001`; adversarial crosscheck FAIL (downgraded the f
 cross-fitting requirement (Chernozhukov 2018); the "valid semi-parametric inference" label was
 overclaimed; the CATE is OLS sector interactions relabeled. The value is the honest lesson about the
 determinism-vs-stochastic-ML tension, not the (mechanical) ATE.
+
+---
+
+## 2026-06-24 — Competing risks (Fine-Gray): long-term loans are far safer on the cause-specific hazard than for LIFETIME charge-off probability — the portfolio-loss-relevant distinction
+
+**Claim.** A covariate subdistribution-hazard model (Fine-Gray, implemented as IPCW-reweighted
+discrete-time cloglog with the correct G(K_pif)/G(p) censoring weights) gives the effect of loan
+characteristics on the **cumulative incidence (lifetime probability)** of charge-off, in the presence
+of the competing risk (payoff). The key result is the **term contrast**: loans >120 months have a
+cause-specific hazard ratio of just 0.18 (they look extremely safe period-by-period) but a
+**subdistribution sHR of 0.81 (p=0.029)** — only ~19% lower lifetime charge-off probability. The
+4.6× gap between the two estimands is genuine competing-risks dynamics: long-term loans cannot
+"escape" charge-off via early payoff, so their long exposure keeps their lifetime default probability
+much higher than the per-period hazard suggests. The **crisis cohort sHR is 3.09** (cause-specific
+HR 2.85) — the GFC excess *lifetime* default, the quantity that drives portfolio expected loss. Larger
+loans have lower lifetime charge-off probability (sHR 0.55); sector spread sHR 0.52–2.23.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]`.
+
+**Source / method.** `analysis/fine-gray/fit_fine_gray.py` (IPCW-cloglog = person-period Fine-Gray;
+N=1.68M loans, 143K events). Built via `/cub-do` (jobs `fine-gray-001` + `fine-gray-fix-001`);
+adversarial crosscheck caught an IPCW-weight bug (1/G(p) → corrected to G(K_pif)/G(p)); the corrected
+sHRs shift only ~1–2% (and the >120mo result becomes significant), and the headline distinction holds.
+
+**Strongest objection.** IPCW assumes a correctly-specified censoring distribution (KM here);
+discrete-time/cell aggregation approximates continuous Fine-Gray; the >120mo sHR/csHR=4.6× ratio is
+the genuine estimand difference (subdistribution vs cause-specific), not a residual weighting error,
+but a reader must not conflate the two hazards; resolved+censored selection carries over. The practical
+upshot — *do not read low per-period hazard as low lifetime default for long-term loans* — is robust.
