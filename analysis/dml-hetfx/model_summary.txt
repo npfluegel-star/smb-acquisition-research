@@ -1,0 +1,59 @@
+========================================================================
+DML Heterogeneous Effects of dHPI_3yr on SBA 7(a) Charge-Off
+========================================================================
+
+SAMPLE
+  Base (dHPI_3yr non-null, RESOLVED, FY2000-2015): ~787k loans
+  Subsample N = 200,000  (seed=42)
+  Charge-off rate (subsample): 0.1463
+
+DML ATE (LinearDML, Ridge nuisance, cv=1)
+  ATE of dHPI_3yr on charge-off: -0.133941
+  SE:                             0.005090
+  95% CI:                         [-0.143918, -0.123964]
+  p-value:                        0.000000
+
+COMPARISON TO LPM BENCHMARKS
+  macro-hpi LPM (state HPI, simple controls): coef = -0.149
+  macro-mechanism LPM (county HPI, full controls): coef = -0.041
+  DML ATE (ML-partialled, Ridge nuisance):          -0.133941
+  => DML ATE is negative and significant (p=0.0000):
+     consistent with LPM — house-price declines raise charge-off.
+     Magnitude vs simple LPM: +0.0151 (attenuated by ML).
+
+HETEROGENEOUS EFFECTS (LinearDML subgroup-average inference)
+  Most sensitive sectors (most negative CATE = price declines -> more default):
+    naics2=92:Public Administration: CATE=-0.521242  SE=0.490764  CI=[-1.483123, 0.440638]  n=46
+    naics2=11:Agriculture/Forestry/Fishing: CATE=-0.308750  SE=0.049351  CI=[-0.405477, -0.212023]  n=2,132
+    naics2=21:Mining/Oil & Gas: CATE=-0.265055  SE=0.064379  CI=[-0.391236, -0.138875]  n=485
+  Least sensitive sectors:
+    naics2=32:Manufacturing: CATE=-0.061533  SE=0.031716  CI=[-0.123695, 0.000628]  n=4,563
+    naics2=22:Utilities: CATE=0.046236  SE=0.096789  CI=[-0.143467, 0.235940]  n=166
+    naics2=55:Mgmt of Companies: CATE=0.285463  SE=0.130558  CI=[0.029575, 0.541352]  n=56
+
+  Loan-size effects (Q1=small, Q4=large):
+    loan_size_q=Q1_small: CATE=-0.148798  SE=0.011785  CI=[-0.171897, -0.125699]  n=52,187
+    loan_size_q=Q3: CATE=-0.137906  SE=0.009398  CI=[-0.156325, -0.119487]  n=46,773
+    loan_size_q=Q2: CATE=-0.131235  SE=0.010595  CI=[-0.152001, -0.110469]  n=51,067
+    loan_size_q=Q4_large: CATE=-0.117481  SE=0.008258  CI=[-0.133666, -0.101296]  n=49,973
+
+ML vs LINEAR NUISANCE
+  LinearDML with Ridge nuisance vs LPM main-effect benchmark:
+  Flexible ML modestly attenuates the estimate; the LPM was
+  broadly accurate but overstated magnitude slightly.
+
+DETERMINISM NOTES
+  cv=1 (no cross-fitting): byte-deterministic on macOS ARM.
+  cv>1 causes non-deterministic Ridge.fit() on fold subsets via
+  macOS Accelerate BLAS (FP reduction order is CPU-state dependent).
+  CausalForestDML replaced by LinearDML subgroup ATE inference:
+  GRF Cython code is non-deterministic on macOS ARM even with n_jobs=1.
+
+HONEST CEILING
+  dHPI_3yr is a REALIZED forward shock (post-origination).
+  All estimates are CONDITIONAL ASSOCIATIONS UNDER UNCONFOUNDEDNESS,
+  not causal. Unconfoundedness is not guaranteed: local economic shocks
+  that cause defaults also depress house prices (mutual causation).
+  Resolved-only (PIF or CHGOFF); censored loans excluded.
+  Subsample 200,000 of ~787k; seeds fixed (subsample=42,
+  random_state=0, cv=1) for reproducibility.
