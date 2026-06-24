@@ -28,11 +28,12 @@ directly lower the charge-off cumulative incidence function (CIF).
 | Event | Period range | y | Weight |
 |-------|-------------|---|--------|
 | CHGOFF | 1..K | 1 at period K | 1.0 |
-| PIF (competing) | 1..12 (extended) | 0 always | 1.0 for p<=K_pif; 1/G(p) for p>K_pif |
+| PIF (competing) | 1..12 (extended) | 0 always | 1.0 for p<=K_pif; G(K_pif)/G(p) for p>K_pif |
 | CENSORED | 1..K (removed) | 0 always | 1.0 |
 
 G(t) = Kaplan-Meier estimate of the censoring survival function,
 estimated by reverse KM (treating CENSORED as the event).
+Each PIF loan uses its OWN K_pif in the numerator G(K_pif) (Fine-Gray 1999, eq. 3).
 
 ### Aggregation
 
