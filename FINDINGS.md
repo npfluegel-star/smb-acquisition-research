@@ -874,3 +874,29 @@ HR 3.83 is dominated by the national GFC calendar, not clean cross-locality iden
 The proper version (calendar/vintage FE) is deferred; per macro-mechanism the clean cross-locality
 dynamic is modest (~3%).**]** Realized-shock endogeneity; annual macro granularity; person-period
 aggregation; cloglog discrete-time; resolved+censored.
+
+---
+
+## 2026-06-24 — Double-ML (methods/null): under byte-reproducible determinism, "DML" collapses to regularized-OLS partialling — the local-HPI ATE (−0.13) just recovers the LPM by construction, no new robustness
+
+**Claim.** An econml Double-ML estimate of the local house-price shock (dHPI_3yr) on charge-off gives
+ATE = **−0.134** (se 0.005), essentially the macro-hpi LPM coef (−0.149). **But this adds little, and
+the "DML/flexible ML" framing is withdrawn:** the program's byte-determinism requirement (and macOS-ARM
+BLAS/GRF nondeterminism) forced the flexible-ML nuisance to **Ridge** (penalized-linear), cross-fitting
+to **cv=1** (none), and the causal forest to **linear subgroup ATEs**. With Ridge nuisance + no
+cross-fitting, LinearDML ≈ Frisch-Waugh OLS partialling — the **same linear family** as the LPM — so
+recovering −0.13 is expected *by construction*, NOT evidence of robustness to nonlinear confounding.
+The CATE is linear sector interactions (Construction −0.21; the most extreme are small-n Agriculture
+−0.31 / Mining −0.27, likely noise). **Honest methodological result: proper DML (GBM nuisance +
+cross-fitting + causal forests) is not achievable under this program's determinism discipline on this
+platform; the "DML" reduces to regularized OLS and confirms nothing the LPM didn't already.**
+
+**Evidence tier.** `[INFERRED]` (a methods/limits result, not a new substantive finding).
+
+**Source / method.** `analysis/dml-hetfx/fit_dml.py` (econml LinearDML, Ridge nuisance, cv=1). Built
+via `/cub-do` job `dml-hetfx-001`; adversarial crosscheck FAIL (downgraded the framing).
+
+**Strongest objection.** Exactly the above (the critic's): Ridge is not flexible ML; cv=1 violates the
+cross-fitting requirement (Chernozhukov 2018); the "valid semi-parametric inference" label was
+overclaimed; the CATE is OLS sector interactions relabeled. The value is the honest lesson about the
+determinism-vs-stochastic-ML tension, not the (mechanical) ATE.

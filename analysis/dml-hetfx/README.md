@@ -18,7 +18,7 @@ Larger loans may show stronger sensitivity due to collateral leverage.
 
 **DISCONFIRM** = DML ATE near zero or positive:
 the LPM coefficient was a linearity artifact or omitted-variable bias,
-and flexible ML nuisance reveals no conditional association between
+and Ridge (penalized-linear, NOT Ridge (penalized-linear, NOT flexible ML)) nuisance reveals no conditional association between
 local house-price shocks and charge-off probability.
 
 **ALSO DISCONFIRM** = flat CATEs across sectors: the sector x HPI
@@ -50,7 +50,7 @@ unconfoundedness**, not as causal estimates.
   term_bucket, collateral, revolver, fy (all one-hot encoded)
 
 LinearDML(`model_y=Ridge`, `model_t=Ridge`,
-`random_state=0`, `cv=1`) for ATE with valid semi-parametric inference.
+`random_state=0`, `cv=1`) for ATE with cv=1 plug-in inference (NOT cross-fitted DML; with Ridge nuisance ~= regularized-OLS partialling).
 
 Heterogeneous CATEs computed via LinearDML subgroup-average inference
 (`LinearDML.ate_inference(X=X_sub)`) for each NAICS2 sector and

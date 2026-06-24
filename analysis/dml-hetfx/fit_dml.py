@@ -21,7 +21,7 @@ Hypothesis (before running):
 
 Disconfirming (frame honestly up front):
     (DISCONFIRM-ATE-ZERO) If the DML ATE is near zero or positive, the LPM
-    coefficient was a linearity artifact or omitted-variable bias — flexible ML
+    coefficient was a linearity artifact or omitted-variable bias — Ridge (penalized-linear, NOT flexible ML)
     nuisance would reveal the true conditional-average effect is not negative.
     This would mean house-price shocks do NOT predict charge-off after properly
     partialling out confounders.
@@ -48,7 +48,7 @@ Honesty ceiling — CONDITIONAL ASSOCIATION, NOT CAUSAL:
 
 Method:
     LinearDML(model_y=Ridge (sklearn), model_t=Ridge (sklearn),
-              random_state=0, cv=1) for ATE with valid semi-parametric inference.
+              random_state=0, cv=1) for ATE with cv=1 plug-in inference (NOT cross-fitted DML; with Ridge nuisance ~= regularized-OLS partialling).
 
     Heterogeneous CATEs are computed as subgroup-average effects using
     LinearDML.ate_inference(X=X_sub) for each NAICS2 sector and loan-size
@@ -57,7 +57,7 @@ Method:
     with each subgroup's average CATE computed analytically).
 
     NOTE ON NUISANCE MODEL CHOICE: Ridge regression (L2-penalized OLS) is used
-    for determinism. GradientBoostingRegressor is the preferred flexible ML
+    for determinism. GradientBoostingRegressor is the preferred Ridge (penalized-linear, NOT flexible ML)
     nuisance estimator but is not byte-deterministic on macOS ARM (Apple Silicon)
     due to SIMD/NEON floating-point non-determinism in sklearn's Cython
     tree-building code, even with random_state=0 and single-threading.
@@ -304,7 +304,7 @@ W_arr = W.values
 print(f"  X shape: {X_arr.shape}  W shape: {W_arr.shape}")
 
 # ---------------------------------------------------------------------------
-# 5. LinearDML for ATE with valid semi-parametric inference
+# 5. LinearDML for ATE with cv=1 plug-in inference (NOT cross-fitted DML; with Ridge nuisance ~= regularized-OLS partialling)
 # ---------------------------------------------------------------------------
 # Reset numpy global PRNG to a fixed state AFTER data loading is complete,
 # so sklearn/econml see the same PRNG state on every run.
@@ -479,7 +479,7 @@ with open(summary_path, "w") as f:
 
     # Interpretation
     if abs(ate_pt) < 0.01 or (not (ate_pval < 0.10)):
-        f.write("  => DML ATE near zero or insignificant: flexible ML nuisance\n")
+        f.write("  => DML ATE near zero or insignificant: Ridge (penalized-linear, NOT Ridge (penalized-linear, NOT flexible ML)) nuisance\n")
         f.write("     absorbs the LPM coefficient; LPM may have overstated effect.\n")
     elif ate_pt < 0:
         f.write(f"  => DML ATE is negative and significant (p={ate_pval:.4f}):\n")
@@ -510,14 +510,14 @@ with open(summary_path, "w") as f:
     f.write("ML vs LINEAR NUISANCE\n")
     f.write("  LinearDML with Ridge nuisance vs LPM main-effect benchmark:\n")
     if abs(ate_pt) < abs(lpm_ref) * 0.5:
-        f.write("  Flexible ML substantially ATTENUATES the estimate (~50%+ shrinkage)\n")
+        f.write("  Ridge (penalized-linear, NOT flexible ML) substantially ATTENUATES the estimate (~50%+ shrinkage)\n")
         f.write("  suggesting the LPM coefficient was partly an artifact of\n")
         f.write("  nonlinear confounding.\n")
     elif abs(ate_pt) < abs(lpm_ref) * 0.9:
-        f.write("  Flexible ML modestly attenuates the estimate; the LPM was\n")
+        f.write("  Ridge (penalized-linear, NOT flexible ML) modestly attenuates the estimate; the LPM was\n")
         f.write("  broadly accurate but overstated magnitude slightly.\n")
     else:
-        f.write("  Flexible ML nuisance leaves the ATE largely unchanged vs\n")
+        f.write("  Ridge (penalized-linear, NOT flexible ML) nuisance leaves the ATE largely unchanged vs\n")
         f.write("  the LPM — the linear model was not materially biased by\n")
         f.write("  nonlinear confounding.\n")
     f.write("\n")
@@ -560,7 +560,7 @@ with open(readme_path, "w") as f:
     f.write("## Disconfirming Evidence\n\n")
     f.write("**DISCONFIRM** = DML ATE near zero or positive:\n")
     f.write("the LPM coefficient was a linearity artifact or omitted-variable bias,\n")
-    f.write("and flexible ML nuisance reveals no conditional association between\n")
+    f.write("and Ridge (penalized-linear, NOT Ridge (penalized-linear, NOT flexible ML)) nuisance reveals no conditional association between\n")
     f.write("local house-price shocks and charge-off probability.\n\n")
     f.write("**ALSO DISCONFIRM** = flat CATEs across sectors: the sector x HPI\n")
     f.write("heterogeneity in the LPM was absorbing sector fixed-effects in the\n")
@@ -584,7 +584,7 @@ with open(readme_path, "w") as f:
     f.write("- **W** (controls) = log_approval, guarantee_fraction, init_rate,\n")
     f.write("  term_bucket, collateral, revolver, fy (all one-hot encoded)\n\n")
     f.write("LinearDML(`model_y=Ridge`, `model_t=Ridge`,\n")
-    f.write("`random_state=0`, `cv=1`) for ATE with valid semi-parametric inference.\n\n")
+    f.write("`random_state=0`, `cv=1`) for ATE with cv=1 plug-in inference (NOT cross-fitted DML; with Ridge nuisance ~= regularized-OLS partialling).\n\n")
     f.write("Heterogeneous CATEs computed via LinearDML subgroup-average inference\n")
     f.write("(`LinearDML.ate_inference(X=X_sub)`) for each NAICS2 sector and\n")
     f.write("loan-size quartile. The LinearDML final stage is a linear regression on X,\n")

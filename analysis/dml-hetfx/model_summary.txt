@@ -39,7 +39,7 @@ HETEROGENEOUS EFFECTS (LinearDML subgroup-average inference)
 
 ML vs LINEAR NUISANCE
   LinearDML with Ridge nuisance vs LPM main-effect benchmark:
-  Flexible ML modestly attenuates the estimate; the LPM was
+  Ridge (penalized-linear, NOT flexible ML) modestly attenuates the estimate; the LPM was
   broadly accurate but overstated magnitude slightly.
 
 DETERMINISM NOTES
