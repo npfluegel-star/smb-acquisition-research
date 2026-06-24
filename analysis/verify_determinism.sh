@@ -36,6 +36,7 @@ SCRIPTS=(
   "analysis/hazard-tvc/fit_hazard_tvc.py"
   "analysis/survival-ml/fit_survival_ml.py"
   "analysis/fine-gray/fit_fine_gray.py"
+  "analysis/dml-hetfx/fit_dml.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }
