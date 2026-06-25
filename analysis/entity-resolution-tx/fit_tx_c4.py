@@ -185,9 +185,10 @@ def run(con: duckdb.DuckDBPyConnection) -> None:
     d_ = d + 0.5 if any_zero else d
     orr = round((a_ * d_) / (b_ * c_), 4)
 
-    # Fisher exact (two-sided)
-    _, fp = fisher_exact([[a, b], [c, d]], alternative="two-sided")
-    fp = round(float(fp), 6)
+    # Fisher exact (two-sided). Keep the TRUE tiny p in scientific notation — rounding to 6dp
+    # would flatten ~1e-58 to 0.0 and falsely read as "machine underflow".
+    _, fp_raw = fisher_exact([[a, b], [c, d]], alternative="two-sided")
+    fp = float(f"{fp_raw:.3e}")
 
     # Per-status in_active_list rates (among deduped pairs)
     rate_pif  = round(a / pif["n_dedup"], 4) if pif.get("n_dedup") else 0.0
@@ -197,6 +198,35 @@ def run(con: duckdb.DuckDBPyConnection) -> None:
     n_total_dedup  = pif.get("n_dedup", 0) + chg.get("n_dedup", 0)
     n_total_active = a + c
     match_rate = round(n_total_active / n_total_dedup, 4) if n_total_dedup else 0.0
+
+    # ------------------------------------------------------------------
+    # Step 3b: SIZE-CONFOUND CHECK (crosscheck-driven). TX franchise tax has a no-tax-due
+    # threshold (~$2.47M revenue); CHGOFF firms are systematically SMALLER and more distressed,
+    # so they have a LOWER baseline franchise-filer rate EVEN WHEN ALIVE. That means the OR
+    # conflates (1) business death, (2) size-driven non-filing, (3) name-match false negatives —
+    # so it is an UPPER BOUND on the death-attributable signal, not a clean estimate. We quantify
+    # the size gap (loan amount is a rough revenue proxy) so the upper-bound reading is concrete.
+    # ------------------------------------------------------------------
+    size_sql = f"""
+    SELECT status_norm,
+           round(avg(TRY_CAST(grossapproval AS DOUBLE)), 0)    AS mean_approval,
+           round(median(TRY_CAST(grossapproval AS DOUBLE)), 0) AS median_approval,
+           count(*)                                            AS n
+    FROM read_parquet('{P7A}')
+    WHERE (upper(projectstate) = 'TX' OR upper(borrstate) = 'TX')
+      AND businesstype = 'CORPORATION'
+      AND status_norm IN ('PIF', 'CHGOFF')
+      AND CAST(approvalfy AS INTEGER) >= 2010
+      AND TRY_CAST(grossapproval AS DOUBLE) IS NOT NULL
+    GROUP BY status_norm ORDER BY status_norm
+    """
+    size_rows = {r[0]: {"mean": r[1], "median": r[2], "n": r[3]}
+                 for r in con.execute(size_sql).fetchall()}
+    pif_med = size_rows.get("PIF", {}).get("median") or 0
+    chg_med = size_rows.get("CHGOFF", {}).get("median") or 0
+    pif_mean = size_rows.get("PIF", {}).get("mean") or 0
+    chg_mean = size_rows.get("CHGOFF", {}).get("mean") or 0
+    size_ratio_median = round(chg_med / pif_med, 3) if pif_med else None  # <1 => CHGOFF smaller
 
     # ------------------------------------------------------------------
     # Step 4: Write tx_c4_validation.csv
@@ -320,6 +350,22 @@ def run(con: duckdb.DuckDBPyConnection) -> None:
         f"  FL Sunbiz T1 OR: {FL_OR:.2f}  (explicit A/I status; stronger instrument)",
         f"  TX active-only OR: {orr:.2f}  (absence = death OR non-coverage OR name-mismatch)",
         f"  {'TX OR is LOWER than FL — consistent with attenuation from active-only limitation.' if orr < FL_OR else 'TX OR is similar to or higher than FL.'}",
+        "  CAUTION: FL 'matched' counts entities found in Sunbiz (active OR inactive); TX 'matched'",
+        "  counts entities found in the ACTIVE-ONLY list — structurally different denominators, so the",
+        "  two ORs are not directly comparable in level (FL measures P(inactive|...), TX measures",
+        "  P(in-active-list|...)). Read the TX OR for DIRECTION + significance, not magnitude vs FL.",
+        "",
+        "--- SIZE CONFOUND (the OR is an UPPER BOUND on the death signal) ---",
+        f"  TX franchise tax has a no-tax-due threshold (~$2.47M revenue); smaller corps are less",
+        f"  likely to be active franchise filers EVEN WHEN ALIVE. CHGOFF firms are systematically",
+        f"  SMALLER (loan amount, a rough revenue proxy):",
+        f"    median gross approval — CHGOFF ${chg_med:,.0f} vs PIF ${pif_med:,.0f} (ratio {size_ratio_median})",
+        f"    mean  gross approval — CHGOFF ${chg_mean:,.0f} vs PIF ${pif_mean:,.0f}",
+        f"  So the {rate_pif:.1%} vs {rate_chg:.1%} active-list gap conflates (1) business death,",
+        f"  (2) size-driven non-filing (smaller CHGOFF corps below the filing threshold even alive),",
+        f"  and (3) name-match false negatives. OR {orr:.2f} is therefore an UPPER BOUND on the",
+        f"  death-attributable signal — the direction is robust (p={fp:.1e}; a moderate size gap",
+        f"  cannot flip OR below 1), but its magnitude overstates the clean death effect.",
         "",
         "--- EXCLUSION NOTE ---",
         "  Borrower types EXCLUDED from TX analysis:",
@@ -342,9 +388,11 @@ def run(con: duckdb.DuckDBPyConnection) -> None:
             f"  OR = {orr:.2f}, p = {fp:.2e}). This is directionally consistent with the FL",
             f"  result (OR = {FL_OR:.2f}) and corroborates C4 in a second state.",
             f"",
-            f"  HONEST CEILING: The OR is expected to be attenuated relative to FL because",
-            f"  TX absence conflates business death with non-coverage and name-mismatch.",
-            f"  This is weaker corroboration, not independent validation.",
+            f"  HONEST CEILING: OR {orr:.2f} is an UPPER BOUND on the death signal — CHGOFF corps are",
+            f"  systematically smaller (median ${chg_med:,.0f} vs ${pif_med:,.0f}) so part of the gap is",
+            f"  size-driven non-filing, not death; absence also conflates non-coverage + name-mismatch.",
+            f"  Weaker corroboration, not independent validation; the DIRECTION corroborates C4, the",
+            f"  MAGNITUDE does not cleanly estimate the death effect.",
         ]
     elif not sig:
         summary_lines += [
@@ -364,9 +412,11 @@ def run(con: duckdb.DuckDBPyConnection) -> None:
         "--- HONEST CAVEATS (TX-specific) ---",
         "  1. ACTIVE-ONLY LIST: Absence = death OR non-coverage OR name-mismatch OR timing.",
         "     This is fundamentally different from FL's explicit inactive status.",
-        "  2. FRANCHISE FILERS ONLY: Even among corporations, not all TX corps file franchise",
-        "     tax (e.g., small revenue exemptions, federal exemptions). Non-filers inflate",
-        "     the 'not in list' count for both PIF and CHGOFF equally, attenuating OR.",
+        "  2. FRANCHISE FILERS ONLY + SIZE CONFOUND: not all corps file franchise tax (~$2.47M",
+        "     no-tax-due threshold). This does NOT hit both groups equally — CHGOFF firms are",
+        "     systematically smaller (see SIZE CONFOUND section), so they have a lower baseline",
+        "     filer rate EVEN WHEN ALIVE. The OR is thus an UPPER BOUND on the death signal, not",
+        "     a clean estimate (size-driven non-filing inflates it).",
         "  3. NAME-ONLY MATCH: False positives (same name, different entity) and false",
         "     negatives (legal vs. trade name). No zip-based T2 available in TX data.",
         "  4. CURRENT STATUS: The franchise list is as of the data pull. PIF businesses",

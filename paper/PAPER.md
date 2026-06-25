@@ -109,6 +109,13 @@ The wedge's load-bearing assumption (charge-off ≈ business failure) is tested 
   universe. So the proxy genuinely "sees" business failure, but as a modest non-crisis co-movement plus
   a shared (outsized) downturn spike — not strong proportional tracking. Ceiling: BDS = all firms vs
   SBA's selected subset; failure→charge-off lag; ecological (state-year) inference.
+- **Second-state replication (Texas):** matching TX corporation borrowers to the TX active-franchise
+  list, PIF borrowers are active filers at 12.2% vs charged-off at 3.3% (OR 4.05, p≈2.6e-58) — the
+  charge-off↔inactivity proxy generalizes in **direction** to a second state with a different registry.
+  But TX is active-only, so the magnitude is an **upper bound**: "absent" conflates death with
+  size-driven non-filing (charged-off corps are smaller — median loan $150K vs $200K — and TX exempts
+  small corps) and name-mismatch. Weaker corroboration than FL's full-status match, not independent
+  validation; the FL OR (8.15) isn't directly comparable in level (different estimand).
 
 ## 7. Causal cuts and the macro-vs-underwriting decomposition
 - **RDD at the $150K guarantee threshold — NULL (and invalid):** 9.7× round-number heaping (McCrary
@@ -172,8 +179,8 @@ headline associations are only moderately robust to unobserved confounding (a ~1
 overturns them; Oster's δ < 1 at Rmax = 1.0). The honest reading is that this SBA universe supports rich
 description and bounded association but not clean causal identification — the data's structure, not the
 method, is binding. Methodologically, the program is fully reproducible and every substantive result
-passed an adversarial reviewer+critic crosscheck — which caught and corrected a real overclaim in **24 of
-25 cases**, a rate that is itself a caution about how readily observational results in this domain are
+passed an adversarial reviewer+critic crosscheck — which caught and corrected a real overclaim in **25 of
+26 cases**, a rate that is itself a caution about how readily observational results in this domain are
 overstated.
 
 ## 10. References

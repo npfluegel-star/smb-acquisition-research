@@ -1057,3 +1057,33 @@ employment). **Net: this is a FOURTH independent clean-identification attempt (a
 ARRA-2009 DiD, and Double-ML) that fails to pin the local-shock→charge-off effect — a strong instrument
 still leaves the effect unidentified. The data support association and bounded decomposition, not clean
 causal identification.**
+
+---
+
+## 2026-06-25 — Multi-state C4 (Texas): charge-off DIRECTIONALLY corroborates entity-inactivity in a second state — but the active-only instrument makes the magnitude an UPPER BOUND (size-confounded)
+
+**Claim.** Replicating the Florida C4 proxy test in Texas: among TX SBA 7(a) CORPORATION borrowers
+(FY2010+, resolved), matched by normalized name to the TX "Active Franchise Tax Permit Holders" list,
+PIF borrowers appear as active franchise filers at **12.2%** vs charged-off borrowers at **3.3%** —
+odds ratio **4.05**, Fisher p=**2.55e-58**. The DIRECTION corroborates C4 (charge-off ↔ business gone)
+in a second state with a different registry. **But the magnitude is an UPPER BOUND, not a clean
+estimate:** the active-only list means "absent" conflates (1) true business death, (2) **size-driven
+non-filing** — TX franchise tax exempts small corps (~$2.47M-revenue no-tax-due threshold), and
+charged-off firms are systematically smaller (median gross approval $150K vs $200K; mean $308K vs
+$533K), so they file *less even when alive* — and (3) name-match false negatives. Only ~11% of the
+cohort matches the active list at all.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA + TX Comptroller franchise list) + `[INFERRED]`.
+
+**Source / method.** `analysis/entity-resolution-tx/fit_tx_c4.py` (duckdb name-match; Fisher exact;
+size-confound comparison). Built via `/cub-do` job `entity-tx-001`; merged past cub's integrity gate
+with human review (it touches verify_determinism.sh).
+
+**Strongest objection (crosscheck-driven).** The OR conflates death with a firm-SIZE confound (the
+prior write-up wrongly assumed non-filing hit both groups equally; it does not — CHGOFF corps are
+smaller, hence lower baseline filer rates). So 4.05 over-states the death-attributable effect; only the
+DIRECTION + significance are robust (the critic concedes a moderate size gap cannot flip OR below 1).
+The FL OR (8.15) is NOT directly comparable in level — FL measures P(inactive|·) on explicit A/I
+status, TX measures P(in-active-list|·) on an active-only list. Net: TX is **weaker corroboration, not
+independent validation** — the charge-off↔inactivity proxy generalizes in DIRECTION to a second state,
+but TX's active-only registry cannot clean-estimate the effect the way FL's full-status Sunbiz did.

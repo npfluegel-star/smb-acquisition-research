@@ -1,5 +1,5 @@
 row_type,status,chgoff,pif,n_total_loans,n_dedup_pairs,n_in_active_list,n_not_in_list,active_rate,or_pif_vs_chgoff,fisher_p,match_rate,note
-status,CHGOFF,1,0,3076,2819,94,2725,0.0333,4.0483,0.0,0.1132,
-status,PIF,0,1,28004,24246,2971,21275,0.1225,4.0483,0.0,0.1132,
-summary_or,BOTH,,,31080,27065,3065,24000,0.1132,4.0483,0.0,0.1132,TX name-only; OR = P(active|PIF)/P(active|CHGOFF) odds ratio
+status,CHGOFF,1,0,3076,2819,94,2725,0.0333,4.0483,2.551e-58,0.1132,
+status,PIF,0,1,28004,24246,2971,21275,0.1225,4.0483,2.551e-58,0.1132,
+summary_or,BOTH,,,31080,27065,3065,24000,0.1132,4.0483,2.551e-58,0.1132,TX name-only; OR = P(active|PIF)/P(active|CHGOFF) odds ratio
 fl_comparison,FL_REF,,,,17458,,,,8.15,~0,0.798,FL Sunbiz T1 reference (A/I status; explicit inactive; stronger instrument)

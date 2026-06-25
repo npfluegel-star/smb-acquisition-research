@@ -87,6 +87,13 @@ rose only about a sixth — these government-backed borrowers are far more sensi
 the average business. So the loan record tracks real failure both up close (Florida) and at the market
 level, but the market-level link is honest and moderate, not a perfect mirror.
 
+We also checked a second state. In Texas, charged-off companies are about four times less likely than
+paid-off ones to still show up as active state-tax filers — the same direction as Florida, so the
+"loan tells the truth" finding isn't a Florida quirk. But Texas only publishes *active* businesses (not
+a clean dead/alive flag like Florida), and failed firms tend to be smaller and less likely to be on the
+tax rolls even while alive — so that 4× is an upper bound on the real signal, weaker corroboration
+rather than a clean replication.
+
 ## Ch.8 — Reading a deal
 Turning the base rates into a checklist. **Weight macro timing and the local economy heavily** — you
 are most exposed where and when house prices and employment can fall hard (a downturn roughly doubles
@@ -109,8 +116,8 @@ covariate hazards, fixed-effects LPMs (lender-clustered), the ARRA-2009 differen
 Double-ML causal attempts, the macro panel (FHFA HPI + FRED), the Florida entity match, the Census BDS
 market benchmark, Oster / Cinelli–Hazlett sensitivity bounds, a multilevel lender frailty decomposition,
 and a Census-CBP shift-share (Bartik) IV — all deterministic and re-runnable
-(verify_determinism.sh). Every figure has a tiered FINDINGS entry with its strongest objection; **24 of
-25 substantive results had an overclaim caught and corrected by an adversarial crosscheck** — a rate
+(verify_determinism.sh). Every figure has a tiered FINDINGS entry with its strongest objection; **25 of
+26 substantive results had an overclaim caught and corrected by an adversarial crosscheck** — a rate
 that is itself a caution about how easily observational results in this domain are overstated. See
 docs/METHODS.md.
 The lender-skill question got a multilevel frailty model (roughly half-to-two-thirds of the cross-lender

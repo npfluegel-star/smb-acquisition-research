@@ -24,7 +24,7 @@ NOTE — WHY TX IS WEAKER THAN FL:
   PIF   in active list: 2,971 / 24,246 = 12.2%
   CHGOFF in active list: 94 / 2,819 = 3.3%
   Odds ratio (PIF in active vs CHGOFF in active): 4.05
-  Fisher exact p: 0.00e+00
+  Fisher exact p: 2.55e-58
   Significant at 0.05: YES
   Overall coverage rate (any in active list): 11.3%
 
@@ -32,6 +32,22 @@ NOTE — WHY TX IS WEAKER THAN FL:
   FL Sunbiz T1 OR: 8.15  (explicit A/I status; stronger instrument)
   TX active-only OR: 4.05  (absence = death OR non-coverage OR name-mismatch)
   TX OR is LOWER than FL — consistent with attenuation from active-only limitation.
+  CAUTION: FL 'matched' counts entities found in Sunbiz (active OR inactive); TX 'matched'
+  counts entities found in the ACTIVE-ONLY list — structurally different denominators, so the
+  two ORs are not directly comparable in level (FL measures P(inactive|...), TX measures
+  P(in-active-list|...)). Read the TX OR for DIRECTION + significance, not magnitude vs FL.
+
+--- SIZE CONFOUND (the OR is an UPPER BOUND on the death signal) ---
+  TX franchise tax has a no-tax-due threshold (~$2.47M revenue); smaller corps are less
+  likely to be active franchise filers EVEN WHEN ALIVE. CHGOFF firms are systematically
+  SMALLER (loan amount, a rough revenue proxy):
+    median gross approval — CHGOFF $150,000 vs PIF $200,000 (ratio 0.75)
+    mean  gross approval — CHGOFF $308,354 vs PIF $533,196
+  So the 12.2% vs 3.3% active-list gap conflates (1) business death,
+  (2) size-driven non-filing (smaller CHGOFF corps below the filing threshold even alive),
+  and (3) name-match false negatives. OR 4.05 is therefore an UPPER BOUND on the
+  death-attributable signal — the direction is robust (p=2.6e-58; a moderate size gap
+  cannot flip OR below 1), but its magnitude overstates the clean death effect.
 
 --- EXCLUSION NOTE ---
   Borrower types EXCLUDED from TX analysis:
@@ -47,19 +63,23 @@ NOTE — WHY TX IS WEAKER THAN FL:
 
   RESULT: PIF borrowers are significantly MORE likely to appear in the TX active
   franchise holder list than CHGOFF borrowers (12.2% vs 3.3%;
-  OR = 4.05, p = 0.00e+00). This is directionally consistent with the FL
+  OR = 4.05, p = 2.55e-58). This is directionally consistent with the FL
   result (OR = 8.15) and corroborates C4 in a second state.
 
-  HONEST CEILING: The OR is expected to be attenuated relative to FL because
-  TX absence conflates business death with non-coverage and name-mismatch.
-  This is weaker corroboration, not independent validation.
+  HONEST CEILING: OR 4.05 is an UPPER BOUND on the death signal — CHGOFF corps are
+  systematically smaller (median $150,000 vs $200,000) so part of the gap is
+  size-driven non-filing, not death; absence also conflates non-coverage + name-mismatch.
+  Weaker corroboration, not independent validation; the DIRECTION corroborates C4, the
+  MAGNITUDE does not cleanly estimate the death effect.
 
 --- HONEST CAVEATS (TX-specific) ---
   1. ACTIVE-ONLY LIST: Absence = death OR non-coverage OR name-mismatch OR timing.
      This is fundamentally different from FL's explicit inactive status.
-  2. FRANCHISE FILERS ONLY: Even among corporations, not all TX corps file franchise
-     tax (e.g., small revenue exemptions, federal exemptions). Non-filers inflate
-     the 'not in list' count for both PIF and CHGOFF equally, attenuating OR.
+  2. FRANCHISE FILERS ONLY + SIZE CONFOUND: not all corps file franchise tax (~$2.47M
+     no-tax-due threshold). This does NOT hit both groups equally — CHGOFF firms are
+     systematically smaller (see SIZE CONFOUND section), so they have a lower baseline
+     filer rate EVEN WHEN ALIVE. The OR is thus an UPPER BOUND on the death signal, not
+     a clean estimate (size-driven non-filing inflates it).
   3. NAME-ONLY MATCH: False positives (same name, different entity) and false
      negatives (legal vs. trade name). No zip-based T2 available in TX data.
   4. CURRENT STATUS: The franchise list is as of the data pull. PIF businesses

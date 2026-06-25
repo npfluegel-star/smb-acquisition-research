@@ -1,0 +1,22 @@
+goal: >
+  Build analysis/entity-resolution-tx/ — a multi-state external-validity check of the charge-off↔entity
+  proxy (C4) using Texas, replicating analysis/entity-resolution-fl at scale on a WEAKER instrument.
+  Match TX SBA 7(a) CORPORATION borrowers to the Texas "Active Franchise Tax Permit Holders" list; test
+  whether CHGOFF borrowers are LESS likely than PIF borrowers to still appear as an ACTIVE franchise
+  permit holder. Honest framing: TX is active-ONLY (absence conflates death, non-coverage, and
+  name-mismatch), so this is weaker corroboration than FL's full A/I status — report it as such.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/entity-resolution-tx/tx_c4_validation.csv && head -1 analysis/entity-resolution-tx/tx_c4_validation.csv | grep -qiE 'status|chgoff|pif|active|odds|or'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/entity-resolution-tx/fit_tx_c4.py: TX cohort = projectstate='TX' (or borrstate='TX'), businesstype='CORPORATION' (the franchise-filer-matchable universe; sole-props/individuals are NOT franchise filers so are EXCLUDED — document this), resolved (status_norm in PIF/CHGOFF), CAST(approvalfy AS INTEGER) >= 2010 (recent enough that current registry status is informative). Reuse the name-normalization + the 2x2 OR/Fisher pattern from analysis/entity-resolution-fl/fit_fl_c4.py."
+  - "Load data/raw/registries/tx_active_franchise.csv via duckdb read_csv with null_padding=true AND ignore_errors=true (the file has some malformed rows ~line 639232). Normalize 'Taxpayer Name' -> norm_name (upper, alnum-only, ws-collapsed — SAME normalization as the SBA side). The presence of a borrower's norm_name in this list = in_active_list=1 (an ACTIVE franchise permit holder)."
+  - "Compute the 2x2: among the resolved TX corporation cohort, P(in_active_list | PIF) vs P(in_active_list | CHGOFF), the odds ratio (Haldane-Anscombe if any zero cell), Fisher exact p, and the match/coverage rates per status. Hypothesis: PIF borrowers are MORE likely to still be in the active list than CHGOFF borrowers (charge-off -> business dead -> franchise permit lapsed)."
+  - "tx_c4_validation.csv — the 2x2 table + OR + Fisher p + N + per-status in_active_list rates + match rate. Header contains status/chgoff/pif/active/or. Also a companion row or file comparing to the FL result (FL OR ~8.15 from analysis/entity-resolution-fl) so the weaker-instrument contrast is explicit."
+  - "model_summary.txt — does charge-off predict ABSENCE from the TX active-franchise list? the OR + Fisher p; the per-status rates; how it compares to the FL replication; and the HONEST verdict (directional corroboration vs clean validation)."
+  - "README.md (hypothesis + disconfirming up front: TX CHGOFF borrowers are significantly less likely to appear as active franchise permit holders than PIF borrowers, same direction as FL but attenuated by the active-only instrument; DISCONFIRM = no gap / reversed [the proxy does not generalize to TX, or the active-only list is too noisy]) and summary.md (the 2x2 + FL comparison; HONEST CEILING: active-ONLY list so 'not in list' conflates true death with non-coverage [never a franchise filer], name-mismatch, and timing; franchise filers only [corps/LLCs, restricted here]; name-only match [no zip in the active file beyond city/zip — use zip if helpful but document]; current status not as-of-resolution; this is WEAKER than FL's explicit A/I status)."
+  - "fit_tx_c4.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); the TX csv is gitignored under data/raw/registries/ (already on disk). Absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY with tiebreakers; reproduce byte-for-byte; load the CSV with ignore_errors+null_padding so it is stable). duckdb + scipy.stats for Fisher."
+  - "Module docstring with hypothesis + disconfirming. Be honest that TX is a WEAKER instrument than FL. Do NOT modify other analysis folders/outputs; only add analysis/entity-resolution-tx/* and the one SCRIPTS line."
+max_iterations: 6
