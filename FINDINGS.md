@@ -957,3 +957,30 @@ RV assumes linear confounding; with N in the millions the RV is mechanically sma
 of residual variance), so "1–2%" must be read as proportion-of-variance, not implausibly tiny — but
 1–2% of residual confounding is entirely plausible, which is exactly why these observational results
 are a measured ceiling, not proof. The bounds quantify, but do not eliminate, confounding.
+
+---
+
+## 2026-06-24 — Market-level validation (Census BDS): SBA charge-off tracks real local business-death rates (within-state panel +0.53, GFC-aligned)
+
+**Claim.** Aggregating SBA 7(a) charge-off to state × year and matching to Census Business Dynamics
+Statistics (BDS), the charge-off proxy co-moves with REAL local business failure. Within-state
+(state + year FE, clustered SE) a higher local firm-death rate raises SBA charge-off (**panel coef
++0.534, p<0.001**); the pooled correlation is **+0.25** (moderate, diluted by thin early-cohort years
+2000–03 where few loans are yet at risk); and the GFC alignment is clear — SBA charge-off runs
+**×3.06** in 2008–10 vs non-crisis, while BDS firm-death runs **×1.17**, i.e. SBA's selected,
+higher-risk borrowers are *more* cyclically sensitive than the business universe. This is the
+aggregate, market-level complement to the Florida micro entity-match (§6 / C4).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA + Census BDS) + `[INFERRED]`.
+
+**Source / method.** `analysis/bds-benchmark/{fetch_bds,fit_bds_benchmark}.py` (Census BDS API,
+cache-first so the determinism guard runs offline; charge-off-calendar-year timing). Built via
+`/cub-do` job `bds-benchmark-001`.
+
+**Strongest objection.** BDS covers ALL establishments while SBA borrowers are a selected, guaranteed,
+higher-risk subset; there is a timing lag between business failure and the lender's charge-off; the
+analysis is ecological (state-year aggregates), which can inflate apparent co-movement; and the pooled
+r is only moderate. The within-state panel coefficient is the stronger identification, but with year
+FE the GFC still supplies much of the identifying variation. Verdict: a moderate but real market-level
+external validation of the charge-off proxy — it "sees" genuine business failure, not just SBA
+administrative dynamics.
