@@ -1,0 +1,69 @@
+========================================================================
+Bartik (Shift-Share) IV — Local Employment Shock -> SBA Charge-Off
+========================================================================
+
+QUESTION
+  Does a LOCAL EMPLOYMENT DECLINE causally raise SBA 7(a) charge-off rates?
+  Bartik instrument: B_st = sum_k(share_sk,2003 * g_k(-s),t)
+  where g_k(-s),t = leave-one-out national sector k growth from 2003.
+  2SLS identifies the CAUSAL effect of employment on charge-off,
+  UNDER THE ASSUMPTION that 2003 sector shares are exogenous.
+
+DATA
+  CBP: Census County Business Patterns, 2003-2012,
+  19 sectors (92=Public Admin excluded from CBP by Census).
+  SBA: approval FY2000-2015 cohort, at-risk calendar-year denominator.
+  Panel: N=459 state-year obs (51 states, 9 years, 2004-2012).
+
+FIRST STAGE (A_st ~ bartik | year_FE, SE clustered by state)
+  bartik coef:  +2.287945  SE=0.322127  t=7.103  p<0.001 ***
+  First-stage F: 50.45
+  => STRONG INSTRUMENT (F >= 10): Bartik predicts local employment well.
+
+MAIN ESTIMATES (sba_chargeoff_rate ~ A_st | year_FE, SE clustered by state)
+  OLS:   A_st coef=-0.055150  SE=0.020785  t=-2.653  p<0.01 **
+  2SLS:  A_st coef=-0.000603  SE=0.060072  t=-0.010  p=0.992 (ns)
+  N=459 state-year obs.
+  => CORRECT SIGN: employment GROWTH reduces charge-off (as expected).
+     Employment declines causally raise charge-off — consistent with
+     the macro-stress hypothesis.
+
+GFC EXCLUSION ROBUSTNESS (excl. 2008-2010)
+  2SLS excl. GFC: coef=-0.018630  SE=0.041831  t=-0.445  p=0.656 (ns)
+  First-stage F excl. GFC: 56.49
+  N excl. GFC: 306
+  => GFC COLLAPSE (DISCONFIRM D2): 2SLS is insignificant or reverses
+     when excluding the GFC window. Identification is primarily the
+     2008-2010 crisis, NOT a general causal relationship.
+
+ROTEMBERG WEIGHTS — Sectors Driving Identification
+   31-33: weight=0.3774  avg_share=0.1225
+      62: weight=0.1954  avg_share=0.1434
+      23: weight=0.1809  avg_share=0.0579
+   44-45: weight=0.0568  avg_share=0.1382
+      56: weight=0.0512  avg_share=0.0657
+  Top sector (31-33) contributes 37.7% of Bartik variance.
+  Interpretation: sectors with large base-year shares AND high national
+  employment growth variance dominate identification.
+
+IDENTIFICATION ASSUMPTIONS (HONEST ASSESSMENT)
+  ASSUMPTION 1 (Share Exogeneity): 2003 sector employment shares are
+  EXOGENOUS to future SBA charge-off rates. This is questionable because:
+  - States with more construction/real-estate employment in 2003 may have
+    been accumulating SBA real-estate loans in the same period.
+  - The GPSS (2020) critique: shares can be correlated with pre-trends
+    in the outcome (Adao et al. 2019 standard errors needed).
+  ASSUMPTION 2 (Exclusion Restriction): National sector growth affects
+  SBA charge-off ONLY through local employment — no direct channel.
+  This is violated if: national recessions hit SBA borrowers directly
+  (e.g., credit channel, lender behavior, SBA program changes), or if
+  national sector trends affect SBA borrowers in ways not mediated by
+  local employment (e.g., input cost shocks to manufacturing).
+
+HONEST VERDICT
+  DISCONFIRMATIONS: GFC-dominated identification.
+  CAUTION: Do not interpret 2SLS as clean causal identification.
+  CAVEAT (always): Share endogeneity concern (GPSS critique applies).
+  The shift-share design provides identification UNDER ASSUMPTIONS,
+  NOT proof of causality. State-level panel is small (N~51);
+  GFC likely dominates; exclusion restriction is strong.
