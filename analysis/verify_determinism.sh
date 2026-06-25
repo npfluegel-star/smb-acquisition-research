@@ -43,6 +43,7 @@ SCRIPTS=(
   "analysis/frailty-hazard/fit_frailty.py"
   "analysis/bartik-iv/fetch_cbp.py"
   "analysis/bartik-iv/fit_bartik.py"
+  "analysis/entity-resolution-tx/fit_tx_c4.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }

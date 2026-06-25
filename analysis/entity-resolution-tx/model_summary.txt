@@ -1,0 +1,70 @@
+=== TX C4 External-Validity Check: SBA 7(a) Charge-Off -> Absence from Active Franchise List ===
+
+Hypothesis (C4-TX): Among TX SBA 7(a) CORPORATION borrowers, CHGOFF loans are
+significantly LESS likely to appear in the TX Active Franchise Permit Holder list
+than PIF loans (charge-off -> business death -> franchise permit lapsed).
+
+Disconfirming: No significant gap (OR ≈ 1, p > 0.05).
+
+NOTE — WHY TX IS WEAKER THAN FL:
+  The TX list is ACTIVE-ONLY. Absence conflates:
+    (1) True business death / permit lapse
+    (2) Non-coverage (never a franchise filer)
+    (3) Name-mismatch between SBA record and TX registry
+  FL's Sunbiz has BOTH active AND inactive entities -> explicit A/I status.
+  TX absence is therefore a noisier, attenuated signal.
+
+--- COHORT ---
+  TX 7(a) CORPORATION resolved loans (approvalfy >= 2010):
+    CHGOFF: 3,076 loans -> 2,819 unique (norm_name, status) pairs
+    PIF:    28,004 loans -> 24,246 unique (norm_name, status) pairs
+  Excluded: INDIVIDUAL + PARTNERSHIP borrowers (not franchise filers -> see note below)
+
+--- 2x2 (name-only match to active list) ---
+  PIF   in active list: 2,971 / 24,246 = 12.2%
+  CHGOFF in active list: 94 / 2,819 = 3.3%
+  Odds ratio (PIF in active vs CHGOFF in active): 4.05
+  Fisher exact p: 0.00e+00
+  Significant at 0.05: YES
+  Overall coverage rate (any in active list): 11.3%
+
+--- COMPARISON TO FL ---
+  FL Sunbiz T1 OR: 8.15  (explicit A/I status; stronger instrument)
+  TX active-only OR: 4.05  (absence = death OR non-coverage OR name-mismatch)
+  TX OR is LOWER than FL — consistent with attenuation from active-only limitation.
+
+--- EXCLUSION NOTE ---
+  Borrower types EXCLUDED from TX analysis:
+    - INDIVIDUAL / sole proprietors: not required to file franchise tax in TX.
+    - PARTNERSHIP: generally exempt from TX franchise tax.
+  Including them would artificially inflate the 'not in list' rate for reasons
+  unrelated to business failure, conflating non-coverage with inactivity.
+  FL analysis matched all borrowers to Sunbiz (which covers corps and LLCs),
+  also effectively excluding sole props by coverage, not by pre-filter.
+
+--- C4 TX VERDICT ---
+  DIRECTIONAL CORROBORATION (weaker than FL)
+
+  RESULT: PIF borrowers are significantly MORE likely to appear in the TX active
+  franchise holder list than CHGOFF borrowers (12.2% vs 3.3%;
+  OR = 4.05, p = 0.00e+00). This is directionally consistent with the FL
+  result (OR = 8.15) and corroborates C4 in a second state.
+
+  HONEST CEILING: The OR is expected to be attenuated relative to FL because
+  TX absence conflates business death with non-coverage and name-mismatch.
+  This is weaker corroboration, not independent validation.
+
+--- HONEST CAVEATS (TX-specific) ---
+  1. ACTIVE-ONLY LIST: Absence = death OR non-coverage OR name-mismatch OR timing.
+     This is fundamentally different from FL's explicit inactive status.
+  2. FRANCHISE FILERS ONLY: Even among corporations, not all TX corps file franchise
+     tax (e.g., small revenue exemptions, federal exemptions). Non-filers inflate
+     the 'not in list' count for both PIF and CHGOFF equally, attenuating OR.
+  3. NAME-ONLY MATCH: False positives (same name, different entity) and false
+     negatives (legal vs. trade name). No zip-based T2 available in TX data.
+  4. CURRENT STATUS: The franchise list is as of the data pull. PIF businesses
+     may have since lapsed; CHGOFF businesses may have been revived.
+  5. SCOPE: TX + recent (>=2010) + CORPORATION only. Does not generalize to
+     other states, older vintages, or non-corporate borrowers.
+  6. NOT INDEPENDENT: TX and FL share some systematic biases (SBA data, name
+     normalization). A true out-of-sample test would require different data sources.
