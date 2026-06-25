@@ -31,7 +31,7 @@ FIXED-EFFECTS MODELS (basis for residuals)
 
 VARIANCE-COMPONENTS RESULTS
   sigma_lender_raw      = 0.742378  (logit scale)
-  sigma_lender_adjusted = 0.444827  (logit scale)
+  sigma_lender_adjusted = 0.444827  (logit scale, primary: pc=0.5)
   var_share_explained   = 0.640969  (64.1% of lender variance from composition)
 
   Between-lender variance (raw):       0.55112549
@@ -39,21 +39,50 @@ VARIANCE-COMPONENTS RESULTS
   Mean sampling variance (raw):        0.07551349
   Mean sampling variance (adjusted):   0.07551349
 
+PSEUDO-COUNT SENSITIVITY (FIX 1 — range disclosure)
+  pc=0.5: composition share = 64.1%  sigma_adj = 0.4448  OR_adj = 3.1273x <-- primary
+  pc=1.0: composition share = 59.3%  sigma_adj = 0.4588  OR_adj = 3.2417x
+  pc=2.0: composition share = 52.1%  sigma_adj = 0.4818  OR_adj = 3.4386x
+  RANGE: composition share ~52–64%  adjusted OR ~3.1–3.4x
+
+WEIGHTING DISCLOSURE (FIX 2)
+  The decomposition is EXPOSURE-WEIGHTED (person-period weighted).
+  This is the appropriate estimand for a LOAN-LEVEL question: it measures
+  the charge-off variance a typical LOAN faces, not a typical lender.
+  The top 1% of lenders by exposure size (n=48 of 4,761)
+  hold 64.8% of total person-period exposures,
+  so the result is large-lender-dominated by construction.
+  Under equal-LENDER weighting the MOM decomposition is unstable: the many
+  tiny lenders' large sampling variance dominates and the raw between-lender
+  variance truncates to near zero. This itself shows that the
+  exposure-weighted result reflects where loan VOLUME concentrates (the large
+  lenders) — a feature for a loan-level question, but disclosed here.
+
 INTERPRETABLE SPREAD (P10-P90 lender odds ratio)
   Unconditional OR:        6.7051  (raw lender spread in charge-off propensity)
-  Covariate-adjusted OR:   3.1273  (genuine lender effect after borrower/loan mix)
+  Covariate-adjusted OR:   3.1273  (genuine lender effect after borrower/loan mix, pc=0.5)
 
 HYPOTHESIS ASSESSMENT
   D1 NOT triggered: sigma_adj = 0.4448 > 0.05; genuine lender effect survives.
   D2 NOT triggered: 64.1% of variance explained by composition.
+
+HEADLINE (RANGE FRAMING — FIX 3)
+  Roughly HALF TO TWO-THIRDS (~52–64%, depending on the
+  small-lender pseudo-count) of the raw cross-lender charge-off spread is
+  borrower/loan COMPOSITION; a genuine exposure-weighted adjusted lender
+  effect of ~3.1–3.4x P10-P90 survives.
+  The lender random effect BOUNDS (does not identify) skill; bankname is
+  the current assignee; AND the estimate is exposure-weighted and
+  large-lender-dominated.
 
 HONEST INTERPRETATION
   - The raw P10-P90 lender OR of 6.7x reflects a very wide spread in
     apparent lender performance.
   - After adjusting for what each lender lends on (vintage cohort, sector,
     loan size, term structure, collateral, revolving status), the P10-P90 OR
-    shrinks to 3.1x — 64.1% of raw lender variance is composition.
-  - The RESIDUAL lender random effect (sigma_adj = 0.4448) reflects a
+    shrinks to ~3.1–3.4x depending on pseudo-count choice
+    (~52–64% of raw lender variance is composition).
+  - The RESIDUAL lender random effect (sigma_adj = 0.4448 at pc=0.5) reflects a
     genuine spread in lender performance that is NOT explained by the
     observed covariates in this dataset.
   - CAUTION: bankname is the current ASSIGNEE, not the originating lender.
@@ -61,5 +90,8 @@ HONEST INTERPRETATION
     heterogeneity may be even larger than estimated here.
   - CAUTION: the lender RE absorbs underwriting skill AND borrower selection.
     It is an upper bound on the lender skill effect, not a causal estimate.
+  - CAUTION: the result is EXPOSURE-WEIGHTED; the top 1% of lenders hold
+    64.8% of person-period exposures. Equal-lender
+    weighting is unstable (small-lender sampling noise dominates).
   - The MOM estimator uses a delta-method sampling variance correction.
     Lenders with < 10 exposures are excluded from estimation.

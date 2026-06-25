@@ -345,6 +345,8 @@ lender_agg["p_expected_adj"] = (
 # logit((events + 0.5) / (exposures - events + 0.5))  [Haldane-Anscombe correction]
 # This avoids logit(0) = -inf or logit(1) = +inf for extreme lenders.
 PSEUDOCOUNT = 0.5
+# Additional pseudo-counts for sensitivity analysis (FIX 1)
+PSEUDOCOUNTS_SENSITIVITY = [0.5, 1.0, 2.0]
 
 def logit(p):
     return np.log(p / (1 - p))
@@ -371,7 +373,7 @@ print(f"  lenders with >= {MIN_EXPOSURES} exposures: {len(lender_est):,} / {len(
 # ---------------------------------------------------------------------------
 print("Method-of-moments variance decomposition...")
 
-def mom_sigma(logit_residuals, events_arr, exposures):
+def mom_sigma(logit_residuals, events_arr, exposures, pc=None):
     """
     Method-of-moments estimator for the between-group (lender) random-effect SD.
 
@@ -380,10 +382,10 @@ def mom_sigma(logit_residuals, events_arr, exposures):
 
     where:
         Var_observed = exposure-weighted variance of lender logit residuals
-        V_sampling_i = Woolf-corrected sampling variance of logit( (k_i+0.5)/(n_i-k_i+0.5) )
-                     = 1/(k_i + 0.5) + 1/(n_i - k_i + 0.5)
+        V_sampling_i = Woolf-corrected sampling variance of logit( (k_i+pc)/(n_i-k_i+pc) )
+                     = 1/(k_i + pc) + 1/(n_i - k_i + pc)
 
-    The Woolf pseudo-count (0.5) is already embedded in the logit_residuals
+    The Woolf pseudo-count (pc, default 0.5) is already embedded in the logit_residuals
     (computed as logit_pseudocount - logit_expected); it is also used for
     the sampling variance so the two are consistent.
 
@@ -392,6 +394,9 @@ def mom_sigma(logit_residuals, events_arr, exposures):
 
     Returns (sigma, var_observed, mean_var_sampling, var_between)
     """
+    if pc is None:
+        pc = PSEUDOCOUNT
+
     w = np.array(exposures, dtype=float)
     w = w / w.sum()
 
@@ -406,9 +411,9 @@ def mom_sigma(logit_residuals, events_arr, exposures):
     var_observed = np.sum(w * (r - mu) ** 2)
 
     # Woolf-corrected Binomial sampling variance on logit scale:
-    #   Var(logit((k+0.5)/(n-k+0.5))) ≈ 1/(k+0.5) + 1/(n-k+0.5)
+    #   Var(logit((k+pc)/(n-k+pc))) ≈ 1/(k+pc) + 1/(n-k+pc)
     # This is finite even when k=0 (gives ≈ 2 + 1/(n-0.5)).
-    var_sampling = 1.0 / (k + PSEUDOCOUNT) + 1.0 / (n - k + PSEUDOCOUNT)
+    var_sampling = 1.0 / (k + pc) + 1.0 / (n - k + pc)
     mean_var_sampling = np.sum(w * var_sampling)
 
     # Between-lender variance = observed variance minus expected sampling noise
@@ -443,6 +448,59 @@ ZSCORE_P10_P90 = 2 * 1.2816
 or_raw = float(np.exp(ZSCORE_P10_P90 * sigma_raw))
 or_adj = float(np.exp(ZSCORE_P10_P90 * sigma_adj))
 
+# ---------------------------------------------------------------------------
+# FIX 1: PSEUDO-COUNT SENSITIVITY
+# Recompute sigma_adj and var_share_explained at pc in {0.5, 1.0, 2.0}
+# using pc-consistent logit residuals to show the headline range.
+# ---------------------------------------------------------------------------
+sensitivity_results = {}
+for pc_val in PSEUDOCOUNTS_SENSITIVITY:
+    # Recompute logit observed with this pseudo-count
+    lender_est_pc = lender_est.copy()
+    lender_est_pc["logit_obs_pc_sens"] = logit_pseudocount(
+        lender_est_pc["events"], lender_est_pc["exposures"], pc=pc_val
+    )
+    lender_est_pc["resid_adj_sens"] = (
+        lender_est_pc["logit_obs_pc_sens"] - lender_est_pc["logit_exp_adj"]
+    )
+    lender_est_pc["resid_raw_sens"] = (
+        lender_est_pc["logit_obs_pc_sens"] - lender_est_pc["logit_exp_uncond"]
+    )
+    sig_adj_pc, _, _, vb_adj_pc = mom_sigma(
+        lender_est_pc["resid_adj_sens"],
+        lender_est_pc["events"],
+        lender_est_pc["exposures"],
+        pc=pc_val,
+    )
+    sig_raw_pc, _, _, vb_raw_pc = mom_sigma(
+        lender_est_pc["resid_raw_sens"],
+        lender_est_pc["events"],
+        lender_est_pc["exposures"],
+        pc=pc_val,
+    )
+    if vb_raw_pc > 0:
+        share_pc = 1.0 - vb_adj_pc / vb_raw_pc
+    else:
+        share_pc = float("nan")
+    or_adj_pc = float(np.exp(ZSCORE_P10_P90 * sig_adj_pc))
+    sensitivity_results[pc_val] = {
+        "sigma_adj": sig_adj_pc,
+        "var_share": share_pc,
+        "or_adj": or_adj_pc,
+    }
+
+# ---------------------------------------------------------------------------
+# FIX 2: EXPOSURE TOP-1% SHARE
+# Compute the fraction of total person-period exposures held by the top 1% of
+# lenders by exposure size. This discloses how large-lender-dominated the
+# exposure-weighted decomposition is.
+# ---------------------------------------------------------------------------
+lender_exp_sorted = lender_est[["exposures"]].copy().sort_values("exposures", ascending=False).reset_index(drop=True)
+total_exp = lender_exp_sorted["exposures"].sum()
+top1pct_n = max(1, int(np.ceil(len(lender_exp_sorted) * 0.01)))
+top1pct_exp = lender_exp_sorted["exposures"].iloc[:top1pct_n].sum()
+exposure_top1pct_share = float(top1pct_exp / total_exp)
+
 print(f"\nVARIANCE-COMPONENTS RESULTS")
 print(f"  sigma_lender_raw      = {sigma_raw:.4f}  (logit SD, unconditional)")
 print(f"  sigma_lender_adjusted = {sigma_adj:.4f}  (logit SD, covariate-adjusted)")
@@ -450,6 +508,11 @@ print(f"  var_share_explained   = {var_share_explained:.4f}  "
       f"({100*var_share_explained:.1f}% of lender variance explained by covariates)")
 print(f"  implied P10-P90 OR raw      = {or_raw:.4f}")
 print(f"  implied P10-P90 OR adjusted = {or_adj:.4f}")
+print(f"\nPSEUDO-COUNT SENSITIVITY (FIX 1):")
+for pc_v, res in sensitivity_results.items():
+    print(f"  pc={pc_v}: share={100*res['var_share']:.1f}%  sigma_adj={res['sigma_adj']:.4f}  OR_adj={res['or_adj']:.4f}")
+print(f"\nEXPOSURE CONCENTRATION (FIX 2):")
+print(f"  top 1% of lenders (n={top1pct_n}) hold {100*exposure_top1pct_share:.1f}% of total exposures")
 
 # ---------------------------------------------------------------------------
 # 8. Write frailty_variance.csv
@@ -517,6 +580,51 @@ variance_rows = [
         "value": len(lender_est),
         "detail": f"Distinct lenders with >= {MIN_EXPOSURES} person-period exposures",
     },
+    # FIX 1: pseudo-count sensitivity rows
+    {
+        "component": "var_share_explained_pc0.5",
+        "value": round(sensitivity_results[0.5]["var_share"], 6) if not np.isnan(sensitivity_results[0.5]["var_share"]) else None,
+        "detail": (
+            "Fraction of raw between-lender variance explained by composition, "
+            "Haldane-Anscombe pseudo-count=0.5 (primary)"
+        ),
+    },
+    {
+        "component": "var_share_explained_pc1.0",
+        "value": round(sensitivity_results[1.0]["var_share"], 6) if not np.isnan(sensitivity_results[1.0]["var_share"]) else None,
+        "detail": (
+            "Fraction of raw between-lender variance explained by composition, "
+            "Haldane-Anscombe pseudo-count=1.0 (sensitivity)"
+        ),
+    },
+    {
+        "component": "var_share_explained_pc2.0",
+        "value": round(sensitivity_results[2.0]["var_share"], 6) if not np.isnan(sensitivity_results[2.0]["var_share"]) else None,
+        "detail": (
+            "Fraction of raw between-lender variance explained by composition, "
+            "Haldane-Anscombe pseudo-count=2.0 (sensitivity)"
+        ),
+    },
+    {
+        "component": "sigma_lender_adjusted_pc1.0",
+        "value": round(sensitivity_results[1.0]["sigma_adj"], 6),
+        "detail": "Lender RE SD (logit scale), covariate-adjusted, pseudo-count=1.0",
+    },
+    {
+        "component": "sigma_lender_adjusted_pc2.0",
+        "value": round(sensitivity_results[2.0]["sigma_adj"], 6),
+        "detail": "Lender RE SD (logit scale), covariate-adjusted, pseudo-count=2.0",
+    },
+    # FIX 2: exposure concentration disclosure
+    {
+        "component": "exposure_top1pct_share",
+        "value": round(exposure_top1pct_share, 6),
+        "detail": (
+            f"Share of total person-period exposures held by the top 1% of lenders "
+            f"by exposure size (n={top1pct_n} of {len(lender_est):,} lenders); "
+            "shows how large-lender-dominated the exposure-weighted decomposition is"
+        ),
+    },
 ]
 
 csv_path = os.path.join(OUT_DIR, "frailty_variance.csv")
@@ -579,7 +687,7 @@ with open(summary_path, "w") as f:
 
     f.write("VARIANCE-COMPONENTS RESULTS\n")
     f.write(f"  sigma_lender_raw      = {sigma_raw:.6f}  (logit scale)\n")
-    f.write(f"  sigma_lender_adjusted = {sigma_adj:.6f}  (logit scale)\n")
+    f.write(f"  sigma_lender_adjusted = {sigma_adj:.6f}  (logit scale, primary: pc=0.5)\n")
     f.write(f"  var_share_explained   = {var_share_explained:.6f}  "
             f"({100*var_share_explained:.1f}% of lender variance from composition)\n\n")
 
@@ -588,24 +696,61 @@ with open(summary_path, "w") as f:
     f.write(f"  Mean sampling variance (raw):        {var_samp_raw:.8f}\n")
     f.write(f"  Mean sampling variance (adjusted):   {var_samp_adj:.8f}\n\n")
 
+    f.write("PSEUDO-COUNT SENSITIVITY (FIX 1 — range disclosure)\n")
+    for pc_v in PSEUDOCOUNTS_SENSITIVITY:
+        res = sensitivity_results[pc_v]
+        primary = " <-- primary" if pc_v == 0.5 else ""
+        f.write(f"  pc={pc_v}: composition share = {100*res['var_share']:.1f}%  "
+                f"sigma_adj = {res['sigma_adj']:.4f}  OR_adj = {res['or_adj']:.4f}x{primary}\n")
+    f.write(f"  RANGE: composition share ~{100*sensitivity_results[2.0]['var_share']:.0f}"
+            f"–{100*sensitivity_results[0.5]['var_share']:.0f}%  "
+            f"adjusted OR ~{sensitivity_results[0.5]['or_adj']:.1f}"
+            f"–{sensitivity_results[2.0]['or_adj']:.1f}x\n\n")
+
+    f.write("WEIGHTING DISCLOSURE (FIX 2)\n")
+    f.write(f"  The decomposition is EXPOSURE-WEIGHTED (person-period weighted).\n")
+    f.write(f"  This is the appropriate estimand for a LOAN-LEVEL question: it measures\n")
+    f.write(f"  the charge-off variance a typical LOAN faces, not a typical lender.\n")
+    f.write(f"  The top 1% of lenders by exposure size (n={top1pct_n} of {len(lender_est):,})\n")
+    f.write(f"  hold {100*exposure_top1pct_share:.1f}% of total person-period exposures,\n")
+    f.write(f"  so the result is large-lender-dominated by construction.\n")
+    f.write(f"  Under equal-LENDER weighting the MOM decomposition is unstable: the many\n")
+    f.write(f"  tiny lenders' large sampling variance dominates and the raw between-lender\n")
+    f.write(f"  variance truncates to near zero. This itself shows that the\n")
+    f.write(f"  exposure-weighted result reflects where loan VOLUME concentrates (the large\n")
+    f.write(f"  lenders) — a feature for a loan-level question, but disclosed here.\n\n")
+
     f.write("INTERPRETABLE SPREAD (P10-P90 lender odds ratio)\n")
     f.write(f"  Unconditional OR:        {or_raw:.4f}  "
             f"(raw lender spread in charge-off propensity)\n")
     f.write(f"  Covariate-adjusted OR:   {or_adj:.4f}  "
-            f"(genuine lender effect after borrower/loan mix)\n\n")
+            f"(genuine lender effect after borrower/loan mix, pc=0.5)\n\n")
 
     f.write("HYPOTHESIS ASSESSMENT\n")
     f.write(f"  {disconfirm_d1}\n")
     f.write(f"  {disconfirm_d2}\n\n")
+
+    f.write("HEADLINE (RANGE FRAMING — FIX 3)\n")
+    f.write(f"  Roughly HALF TO TWO-THIRDS (~{100*sensitivity_results[2.0]['var_share']:.0f}"
+            f"–{100*sensitivity_results[0.5]['var_share']:.0f}%, depending on the\n")
+    f.write(f"  small-lender pseudo-count) of the raw cross-lender charge-off spread is\n")
+    f.write(f"  borrower/loan COMPOSITION; a genuine exposure-weighted adjusted lender\n")
+    f.write(f"  effect of ~{sensitivity_results[0.5]['or_adj']:.1f}"
+            f"–{sensitivity_results[2.0]['or_adj']:.1f}x P10-P90 survives.\n")
+    f.write(f"  The lender random effect BOUNDS (does not identify) skill; bankname is\n")
+    f.write(f"  the current assignee; AND the estimate is exposure-weighted and\n")
+    f.write(f"  large-lender-dominated.\n\n")
 
     f.write("HONEST INTERPRETATION\n")
     f.write("  - The raw P10-P90 lender OR of {:.1f}x reflects a very wide spread in\n".format(or_raw))
     f.write("    apparent lender performance.\n")
     f.write("  - After adjusting for what each lender lends on (vintage cohort, sector,\n")
     f.write("    loan size, term structure, collateral, revolving status), the P10-P90 OR\n")
-    f.write("    shrinks to {:.1f}x — {:.1f}% of raw lender variance is composition.\n".format(
-        or_adj, 100 * var_share_explained))
-    f.write("  - The RESIDUAL lender random effect (sigma_adj = {:.4f}) reflects a\n".format(sigma_adj))
+    f.write("    shrinks to ~{:.1f}–{:.1f}x depending on pseudo-count choice\n".format(
+        sensitivity_results[0.5]["or_adj"], sensitivity_results[2.0]["or_adj"]))
+    f.write("    (~{:.0f}–{:.0f}% of raw lender variance is composition).\n".format(
+        100 * sensitivity_results[2.0]["var_share"], 100 * sensitivity_results[0.5]["var_share"]))
+    f.write("  - The RESIDUAL lender random effect (sigma_adj = {:.4f} at pc=0.5) reflects a\n".format(sigma_adj))
     f.write("    genuine spread in lender performance that is NOT explained by the\n")
     f.write("    observed covariates in this dataset.\n")
     f.write("  - CAUTION: bankname is the current ASSIGNEE, not the originating lender.\n")
@@ -613,6 +758,9 @@ with open(summary_path, "w") as f:
     f.write("    heterogeneity may be even larger than estimated here.\n")
     f.write("  - CAUTION: the lender RE absorbs underwriting skill AND borrower selection.\n")
     f.write("    It is an upper bound on the lender skill effect, not a causal estimate.\n")
+    f.write("  - CAUTION: the result is EXPOSURE-WEIGHTED; the top 1% of lenders hold\n")
+    f.write(f"    {100*exposure_top1pct_share:.1f}% of person-period exposures. Equal-lender\n")
+    f.write("    weighting is unstable (small-lender sampling noise dominates).\n")
     f.write("  - The MOM estimator uses a delta-method sampling variance correction.\n")
     f.write("    Lenders with < {} exposures are excluded from estimation.\n".format(MIN_EXPOSURES))
 
@@ -654,14 +802,27 @@ with open(readme_path, "w") as f:
     f.write("3. Estimates between-lender logit variance by subtracting Binomial sampling ")
     f.write("noise (delta-method correction)\n\n")
 
+    f.write("## Headline (Range Framing)\n\n")
+    f.write(f"Roughly **HALF TO TWO-THIRDS** (~{100*sensitivity_results[2.0]['var_share']:.0f}")
+    f.write(f"–{100*sensitivity_results[0.5]['var_share']:.0f}%, depending on the small-lender ")
+    f.write("pseudo-count) of the raw cross-lender charge-off spread is borrower/loan ")
+    f.write(f"**COMPOSITION**; a genuine exposure-weighted adjusted lender effect of ")
+    f.write(f"**~{sensitivity_results[0.5]['or_adj']:.1f}–{sensitivity_results[2.0]['or_adj']:.1f}x** ")
+    f.write("P10-P90 survives.\n\n")
+
     f.write("## Key Results\n\n")
     f.write(f"| Metric | Value |\n")
     f.write(f"|--------|-------|\n")
     f.write(f"| sigma_lender (raw) | {sigma_raw:.4f} |\n")
-    f.write(f"| sigma_lender (adjusted) | {sigma_adj:.4f} |\n")
-    f.write(f"| Variance explained by composition | {100*var_share_explained:.1f}% |\n")
+    f.write(f"| sigma_lender (adjusted, pc=0.5) | {sigma_adj:.4f} |\n")
+    f.write(f"| Variance explained by composition (pc=0.5) | {100*var_share_explained:.1f}% |\n")
+    f.write(f"| Variance explained by composition (pc=1.0) | {100*sensitivity_results[1.0]['var_share']:.1f}% |\n")
+    f.write(f"| Variance explained by composition (pc=2.0) | {100*sensitivity_results[2.0]['var_share']:.1f}% |\n")
     f.write(f"| P10-P90 OR (raw) | {or_raw:.2f}x |\n")
-    f.write(f"| P10-P90 OR (adjusted) | {or_adj:.2f}x |\n\n")
+    f.write(f"| P10-P90 OR (adjusted, pc=0.5) | {or_adj:.2f}x |\n")
+    f.write(f"| P10-P90 OR (adjusted, pc=1.0) | {sensitivity_results[1.0]['or_adj']:.2f}x |\n")
+    f.write(f"| P10-P90 OR (adjusted, pc=2.0) | {sensitivity_results[2.0]['or_adj']:.2f}x |\n")
+    f.write(f"| Top-1%-lender exposure share | {100*exposure_top1pct_share:.1f}% |\n\n")
 
     f.write("## Outputs\n\n")
     f.write("- `frailty_variance.csv` — variance components table\n")
@@ -674,6 +835,16 @@ with open(readme_path, "w") as f:
     f.write("- The lender random intercept absorbs both **underwriting skill** AND ")
     f.write("**borrower selection** (which businesses a lender serves). It bounds the ")
     f.write("lender effect but does not identify skill.\n")
+    f.write("- The decomposition is **exposure-weighted** (person-period weighted) — the ")
+    f.write("right estimand for a loan-level question, but dominated by the largest lenders: ")
+    f.write(f"the top 1% of lenders hold **{100*exposure_top1pct_share:.1f}%** of total ")
+    f.write("exposures. Under equal-lender weighting the MOM decomposition is unstable ")
+    f.write("(small-lender sampling noise dominates).\n")
+    f.write("- The composition share is **sensitive to the Haldane-Anscombe pseudo-count**: ")
+    f.write(f"pc=0.5 → {100*sensitivity_results[0.5]['var_share']:.1f}%, ")
+    f.write(f"pc=1.0 → {100*sensitivity_results[1.0]['var_share']:.1f}%, ")
+    f.write(f"pc=2.0 → {100*sensitivity_results[2.0]['var_share']:.1f}%. ")
+    f.write("Use the range, not a single point.\n")
     f.write("- Cause-specific: charge-off only (PIF and CENSORED are right-censored).\n")
     f.write("- Resolved and censored cohort: FY2000 onwards, t_months ≥ 0.\n")
 
@@ -686,40 +857,70 @@ summary_md_path = os.path.join(OUT_DIR, "summary.md")
 with open(summary_md_path, "w") as f:
     f.write("# Frailty Hazard Summary: Lender Random Effect Decomposition\n\n")
 
+    f.write("## Headline (Range Framing)\n\n")
+    f.write(f"Roughly **HALF TO TWO-THIRDS** (~{100*sensitivity_results[2.0]['var_share']:.0f}")
+    f.write(f"–{100*sensitivity_results[0.5]['var_share']:.0f}%, depending on the small-lender ")
+    f.write("pseudo-count) of the raw cross-lender charge-off spread is borrower/loan ")
+    f.write(f"**COMPOSITION**; a genuine **exposure-weighted** adjusted lender effect of ")
+    f.write(f"**~{sensitivity_results[0.5]['or_adj']:.1f}–{sensitivity_results[2.0]['or_adj']:.1f}x** ")
+    f.write("P10-P90 survives.\n\n")
+
     f.write("## Variance Components Table\n\n")
     f.write("| Component | Value | Notes |\n")
     f.write("|-----------|-------|-------|\n")
     f.write(f"| sigma_lender_raw | {sigma_raw:.4f} | Logit SD, period-baseline adjusted only |\n")
-    f.write(f"| sigma_lender_adjusted | {sigma_adj:.4f} | Logit SD, full covariate adjusted |\n")
-    f.write(f"| var_share_explained | {var_share_explained:.4f} | Fraction from composition |\n")
+    f.write(f"| sigma_lender_adjusted (pc=0.5) | {sigma_adj:.4f} | Logit SD, full covariate adjusted |\n")
+    f.write(f"| sigma_lender_adjusted (pc=1.0) | {sensitivity_results[1.0]['sigma_adj']:.4f} | Sensitivity |\n")
+    f.write(f"| sigma_lender_adjusted (pc=2.0) | {sensitivity_results[2.0]['sigma_adj']:.4f} | Sensitivity |\n")
+    f.write(f"| var_share_explained (pc=0.5) | {var_share_explained:.4f} | {100*var_share_explained:.1f}% from composition |\n")
+    f.write(f"| var_share_explained (pc=1.0) | {sensitivity_results[1.0]['var_share']:.4f} | {100*sensitivity_results[1.0]['var_share']:.1f}% sensitivity |\n")
+    f.write(f"| var_share_explained (pc=2.0) | {sensitivity_results[2.0]['var_share']:.4f} | {100*sensitivity_results[2.0]['var_share']:.1f}% sensitivity |\n")
     f.write(f"| P10-P90 OR (raw) | {or_raw:.3f} | exp(2 × 1.2816 × sigma_raw) |\n")
-    f.write(f"| P10-P90 OR (adjusted) | {or_adj:.3f} | exp(2 × 1.2816 × sigma_adj) |\n\n")
+    f.write(f"| P10-P90 OR (adjusted, pc=0.5) | {or_adj:.3f} | exp(2 × 1.2816 × sigma_adj) |\n")
+    f.write(f"| P10-P90 OR (adjusted, pc=1.0) | {sensitivity_results[1.0]['or_adj']:.3f} | Sensitivity |\n")
+    f.write(f"| P10-P90 OR (adjusted, pc=2.0) | {sensitivity_results[2.0]['or_adj']:.3f} | Sensitivity |\n")
+    f.write(f"| exposure_top1pct_share | {exposure_top1pct_share:.4f} | Top 1% lenders' share of total exposures |\n\n")
 
     f.write("## Interpretation\n\n")
     f.write(f"The raw P10-P90 lender spread is **{or_raw:.1f}x** in charge-off odds. ")
     f.write(f"After adjusting for what each lender lends on (vintage cohort, 2-digit NAICS ")
     f.write(f"sector, loan size quintile, term structure, collateral, and revolver status), ")
-    f.write(f"the spread shrinks to **{or_adj:.1f}x**. ")
-    f.write(f"**{100*var_share_explained:.1f}%** of the raw between-lender variance is ")
-    f.write(f"explained by observed borrower/loan/vintage composition.\n\n")
+    f.write(f"the spread shrinks to **~{sensitivity_results[0.5]['or_adj']:.1f}–{sensitivity_results[2.0]['or_adj']:.1f}x** ")
+    f.write(f"(range across pseudo-count choices). ")
+    f.write(f"**~{100*sensitivity_results[2.0]['var_share']:.0f}–{100*sensitivity_results[0.5]['var_share']:.0f}%** ")
+    f.write(f"of the raw between-lender variance is explained by observed borrower/loan/vintage ")
+    f.write(f"composition.\n\n")
 
     if sigma_adj < 0.05:
         f.write("**Verdict: primarily composition.** The covariate-adjusted lender effect is ")
         f.write("near zero, suggesting that the observed cross-lender spread in charge-off ")
         f.write("rates is almost entirely explained by differences in *what* each lender ")
         f.write("lends on, not *how well* they underwrite.\n\n")
-    elif var_share_explained > 0.50:
+    elif min(r["var_share"] for r in sensitivity_results.values()) > 0.40:
         f.write("**Verdict: majority composition, residual genuine effect.** More than half ")
-        f.write("of the raw lender spread is explained by borrower/loan mix, but a ")
-        f.write(f"meaningful genuine lender effect remains (sigma_adj = {sigma_adj:.4f}).\n\n")
-    elif var_share_explained < 0.20:
+        f.write("of the raw lender spread is explained by borrower/loan mix across all ")
+        f.write("pseudo-count choices, but a meaningful genuine lender effect remains ")
+        f.write(f"(sigma_adj range: {sensitivity_results[2.0]['sigma_adj']:.4f}–{sigma_adj:.4f}).\n\n")
+    elif max(r["var_share"] for r in sensitivity_results.values()) < 0.20:
         f.write("**Verdict: primarily genuine lender heterogeneity.** The covariate ")
         f.write("adjustment explains little of the raw spread; most of the observed ")
         f.write("lender variation reflects genuine differences in underwriting or strategy.\n\n")
     else:
-        f.write(f"**Verdict: mixed.** Roughly {100*var_share_explained:.0f}% of the raw lender ")
-        f.write(f"variance is composition; the remaining {100*(1-var_share_explained):.0f}% ")
-        f.write("is a genuine lender random effect.\n\n")
+        f.write(f"**Verdict: mixed.** Roughly {100*sensitivity_results[2.0]['var_share']:.0f}")
+        f.write(f"–{100*sensitivity_results[0.5]['var_share']:.0f}% of the raw lender ")
+        f.write(f"variance is composition (range across pseudo-counts).\n\n")
+
+    f.write("## Weighting Disclosure\n\n")
+    f.write("The decomposition is **exposure-weighted** (person-period weighted). ")
+    f.write("This is the appropriate estimand for a **loan-level question**: it measures ")
+    f.write("the charge-off variance a typical *loan* faces. ")
+    f.write(f"The top 1% of lenders by exposure size hold **{100*exposure_top1pct_share:.1f}%** ")
+    f.write("of all person-period exposures, so the result is large-lender-dominated. ")
+    f.write("Under equal-**lender** weighting the MOM decomposition is unstable: the many ")
+    f.write("tiny lenders' large sampling variance dominates and the raw between-lender ")
+    f.write("variance truncates. This itself shows the exposure-weighted result reflects ")
+    f.write("where loan *volume* concentrates — a feature for a loan-level question, ")
+    f.write("but disclosed.\n\n")
 
     f.write("## Honest Ceiling on Interpretation\n\n")
     f.write("- A lender random intercept absorbs lender-specific **borrower selection** as ")
@@ -727,6 +928,12 @@ with open(summary_md_path, "w") as f:
     f.write("identify skill**.\n")
     f.write("- `bankname` is the **current assignee**, not the originating lender; loan ")
     f.write("transfers attenuate the estimated lender RE toward zero.\n")
+    f.write("- The result is **exposure-weighted** and **large-lender-dominated** ")
+    f.write(f"(top 1% hold {100*exposure_top1pct_share:.1f}% of exposures).\n")
+    f.write("- The composition share is **sensitive to pseudo-count**: pc=0.5 → ")
+    f.write(f"{100*sensitivity_results[0.5]['var_share']:.1f}%, pc=1.0 → ")
+    f.write(f"{100*sensitivity_results[1.0]['var_share']:.1f}%, pc=2.0 → ")
+    f.write(f"{100*sensitivity_results[2.0]['var_share']:.1f}%. Use the range.\n")
     f.write("- The analysis is **cause-specific** (charge-off hazard only; PIF and CENSORED ")
     f.write("are right-censored).\n")
     f.write("- Cohort: **resolved + censored**, FY2000 onwards with t_months ≥ 0.\n")

@@ -9,3 +9,9 @@ var_observed_adjusted,0.273385,"Weighted variance of lender logit residuals, cov
 mean_sampling_var_raw,0.075513,"Mean Binomial sampling variance on logit scale (delta method), unconditional"
 mean_sampling_var_adjusted,0.075513,"Mean Binomial sampling variance on logit scale (delta method), adjusted"
 n_lenders_in_estimation,4761,Distinct lenders with >= 10 person-period exposures
+var_share_explained_pc0.5,0.640969,"Fraction of raw between-lender variance explained by composition, Haldane-Anscombe pseudo-count=0.5 (primary)"
+var_share_explained_pc1.0,0.593052,"Fraction of raw between-lender variance explained by composition, Haldane-Anscombe pseudo-count=1.0 (sensitivity)"
+var_share_explained_pc2.0,0.521286,"Fraction of raw between-lender variance explained by composition, Haldane-Anscombe pseudo-count=2.0 (sensitivity)"
+sigma_lender_adjusted_pc1.0,0.458843,"Lender RE SD (logit scale), covariate-adjusted, pseudo-count=1.0"
+sigma_lender_adjusted_pc2.0,0.481847,"Lender RE SD (logit scale), covariate-adjusted, pseudo-count=2.0"
+exposure_top1pct_share,0.647859,"Share of total person-period exposures held by the top 1% of lenders by exposure size (n=48 of 4,761 lenders); shows how large-lender-dominated the exposure-weighted decomposition is"
