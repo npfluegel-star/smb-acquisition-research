@@ -929,3 +929,31 @@ discrete-time/cell aggregation approximates continuous Fine-Gray; the >120mo sHR
 the genuine estimand difference (subdistribution vs cause-specific), not a residual weighting error,
 but a reader must not conflate the two hazards; resolved+censored selection carries over. The practical
 upshot — *do not read low per-period hazard as low lifetime default for long-term loans* — is robust.
+
+---
+
+## 2026-06-24 — Sensitivity bounds: the observational headlines are statistically overwhelming but only MODERATELY robust to confounding; the Wisconsin lender edge is fragile
+
+**Claim.** Oster (2019) δ coefficient-stability bounds + Cinelli-Hazlett (2020) robustness values (RV)
+on the program's headline observational results. The PPP-landmark link, the Real-Estate crisis
+interaction, and the Finance crisis interaction are all statistically overwhelming (|t| 10–19) yet only
+**moderately robust**: their RV is ~1–2% (a confounder explaining ~1–2% of residual variance in BOTH
+treatment and outcome would drive the estimate to zero), and Oster's δ exceeds 1 only under the
+optimistic Rmax=1.3·R² — at the conservative Rmax=1.0, δ falls below 1 (0.37–0.60, and −0.45 for PPP).
+So none qualifies as plainly "robust"; all three are **moderately fragile**. The **Wisconsin** lender
+charge-off advantage is outright **fragile** (t=−1.41, cluster-robust p=0.157; Oster δ≈0.04) —
+consistent with §3's finding that it largely vanishes under lender FE.
+
+**Evidence tier.** `[INFERRED]` (sensitivity bounds on the existing observational estimates).
+
+**Source / method.** `analysis/sensitivity/fit_sensitivity.py` (Oster δ + Cinelli-Hazlett RV
+implemented manually; sensemakr unavailable on Py3.11). Built via `/cub-do` job `sensitivity-001`;
+crosscheck-corrected (a degenerate wild-cluster bootstrap returning p=0.0 was dropped — with ~3,925
+lender clusters CRV1 is already valid, so few-cluster correction is unnecessary; the verdict labels
+were also made honest about Oster's Rmax-sensitivity).
+
+**Strongest objection.** Oster's Rmax choice is a judgment call (we report both Rmax=1.0 and 1.3·R²);
+RV assumes linear confounding; with N in the millions the RV is mechanically small (it is a proportion
+of residual variance), so "1–2%" must be read as proportion-of-variance, not implausibly tiny — but
+1–2% of residual confounding is entirely plausible, which is exactly why these observational results
+are a measured ceiling, not proof. The bounds quantify, but do not eliminate, confounding.
