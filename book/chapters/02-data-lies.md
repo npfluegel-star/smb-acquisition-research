@@ -1,4 +1,4 @@
-# How the Data Lies to You
+# Chapter 2 — How the Data Lies to You
 
 ---
 

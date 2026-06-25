@@ -1,4 +1,4 @@
-# The Restaurant Myth (and Other Lies You Believe)
+# Chapter 5 — The Restaurant Myth (and Other Lies You Believe)
 
 ---
 

@@ -1,0 +1,4 @@
+goal: "Write book/chapters/06-what-default-costs.md — chapter 06 ('What a default actually costs') of the narrative book. Read book/BIBLE.md (spec/voice/numbers) and book/chapters/00-intro.md (voice exemplar) first; obey the BIBLE. ~2,600-3,200 words, page-turner voice, real numbers only."
+check_command: "test -f book/chapters/06-what-default-costs.md && wc -w book/chapters/06-what-default-costs.md | awk '{exit ($1>=2200)?0:1}'"
+target_dir: /Users/nick/research/smb-acquisition
+max_iterations: 4

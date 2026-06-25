@@ -1,0 +1,16 @@
+goal: >
+  Write book/chapters/00-intro.md — the Introduction to the narrative book "What Are You Actually
+  Buying?". Cold-open hook, establish stakes + voice + the recurring cast, deliver the book's promise.
+  Read book/BIBLE.md first and obey it (voice, cast, number palette, hard rules). ~2,600-3,200 words.
+check_command: "test -f book/chapters/00-intro.md && wc -w book/chapters/00-intro.md | awk '{exit ($1>=2200)?0:1}'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "book/chapters/00-intro.md exists, ~2,600-3,200 words, markdown."
+  - "Opens with a COLD-OPEN scene: Dave Brennan (composite, labeled illustrative) at the closing table in 2006 signing a personal guarantee on his house to buy Gulfview Landscaping (Tampa, FL) with a ~$200K SBA 7(a) loan, 10% down, ~11.5% rate, 3.0x SDE. Make the stakes visceral and a little funny."
+  - "Establishes the WEDGE: firm-dynamics research vs ETA/search-fund hype; neither tells an ordinary SBA-financed buyer what risk they're taking on. The book fills it using ~1.9M real SBA loans."
+  - "Introduces the recurring CAST per BIBLE: the narrator 'we'; the Critic (our adversarial fact-checker who caught us overclaiming in 25 of 26 checks — running gag + credibility); the Data (an unreliable narrator / con artist, foreshadow Ch.2); FY2007 the villain vintage (31.6%)."
+  - "States the three honest ceilings up front (no equity/transaction returns -> the buyer return is modeled not measured; charge-off is a lender event, not proof of closure -> we validate it later; SBA-guaranteed selection). Frames honesty as the book's brand ('every other book stops at the impressive number; we'll tell you why it's an upper bound')."
+  - "Voice: Michael-Lewis narrative + punchy/edgy/snarky humor, page-turner energy. Numbers REAL (only use palette figures: ~1.9M loans; ~14% charge off; FY2007 31.6%; Critic 25 of 26; Dave's deal terms). Composites labeled illustrative. Ends on a hook that pulls the reader into Ch.1."
+constraints:
+  - "ONLY create book/chapters/00-intro.md. Do not touch other files. Every number must match book/BIBLE.md (round for readability is fine; never invent). Label composites. Markdown with a '# Introduction — ...' H1."
+max_iterations: 4

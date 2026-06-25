@@ -1,0 +1,4 @@
+goal: "Write book/chapters/02-data-lies.md — chapter 02 ('How the data lies to you') of the narrative book. Read book/BIBLE.md (spec/voice/numbers) and book/chapters/00-intro.md (voice exemplar) first; obey the BIBLE. ~2,600-3,200 words, page-turner voice, real numbers only."
+check_command: "test -f book/chapters/02-data-lies.md && wc -w book/chapters/02-data-lies.md | awk '{exit ($1>=2200)?0:1}'"
+target_dir: /Users/nick/research/smb-acquisition
+max_iterations: 4

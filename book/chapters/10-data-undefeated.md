@@ -1,4 +1,4 @@
-# The Data, Undefeated.
+# Chapter 10 — The Data, Undefeated
 
 ---
 
