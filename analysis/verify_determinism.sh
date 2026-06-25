@@ -41,6 +41,8 @@ SCRIPTS=(
   "analysis/bds-benchmark/fetch_bds.py"
   "analysis/bds-benchmark/fit_bds_benchmark.py"
   "analysis/frailty-hazard/fit_frailty.py"
+  "analysis/bartik-iv/fetch_cbp.py"
+  "analysis/bartik-iv/fit_bartik.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }

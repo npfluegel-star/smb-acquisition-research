@@ -1,0 +1,20 @@
+sector,rotemberg_weight,avg_base_share_2003,alpha_sum_unnorm,detail
+31-33,0.377404,0.122478,0.00711257,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+62,0.195376,0.143377,0.00368206,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+23,0.18089,0.057883,0.00340907,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+44-45,0.056806,0.138209,0.00107057,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+56,0.051191,0.065671,0.00096475,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+72,0.043163,0.10111,0.00081345,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+21,0.028363,0.007346,0.00053452,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+52,0.018511,0.05496,0.00034887,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+61,0.013695,0.02483,0.00025809,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+54,0.007755,0.058998,0.00014616,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+42,0.006406,0.047533,0.00012073,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+48-49,0.004733,0.036053,8.919e-05,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+51,0.004139,0.029549,7.801e-05,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+81,0.003727,0.048429,7.024e-05,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+53,0.002974,0.016821,5.604e-05,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+22,0.001989,0.006671,3.748e-05,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+55,0.001975,0.021918,3.721e-05,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+71,0.000857,0.016635,1.615e-05,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
+11,4.7e-05,0.001529,8.8e-07,Rotemberg weight = alpha_k / sum_alpha; base share = avg state share in 2003
