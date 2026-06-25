@@ -993,14 +993,15 @@ business failure, but the strong-tracking reading was an artifact of the crisis 
 
 ---
 
-## 2026-06-25 — Lender frailty (multilevel hazard): ~64% of the cross-lender charge-off spread is borrower/loan COMPOSITION; a genuine ~3× lender effect survives (an upper bound on "skill")
+## 2026-06-25 — Lender frailty (multilevel hazard): roughly HALF TO TWO-THIRDS of the cross-lender charge-off spread is borrower/loan COMPOSITION; a genuine ~3× lender effect survives (an upper bound on "skill")
 
 **Claim.** A shared-frailty discrete-time charge-off hazard with a LENDER random intercept partitions the
 cross-lender charge-off variation. The raw (unconditional) lender random-effect SD is **σ=0.742** on the
 logit scale — an implied P10–P90 lender odds ratio of **~6.7×**. After adjusting for borrower/loan
 composition (vintage, 2-digit NAICS, size quintile, term bucket, collateral, revolver), the lender SD
-falls to **σ=0.445** (implied P10–P90 OR **~3.1×**), so **~64% of the raw between-lender variance is
-explained by what lenders lend on, not the lender per se**. A material lender random effect nonetheless
+falls to ~**σ=0.45** (implied P10–P90 OR **~3.1–3.4×**), so **roughly 52–64% of the raw between-lender
+variance is explained by what lenders lend on, not the lender per se** — the share is **pseudo-count
+dependent** (64% at pc=0.5, 59% at pc=1.0, 52% at pc=2.0). A material lender random effect nonetheless
 survives adjustment — the "it's the lender" pattern is *substantially* composition, but not entirely.
 
 **Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]`.
@@ -1012,10 +1013,47 @@ within-lender binomial sampling variance, with a Haldane-Anscombe 0.5 pseudo-cou
 zero-event small lenders (median ~12 loans/lender), exposure-weighted. Built via `/cub-do` job
 `frailty-hazard-001`.
 
-**Strongest objection.** A lender random intercept absorbs lender-specific **borrower selection** as well
-as underwriting skill, so the surviving ~3.1× **upper-bounds** the causal "skill" effect — it is not
-identified as skill. `bankname` is the current assignee, not necessarily the originator (secondary-market
-sales muddy attribution). The MOM decomposition approximates the GLMM (the pseudo-count + delta-method
-sampling-variance are approximations for tiny lenders); cause-specific (PIF censored); resolved+censored.
-The headline — *most of the raw 10× lender spread is composition, but a real lender effect remains* — is
-robust to these.
+**Strongest objection (crosscheck-driven).** Two sensitivities, both now reported: (1) the composition
+share is **pseudo-count dependent** (52–64% over pc∈{2.0,0.5}); (2) the decomposition is **exposure
+(person-period) weighted** and therefore dominated by the largest lenders — the top 1% of lenders hold
+~**65%** of total exposure, and under equal-*lender* weighting the MOM decomposition is unstable (tiny
+lenders' sampling variance dominates and the raw variance truncates). Exposure-weighting is the *correct*
+estimand for a loan-level question (the charge-off variance a typical **loan** faces), but it means the
+headline reflects where loan **volume** concentrates (the big lenders), which is disclosed. Beyond that,
+a lender random intercept absorbs lender-specific **borrower selection** as well as underwriting skill,
+so the surviving ~3.1–3.4× **upper-bounds** the causal "skill" effect; `bankname` is the current assignee,
+not the originator; the MOM approximates the (infeasible) GLMM; cause-specific; resolved+censored. The
+robust core — *roughly half-to-two-thirds of the raw lender spread is composition, but a real lender
+effect remains* — survives these.
+
+---
+
+## 2026-06-25 — Shift-share (Bartik) IV: a STRONG instrument (first-stage F=50) still leaves the 2SLS UNINFORMATIVE (CI spans zero and the OLS) — the local employment shock is NOT cleanly identified for charge-off (a fourth failed clean-cut)
+
+**Claim.** A shift-share instrument (2003 state industry mix × leave-one-out national sector employment
+growth; Goldsmith-Pinkham-Sorkin-Swift 2020) for the local employment shock, with the SBA charge-off
+rate by state × year as the outcome (linearmodels IV2SLS, year FE, state-clustered SE). The instrument
+is **strong — first-stage F=50.5** (it robustly predicts actual state employment). Yet the **2SLS
+coefficient is −0.0006 (SE 0.060, p=0.99)** versus a significant **OLS −0.055 (p<0.01)**. Critically the
+2SLS is **UNINFORMATIVE, not a clean null**: its 95% CI ≈ [−0.12, +0.12] *contains both zero and the OLS
+−0.055*, so the IV simply lacks the precision to confirm or refute the OLS effect (the state×year panel
+is small). It holds the sign but stays insignificant excluding the GFC (−0.019, p=0.66; F=56).
+Identification is driven by Manufacturing (37.7% Rotemberg weight), Health Care (19.5%), Construction
+(18.1%).
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA + Census CBP) + `[INFERRED]`. An honest NULL/identification result.
+
+**Source / method.** `analysis/bartik-iv/{fetch_cbp,fit_bartik.py}` (Census CBP state×sector employment,
+cache-first; IV2SLS). Built via `/cub-do` job `bartik-iv-001`.
+
+**Strongest objection / honest ceiling.** The honest statement is **"uninformative," not "the OLS is
+endogenous"** — because the 2SLS CI contains the OLS estimate, the data are consistent with *both* a null
+and the OLS effect; the design simply cannot adjudicate (a small state×year panel; the GFC-excluded
+subsample even more so). Beyond power, this is **identification under share-exogeneity, not proof**: the
+2003 sector shares are NOT random (the GPSS critique — states heavy in Construction in 2003 were
+simultaneously accumulating SBA real-estate loans), and the exclusion restriction is strong (national
+sector trends plausibly hit SBA borrowers directly via the credit channel, not only through local
+employment). **Net: this is a FOURTH independent clean-identification attempt (after the RDD, the
+ARRA-2009 DiD, and Double-ML) that fails to pin the local-shock→charge-off effect — a strong instrument
+still leaves the effect unidentified. The data support association and bounded decomposition, not clean
+causal identification.**

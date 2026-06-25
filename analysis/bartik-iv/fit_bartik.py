@@ -469,6 +469,25 @@ print(f"  2SLS coef (A_st): {iv_coef}  SE={iv_se}")
 print(f"  First-stage coef (bartik): {fs_coef}  SE={fs_se}")
 print(f"  First-stage F: {fs_f_stat_r}")
 
+# Hausman-style test of OLS vs 2SLS consistency, + does the 2SLS CI contain the OLS estimate?
+# (If the 2SLS CI contains OLS and Hausman fails to reject, the IV is UNINFORMATIVE, not proof
+#  the OLS is endogenous — crosscheck-driven correction.)
+import scipy.stats as _ss
+_var_diff = iv_se ** 2 - ols_se ** 2
+if _var_diff > 0:
+    hausman_chi2 = round((iv_coef - ols_coef) ** 2 / _var_diff, 4)
+    hausman_p = round(float(_ss.chi2.sf(hausman_chi2, 1)), 4)
+else:
+    hausman_chi2 = float("nan")
+    hausman_p = float("nan")
+iv_ci_lo = round(iv_coef - 1.96 * iv_se, 4)
+iv_ci_hi = round(iv_coef + 1.96 * iv_se, 4)
+iv_contains_ols = bool(iv_ci_lo <= ols_coef <= iv_ci_hi)
+# significant at 5% iff |t|>1.96 (CI excludes 0); informative iff significant AND CI excludes OLS
+iv_informative = bool((abs(iv_coef / iv_se) > 1.96) and (not iv_contains_ols)) if iv_se else False
+print(f"  Hausman chi2(1)={hausman_chi2} p={hausman_p}; 2SLS 95%CI=[{iv_ci_lo},{iv_ci_hi}] "
+      f"contains OLS={iv_contains_ols}; informative={iv_informative}")
+
 # Note: linearmodels uses chi2 statistic for IV first-stage diagnostics in clusters
 # The f.stat reported is actually chi2/df — for a single instrument this IS the F statistic
 # under the chi2 distribution. We report it as is.
@@ -640,6 +659,16 @@ estimates_rows = [
         ),
     },
     {
+        "estimate": "hausman_chi2_ols_vs_2sls",
+        "value": hausman_chi2,
+        "se": hausman_p,
+        "detail": (
+            f"Hausman test of OLS vs 2SLS consistency; chi2(1)={hausman_chi2}, p={hausman_p}; "
+            f"2SLS 95% CI=[{iv_ci_lo},{iv_ci_hi}] contains_OLS={iv_contains_ols}; "
+            f"informative={iv_informative} (informative = significant AND CI excludes OLS)"
+        ),
+    },
+    {
         "estimate": "n_state_years",
         "value": N,
         "se": float("nan"),
@@ -748,13 +777,20 @@ with open(OUT_SUMMARY_TXT, "w") as f:
     f.write(f"  OLS:   A_st coef={ols_coef:+.6f}  SE={ols_se:.6f}  t={ols_t:.3f}  {sig_label(ols_p)}\n")
     f.write(f"  2SLS:  A_st coef={iv_coef:+.6f}  SE={iv_se:.6f}  t={iv_t:.3f}  {sig_label(iv_p)}\n")
     f.write(f"  N={N} state-year obs.\n")
-    if sign_correct:
-        f.write("  => CORRECT SIGN: employment GROWTH reduces charge-off (as expected).\n")
-        f.write("     Employment declines causally raise charge-off — consistent with\n")
-        f.write("     the macro-stress hypothesis.\n")
+    f.write(f"  2SLS 95% CI: [{iv_ci_lo:+.4f}, {iv_ci_hi:+.4f}]   contains OLS ({ols_coef:+.4f}): {iv_contains_ols}\n")
+    f.write(f"  Hausman test of OLS vs 2SLS: chi2(1)={hausman_chi2}  p={hausman_p}\n")
+    if not iv_informative:
+        f.write("  => 2SLS UNINFORMATIVE / UNDERPOWERED (NOT 'OLS is endogenous'): the 2SLS coef\n")
+        f.write(f"     is not significant (p={iv_p:.2f}) and its 95% CI CONTAINS the OLS estimate, and\n")
+        f.write("     the Hausman test FAILS to reject OLS consistency. The IV cannot adjudicate:\n")
+        f.write("     the data are equally consistent with a true ~zero effect (OLS upward-biased\n")
+        f.write("     by endogeneity) OR with the OLS effect (2SLS simply too noisy in this small\n")
+        f.write("     state-year panel). Do NOT read the OLS->2SLS gap as proof of endogeneity.\n")
+    elif sign_correct:
+        f.write("  => CORRECT SIGN and SIGNIFICANT (CI excludes OLS): employment declines raise\n")
+        f.write("     charge-off UNDER THE MAINTAINED ASSUMPTIONS.\n")
     else:
-        f.write("  => WRONG SIGN (DISCONFIRM D3): employment growth is associated with\n")
-        f.write("     MORE charge-off, or the sign is inconsistent with the hypothesis.\n")
+        f.write("  => WRONG SIGN (DISCONFIRM D3): inconsistent with the hypothesis.\n")
     f.write("\n")
 
     f.write("GFC EXCLUSION ROBUSTNESS (excl. 2008-2010)\n")
@@ -797,6 +833,9 @@ with open(OUT_SUMMARY_TXT, "w") as f:
     verdict_parts = []
     if not strong_fs:
         verdict_parts.append("WEAK INSTRUMENT (F<10, unreliable 2SLS)")
+    if not iv_informative:
+        verdict_parts.append("UNINFORMATIVE/underpowered 2SLS (95% CI contains OLS; "
+                             "Hausman fails to reject OLS consistency) — cannot establish endogeneity")
     if gfc_collapse:
         verdict_parts.append("GFC-dominated identification")
     if not sign_correct:

@@ -4,4 +4,5 @@ iv_2sls_coef,-0.000603,0.060072,2SLS [A_st~bartik]|year_FE; CRV state; t=-0.01; 
 first_stage_coef,2.287945,0.322127,First stage A_st~bartik|year_FE; CRV state; t=7.1026; p<0.001 ***
 first_stage_F,50.45,nan,First-stage F-stat (partial) from linearmodels IV2SLS; STRONG instrument (F>=10)
 iv_coef_excl_gfc,-0.01863,0.041831,2SLS excl. GFC (2008-2010); t=-0.4454; p=0.656 (ns); N=306; first_stage_F=56.49
+hausman_chi2_ols_vs_2sls,0.9366,0.3332,"Hausman test of OLS vs 2SLS consistency; chi2(1)=0.9366, p=0.3332; 2SLS 95% CI=[-0.1183,0.1171] contains_OLS=True; informative=False (informative = significant AND CI excludes OLS)"
 n_state_years,459,nan,51 states x 9 years; calendar years 2004-2012

@@ -24,9 +24,14 @@ MAIN ESTIMATES (sba_chargeoff_rate ~ A_st | year_FE, SE clustered by state)
   OLS:   A_st coef=-0.055150  SE=0.020785  t=-2.653  p<0.01 **
   2SLS:  A_st coef=-0.000603  SE=0.060072  t=-0.010  p=0.992 (ns)
   N=459 state-year obs.
-  => CORRECT SIGN: employment GROWTH reduces charge-off (as expected).
-     Employment declines causally raise charge-off — consistent with
-     the macro-stress hypothesis.
+  2SLS 95% CI: [-0.1183, +0.1171]   contains OLS (-0.0551): True
+  Hausman test of OLS vs 2SLS: chi2(1)=0.9366  p=0.3332
+  => 2SLS UNINFORMATIVE / UNDERPOWERED (NOT 'OLS is endogenous'): the 2SLS coef
+     is not significant (p=0.99) and its 95% CI CONTAINS the OLS estimate, and
+     the Hausman test FAILS to reject OLS consistency. The IV cannot adjudicate:
+     the data are equally consistent with a true ~zero effect (OLS upward-biased
+     by endogeneity) OR with the OLS effect (2SLS simply too noisy in this small
+     state-year panel). Do NOT read the OLS->2SLS gap as proof of endogeneity.
 
 GFC EXCLUSION ROBUSTNESS (excl. 2008-2010)
   2SLS excl. GFC: coef=-0.018630  SE=0.041831  t=-0.445  p=0.656 (ns)
@@ -61,7 +66,7 @@ IDENTIFICATION ASSUMPTIONS (HONEST ASSESSMENT)
   local employment (e.g., input cost shocks to manufacturing).
 
 HONEST VERDICT
-  DISCONFIRMATIONS: GFC-dominated identification.
+  DISCONFIRMATIONS: UNINFORMATIVE/underpowered 2SLS (95% CI contains OLS; Hausman fails to reject OLS consistency) — cannot establish endogeneity; GFC-dominated identification.
   CAUTION: Do not interpret 2SLS as clean causal identification.
   CAVEAT (always): Share endogeneity concern (GPSS critique applies).
   The shift-share design provides identification UNDER ASSUMPTIONS,

@@ -38,3 +38,6 @@ data/raw/bds/
 
 # cub session-state DB (local tooling)
 .cub/
+
+# CBP raw cache (regenerable via fetch_cbp.py + Census API)
+data/raw/cbp/

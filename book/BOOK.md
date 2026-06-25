@@ -107,8 +107,16 @@ Survival/competing-risks (Kaplan–Meier, Aalen–Johansen), discrete-time hazar
 competing-risks subdistribution, random-survival-forest / gradient-boosted survival and time-varying-
 covariate hazards, fixed-effects LPMs (lender-clustered), the ARRA-2009 difference-in-differences and
 Double-ML causal attempts, the macro panel (FHFA HPI + FRED), the Florida entity match, the Census BDS
-market benchmark, and Oster / Cinelli–Hazlett sensitivity bounds — all deterministic and re-runnable
-(verify_determinism.sh). Every figure has a tiered FINDINGS entry with its strongest objection; **22 of
-23 substantive results had an overclaim caught and corrected by an adversarial crosscheck** — a rate
+market benchmark, Oster / Cinelli–Hazlett sensitivity bounds, a multilevel lender frailty decomposition,
+and a Census-CBP shift-share (Bartik) IV — all deterministic and re-runnable
+(verify_determinism.sh). Every figure has a tiered FINDINGS entry with its strongest objection; **24 of
+25 substantive results had an overclaim caught and corrected by an adversarial crosscheck** — a rate
 that is itself a caution about how easily observational results in this domain are overstated. See
 docs/METHODS.md.
+The lender-skill question got a multilevel frailty model (roughly half-to-two-thirds of the cross-lender
+charge-off gap is just *what* lenders lend on, with a real but bounded lender effect remaining), and the
+local-economy question got a shift-share (Bartik) instrument — which, despite a strong first stage, came
+back too imprecise to settle (its confidence interval spans both zero and the simple correlation). Four
+separate attempts at airtight causal proof — a threshold experiment, the 2009 stimulus, machine learning,
+and the shift-share instrument — all came up short, which is the honest headline: this data describes and
+bounds, it does not prove cause.

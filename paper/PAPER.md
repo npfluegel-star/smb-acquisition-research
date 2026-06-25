@@ -51,7 +51,11 @@ discrete-time cloglog hazard (1.68M loans / 10.8M person-periods / 143K events, 
 - Lender effects: a ~10× spread across top lenders (Live Oak 2.7% — a young-book/censoring artifact —
   to Capital One/Popular ~31%); scale non-monotone; Wisconsin's advantage is **lender composition**
   (community/regional banks), not market concentration (WI HHI 0.039 < US median 0.064), and largely
-  vanishes under lender FE (−3.9pp → −1.6pp NS).
+  vanishes under lender FE (−3.9pp → −1.6pp NS). A multilevel **frailty** decomposition (lender random
+  intercept) quantifies the broader lender story: of the raw ~6.7× P10–P90 cross-lender charge-off
+  spread, **roughly half-to-two-thirds (~52–64%) is borrower/loan composition**, leaving a genuine but
+  bounded ~3.1–3.4× lender effect (exposure-weighted, so dominated by the high-volume lenders, and it
+  still bounds rather than identifies underwriting "skill" vs the borrowers a lender selects).
 - **Competing risks beyond the cause-specific hazard (Fine-Gray):** an IPCW-reweighted subdistribution
   model sharpens the term reading. Loans >120 months look extremely safe per-period (cause-specific
   HR 0.18) but have only modestly lower **lifetime** charge-off probability (subdistribution sHR 0.81,
@@ -119,8 +123,13 @@ The wedge's load-bearing assumption (charge-off ≈ business failure) is tested 
 - **Double-ML — collapses to the observational bound:** a DML attempt on the local house-price shock
   recovers the LPM coefficient (ATE −0.13), but under the program's byte-determinism requirement the
   flexible-ML nuisance and causal forest reduce to regularized-OLS partialling, so it is a robustness
-  check, not new identification. **Three independent clean-identification attempts — RDD, ARRA DiD,
-  Double-ML — all fail or collapse to the same observational bound.**
+  check, not new identification.
+- **Shift-share (Bartik) IV — strong instrument, UNINFORMATIVE 2SLS:** instrumenting the local
+  employment shock with (2003 industry mix × leave-one-out national sector growth) gives a *strong* first
+  stage (F=50.5) but a 2SLS coefficient of −0.0006 whose CI ≈ [−0.12, +0.12] *contains both zero and the
+  OLS −0.055* — the small state×year panel simply cannot adjudicate, and the shares are non-random (GPSS).
+  **Four independent clean-identification attempts — RDD, ARRA DiD, Double-ML, Bartik IV — all fail,
+  collapse, or come back uninformative; the realized-shock endogeneity survives even a strong instrument.**
 - **Macro vs underwriting (C1 mechanism):** the crisis amplification is *observationally equivalent*
   between macro shock and boom-era underwriting. Entering county/MSA house-price + state-unemployment
   shocks at the sector-interaction order appears to absorb ~66% of the sector×crisis interaction — but
@@ -163,8 +172,8 @@ headline associations are only moderately robust to unobserved confounding (a ~1
 overturns them; Oster's δ < 1 at Rmax = 1.0). The honest reading is that this SBA universe supports rich
 description and bounded association but not clean causal identification — the data's structure, not the
 method, is binding. Methodologically, the program is fully reproducible and every substantive result
-passed an adversarial reviewer+critic crosscheck — which caught and corrected a real overclaim in **22 of
-23 cases**, a rate that is itself a caution about how readily observational results in this domain are
+passed an adversarial reviewer+critic crosscheck — which caught and corrected a real overclaim in **24 of
+25 cases**, a rate that is itself a caution about how readily observational results in this domain are
 overstated.
 
 ## 10. References
