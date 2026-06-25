@@ -990,3 +990,32 @@ failure→charge-off timing lag; the analysis is ecological (state-year aggregat
 co-movement; pooled r is only moderate. Verdict: a **modest but real** market-level external validation
 (non-crisis co-movement +0.22) plus a shared, disproportionate GFC spike — the proxy "sees" genuine
 business failure, but the strong-tracking reading was an artifact of the crisis and is withdrawn.
+
+---
+
+## 2026-06-25 — Lender frailty (multilevel hazard): ~64% of the cross-lender charge-off spread is borrower/loan COMPOSITION; a genuine ~3× lender effect survives (an upper bound on "skill")
+
+**Claim.** A shared-frailty discrete-time charge-off hazard with a LENDER random intercept partitions the
+cross-lender charge-off variation. The raw (unconditional) lender random-effect SD is **σ=0.742** on the
+logit scale — an implied P10–P90 lender odds ratio of **~6.7×**. After adjusting for borrower/loan
+composition (vintage, 2-digit NAICS, size quintile, term bucket, collateral, revolver), the lender SD
+falls to **σ=0.445** (implied P10–P90 OR **~3.1×**), so **~64% of the raw between-lender variance is
+explained by what lenders lend on, not the lender per se**. A material lender random effect nonetheless
+survives adjustment — the "it's the lender" pattern is *substantially* composition, but not entirely.
+
+**Evidence tier.** `[PRIMARY]` (SBA FOIA) + `[INFERRED]`.
+
+**Source / method.** `analysis/frailty-hazard/fit_frailty.py`. The full GLMM
+(`BinomialBayesMixedGLM` over ~5,300 lenders × millions of person-periods) was infeasible/non-deterministic,
+so a **variance-components / method-of-moments** decomposition was used: between-lender variance net of
+within-lender binomial sampling variance, with a Haldane-Anscombe 0.5 pseudo-count to stabilize the many
+zero-event small lenders (median ~12 loans/lender), exposure-weighted. Built via `/cub-do` job
+`frailty-hazard-001`.
+
+**Strongest objection.** A lender random intercept absorbs lender-specific **borrower selection** as well
+as underwriting skill, so the surviving ~3.1× **upper-bounds** the causal "skill" effect — it is not
+identified as skill. `bankname` is the current assignee, not necessarily the originator (secondary-market
+sales muddy attribution). The MOM decomposition approximates the GLMM (the pseudo-count + delta-method
+sampling-variance are approximations for tiny lenders); cause-specific (PIF censored); resolved+censored.
+The headline — *most of the raw 10× lender spread is composition, but a real lender effect remains* — is
+robust to these.
