@@ -1036,8 +1036,8 @@ rate by state × year as the outcome (linearmodels IV2SLS, year FE, state-cluste
 is **strong — first-stage F=50.5** (it robustly predicts actual state employment). Yet the **2SLS
 coefficient is −0.0006 (SE 0.060, p=0.99)** versus a significant **OLS −0.055 (p<0.01)**. Critically the
 2SLS is **UNINFORMATIVE, not a clean null**: its 95% CI ≈ [−0.12, +0.12] *contains both zero and the OLS
-−0.055*, so the IV simply lacks the precision to confirm or refute the OLS effect (the state×year panel
-is small). It holds the sign but stays insignificant excluding the GFC (−0.019, p=0.66; F=56).
+−0.055*, and a Hausman test of OLS-vs-2SLS consistency is **χ²(1)=0.94, p=0.33** (fails to reject) — the
+IV simply lacks the precision to confirm or refute the OLS effect (the state×year panel is small). It holds the sign but stays insignificant excluding the GFC (−0.019, p=0.66; F=56).
 Identification is driven by Manufacturing (37.7% Rotemberg weight), Health Care (19.5%), Construction
 (18.1%).
 

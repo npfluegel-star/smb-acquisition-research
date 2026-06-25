@@ -110,8 +110,9 @@ The wedge's load-bearing assumption (charge-off ≈ business failure) is tested 
 (Wisconsin pilot → Florida at scale → Texas replication) and a market-level Census benchmark.
 - **Wisconsin pilot:** 9 borrowers matched to the WI DFI registry; CHGOFF 4/4 dissolved vs PIF 2/5 —
   directional (OR≈9) but **not significant (Fisher p=0.43, N=9)** — a feasibility demo only.
-- **Florida at scale:** 24,325 recent (FY2010+) resolved FL 7(a) loans matched to the Sunbiz
-  corporate registry (12.6M entities; 79.8% match). **P(entity inactive | CHGOFF) = 80.3% vs
+- **Florida at scale:** 21,887 recent (FY2010+) resolved FL 7(a) borrowers (2,765 charge-off + 19,122
+  paid) matched to the Sunbiz corporate registry (12.6M entities; **17,458 matched, 79.8%**).
+  **P(entity inactive | CHGOFF) = 80.3% vs
   P(inactive | PIF) = 33.3%; OR = 8.15, Fisher p ≈ 0** (T2 name+zip: OR 9.44). The WI directional
   signal is **confirmed at ~1,900× the sample with overwhelming significance — C4 validated.**
 - Ceiling: Sunbiz covers corps/LLCs (not sole-props/DBAs), so the proxy is validated for the formal-

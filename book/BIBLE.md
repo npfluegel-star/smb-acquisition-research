@@ -105,9 +105,11 @@ like *The Big Short* meets a slightly unhinged finance newsletter.
 **Validation / C4 (Ch.8)**
 - Wisconsin pilot: CHGOFF 4/4 dissolved vs PIF 2/5, OR≈9, **but N=9, Fisher p=0.43 (not significant)** —
   a feasibility demo.
-- **Florida at scale: 24,325 FL borrowers (FY2010+) matched to Sunbiz (12.6M entities, 79.8% match,
-  N=17,458). P(inactive | charge-off) = 80.3% vs P(inactive | paid) = 33.3%; OR 8.15, Fisher p ≈ 0**
-  (name+zip tier OR 9.44). Holds within every vintage (FY2011 91% vs 46%; FY2015 88% vs 34%).
+- **Florida at scale: 21,887 FL borrowers (FY2010+; 2,765 charged-off + 19,122 paid) matched to Sunbiz
+  (12.6M entities); 17,458 matched (79.8%). P(inactive | charge-off) = 80.3% vs P(inactive | paid) =
+  33.3%; OR 8.15, Fisher p ≈ 0** (name+zip tier OR 9.44). Holds within every vintage (FY2011 91% vs
+  46%; FY2015 88% vs 34%). [Book may round to "nearly 22,000 borrowers / 17,458 matched". The figure
+  "24,325" that appears in some older docs is WRONG — do not use it.]
 - Texas: corp borrowers, P(active franchise filer | paid) 12.2% vs **| charge-off 3.3%; OR 4.05,
   p≈2.6e-58** — same direction, but an **upper bound** (active-only list; charged-off corps smaller —
   median $150K vs $200K — and small TX corps are exempt, so they file less even alive).
