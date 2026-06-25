@@ -1,0 +1,20 @@
+goal: >
+  Build analysis/sensitivity/ — inference-rigor hardening of the program's HEADLINE observational
+  results: (a) Oster (2019) coefficient-stability bounds + Cinelli-Hazlett (2020) robustness values
+  for how strong an unobserved confounder must be to overturn each result, and (b) wild-cluster
+  bootstrap (wildboottest, installed) p-values for the lender-clustered models (few/asymmetric-cluster
+  robust). Applied to: the sector x crisis interaction (C1), the Wisconsin lender-FE advantage, and
+  the PPP-landmark association. Quantifies robustness so a referee can see exactly how fragile each is.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/sensitivity/sensitivity_bounds.csv && head -1 analysis/sensitivity/sensitivity_bounds.csv | grep -qi 'oster\\|robust\\|rv\\|result\\|wildboot'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/sensitivity/fit_sensitivity.py re-fits (reusing the cohort + pyfixest patterns from analysis/sector-vintage, analysis/lender-fe, analysis/ppp-linkage) the headline regressions and computes, for each: (1) OSTER delta -- the degree of selection on unobservables (relative to observables) that would drive the coefficient to zero, using beta_restricted/beta_full and R2_restricted/R2_full with Rmax=min(1.3*R2_full,1) (implement the Oster (2019) delta* formula manually; cite it); (2) the CINELLI-HAZLETT robustness value RV -- the minimum partial-R2 an unobserved confounder must share with BOTH treatment and outcome to reduce the estimate to zero (implement RV = 0.5*(sqrt(f^4+4f^2)-f^2) where f = t-stat/sqrt(df); cite Cinelli-Hazlett 2020); (3) for the lender-clustered models, a WILD-CLUSTER BOOTSTRAP p-value (wildboottest, Rademacher weights, >=999 reps, fixed seed) on the key coefficient."
+  - "sensitivity_bounds.csv -- one row per headline result (sector_crisis_RE, sector_crisis_finance, wisconsin_lenderFE, ppp_landmark): result, coef, t_stat, oster_delta, robustness_value_RV, wildboot_p (where applicable), and a verdict flag (robust / fragile). Header contains 'oster'/'robust'/'rv'/'result'. (Oster delta>1 = robust to unobservables as strong as observables; RV high = robust.)"
+  - "model_summary.txt -- for each headline result, how robust is it: the Oster delta (does it exceed 1?), the RV (what partial-R2 of confounding overturns it), and the wild-bootstrap p vs the CRV1 p. Which headline results are ROBUST vs FRAGILE to unobserved confounding / few-cluster inference?"
+  - "README.md (hypothesis + disconfirming up front: the sector x crisis interaction and the FL/PPP associations are ROBUST -- Oster delta>1 and high RV, wild-boot p confirms CRV1; DISCONFIRM = low RV / Oster delta<1 [a modest confounder overturns them] or wild-boot p >> CRV1 p [few-cluster inference was overconfident]) and summary.md (the bounds table + interpretation; honest ceiling: Oster's Rmax choice is a judgment call [report sensitivity to Rmax=1.0 and 1.3*R2]; RV assumes linear confounding; these bound but don't eliminate confounding)."
+  - "fit_sensitivity.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte; fixed bootstrap seed). pyfixest/statsmodels + wildboottest + duckdb."
+  - "Implement Oster delta + Cinelli-Hazlett RV manually with citations (sensemakr is unavailable on Python 3.11). Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/sensitivity/* and the one SCRIPTS line."
+max_iterations: 6

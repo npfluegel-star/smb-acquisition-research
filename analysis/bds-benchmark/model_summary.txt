@@ -21,9 +21,18 @@ POOLED CORRELATIONS (no fixed effects)
 
 WITHIN-STATE PANEL REGRESSION (state + year FE, clustered SE by state)
   Model: sba_chargeoff_rate ~ bds_firm_death_rate | state + year
-  coef=+0.533648  SE=0.139657  t=3.821  p<0.001 ***
-  => POSITIVE and SIGNIFICANT within-state effect: state-years with
-     above-average firm deaths have higher SBA charge-off (within-FE).
+  FULL sample:  coef=+0.533648  SE=0.139657  t=3.821  p<0.001 ***
+  EXCL. GFC:    coef=+0.217995  SE=0.074897  p<0.01 **  (N=867)
+  GFC ONLY:     coef=+0.059019  SE=0.300867  p=0.844 (not significant)  (N=153)
+  => THE FULL-SAMPLE COEF IS GFC-DOMINATED (an adversarial crosscheck found the
+     2008-2010 window supplies ~2/3 of the identifying variation). The DEFENSIBLE
+     clean effect EXCLUDING the GFC is +0.218 (p<0.01 **) — modest
+     but real: outside the crisis, state-years with above-average firm deaths still
+     show higher SBA charge-off. WITHIN the GFC alone the effect is ~0 and NOT
+     significant, i.e. the crisis raised everyone's charge-off in lockstep rather
+     than cross-state in proportion to local business deaths. Read the validation as
+     a modest non-crisis co-movement (+0.218) PLUS a shared GFC spike,
+     not as a strong proportional cross-market tracking.
 
   Model: sba_chargeoff_rate ~ bds_estab_exit_rate | state + year
   coef=+0.446349  SE=0.114396  t=3.902  p<0.001 ***
@@ -31,9 +40,12 @@ WITHIN-STATE PANEL REGRESSION (state + year FE, clustered SE by state)
 GFC-WINDOW ALIGNMENT (2008-2010 vs non-GFC years)
   GFC SBA chargeoff:   0.0373   Non-GFC: 0.0122   Ratio: 3.06x
   GFC BDS firm_death:  0.0869   Non-GFC: 0.0742   Ratio: 1.17x
-  => GFC ALIGNED: both SBA charge-off and BDS firm deaths spike in 2008-2010.
-     This is the core external validation: the SBA proxy 'sees' the GFC as a
-     real-business-failure event, consistent with BDS measurement.
+  => GFC ALIGNED (in direction): both SBA charge-off and BDS firm deaths rise in
+     2008-2010 — the SBA proxy 'sees' the GFC as a real-business-failure event.
+     BUT the spike is MAGNITUDE-ASYMMETRIC: SBA x3.06 vs BDS x1.17,
+     i.e. SBA's selected, higher-risk borrowers are far more cyclically sensitive
+     than the business universe. The co-movement is a shared-shock level spike,
+     not proportional cross-state tracking (see the GFC-only panel coef ~0 above).
 
 HONEST DIVERGENCES AND CAVEATS
   1. BDS = ALL establishments/firms in the economy.  SBA borrowers are a

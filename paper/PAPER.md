@@ -52,6 +52,18 @@ discrete-time cloglog hazard (1.68M loans / 10.8M person-periods / 143K events, 
   to Capital One/Popular ~31%); scale non-monotone; Wisconsin's advantage is **lender composition**
   (community/regional banks), not market concentration (WI HHI 0.039 < US median 0.064), and largely
   vanishes under lender FE (−3.9pp → −1.6pp NS).
+- **Competing risks beyond the cause-specific hazard (Fine-Gray):** an IPCW-reweighted subdistribution
+  model sharpens the term reading. Loans >120 months look extremely safe per-period (cause-specific
+  HR 0.18) but have only modestly lower **lifetime** charge-off probability (subdistribution sHR 0.81,
+  p=0.03) — in the competing-risks world they cannot exit via early payoff, so long exposure keeps
+  cumulative default high (the 4.6× sHR-vs-cause-specific gap is the genuine estimand difference, not a
+  weighting artifact). Crisis-cohort subdistribution sHR 3.1. *Do not read a low per-period hazard as a
+  low lifetime default probability for long-term loans.*
+- **Nonlinear / time-varying robustness:** a random survival forest / gradient-boosted survival model
+  (C-index ~0.66) does not beat the structured hazard — nonlinearity adds little and the term-leak
+  exclusion holds. A time-varying-covariate hazard (macro entered at calendar time) shows local
+  house-price decline raising the hazard (HR up to ~3.8), but the effect is confounded with the GFC
+  calendar (the same collinearity as §7); on clean within-year variation it is ~3%.
 
 ## 4. Loss and lender economics
 Dollar-weighted loss reshuffles the count ranking (**C3**): Retail is worst per dollar (10.2%) while
@@ -82,12 +94,33 @@ The wedge's load-bearing assumption (charge-off ≈ business failure) is tested 
 - Ceiling: Sunbiz covers corps/LLCs (not sole-props/DBAs), so the proxy is validated for the formal-
   entity subset; "administratively dissolved" often = failure-to-file not literal closure; registry
   status is current, not as-of-resolution; name-only match has error (T2 robustness mitigates).
+- **Market-level benchmark (Census BDS):** aggregating SBA charge-off to state × year and matching to
+  Census establishment-exit / firm-death rates gives the aggregate complement to the FL micro-match.
+  The proxy co-moves with real business failure, but **modestly once the crisis is removed**: the
+  within-state (state+year FE) coefficient on the local firm-death rate is +0.53 over the full sample
+  but the GFC window (15% of years) supplies ~⅔ of that; **excluding the GFC it is +0.22 (p=0.004)**,
+  and *within* the GFC alone it is ≈0 (p=0.84) — the crisis lifted charge-off everywhere rather than
+  cross-state in proportion to local deaths. The GFC co-spike is also magnitude-asymmetric (SBA ×3.06
+  vs BDS ×1.17), i.e. SBA's selected borrowers are far more cyclically sensitive than the business
+  universe. So the proxy genuinely "sees" business failure, but as a modest non-crisis co-movement plus
+  a shared (outsized) downturn spike — not strong proportional tracking. Ceiling: BDS = all firms vs
+  SBA's selected subset; failure→charge-off lag; ecological (state-year) inference.
 
 ## 7. Causal cuts and the macro-vs-underwriting decomposition
 - **RDD at the $150K guarantee threshold — NULL (and invalid):** 9.7× round-number heaping (McCrary
   log-density −0.63, p=0.03), weak ~6pp first stage; discontinuity +2pp, insignificant. No credible
   guarantee-threshold effect; SBA loan amounts are too heaped to RDD. (An adversarial crosscheck
   caught and corrected an initial boundary mis-assignment that had flipped the sign.)
+- **ARRA-2009 guarantee DiD — SUGGESTIVE, NOT IDENTIFIED:** treated standard-7(a) vs an SBA-Express
+  control (flat 50% guarantee) around the FY2009–10 guarantee increase gives a +4.1pp treated×post
+  charge-off coefficient (p=0.02) — but **parallel pre-trends fail**, so it is suggestive only. Like
+  the RDD, clean guarantee-effect identification is defeated by the GFC calendar and by program-
+  composition shifts into the higher-guarantee product.
+- **Double-ML — collapses to the observational bound:** a DML attempt on the local house-price shock
+  recovers the LPM coefficient (ATE −0.13), but under the program's byte-determinism requirement the
+  flexible-ML nuisance and causal forest reduce to regularized-OLS partialling, so it is a robustness
+  check, not new identification. **Three independent clean-identification attempts — RDD, ARRA DiD,
+  Double-ML — all fail or collapse to the same observational bound.**
 - **Macro vs underwriting (C1 mechanism):** the crisis amplification is *observationally equivalent*
   between macro shock and boom-era underwriting. Entering county/MSA house-price + state-unemployment
   shocks at the sector-interaction order appears to absorb ~66% of the sector×crisis interaction — but
@@ -108,6 +141,14 @@ validation:** our 14.4%/31.6%/13.5% reconcile with SBA's published record (Loss 
 ~12% FY2008; GAO/CBO purchase rate ~2.8%/yr; Glennon-Nigro year-2 default hazard) once definitions are
 aligned (annual-%-of-UPB vs lifetime-cumulative; charge-off vs default vs purchase vs subsidy;
 snapshot vs fully-seasoned; resolved vs censoring-correct). No authoritative figure contradicts ours.
+**Formal sensitivity bounds (Oster 2019 δ; Cinelli–Hazlett 2020 robustness values)** quantify the
+observational ceiling: the headline associations (the PPP-landmark link, the Real-Estate and Finance
+crisis interactions) are statistically overwhelming (|t| 10–19) but only **moderately robust** — a
+confounder explaining ~1–2% of the residual variance in *both* treatment and outcome would overturn
+them, and Oster's δ exceeds 1 only under the optimistic Rmax = 1.3·R² (not under Rmax = 1.0). The
+**Wisconsin** lender advantage is **fragile** (δ ≈ 0.04; insignificant under cluster-robust inference),
+consistent with §3's finding that it vanishes under lender fixed effects. (With ~3,925 lender clusters
+CRV1 inference is already valid, so a few-cluster wild bootstrap is unnecessary here.)
 
 ## 9. Discussion & limits
 Honest ceilings: (i) no equity/transaction returns — §5 is a model, not an estimate; (ii) charge-off
@@ -115,9 +156,16 @@ is a lender accounting event (validated as a strong business-failure proxy for f
 not proof of closure); (iii) SBA-guaranteed-borrower selection — not a population base rate; (iv)
 pre-FY2018 the acquisition use-of-proceeds is not cleanly isolated (the acquisition-only cut is FY2018+
 and heavily censored); (v) the macro decomposition bounds, not eliminates, the underwriting residual
-(realized-shock ceiling; GFC dominates the identifying variation). Methodologically, the program is
-fully reproducible and every substantive result passed an adversarial reviewer+critic crosscheck —
-which corrected real overclaims in 12 of 13 cases.
+(realized-shock ceiling; GFC dominates the identifying variation). This last ceiling is now *measured*,
+not merely asserted: three independent clean-identification attempts (RDD, ARRA-2009 DiD, Double-ML)
+all fail or collapse to the observational bound (§7), and formal sensitivity analysis (§8) shows the
+headline associations are only moderately robust to unobserved confounding (a ~1–2% partial-R² confounder
+overturns them; Oster's δ < 1 at Rmax = 1.0). The honest reading is that this SBA universe supports rich
+description and bounded association but not clean causal identification — the data's structure, not the
+method, is binding. Methodologically, the program is fully reproducible and every substantive result
+passed an adversarial reviewer+critic crosscheck — which caught and corrected a real overclaim in **22 of
+23 cases**, a rate that is itself a caution about how readily observational results in this domain are
+overstated.
 
 ## 10. References
 [SBA 7(a)/504 FOIA; FHFA HPI; FRED; Florida Sunbiz. Kaplan & Meier 1958; Fine & Gray 1999; Allison

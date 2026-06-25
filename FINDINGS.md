@@ -960,16 +960,20 @@ are a measured ceiling, not proof. The bounds quantify, but do not eliminate, co
 
 ---
 
-## 2026-06-24 — Market-level validation (Census BDS): SBA charge-off tracks real local business-death rates (within-state panel +0.53, GFC-aligned)
+## 2026-06-24 — Market-level validation (Census BDS): SBA charge-off co-moves with real local business deaths — but the clean (non-GFC) effect is modest (+0.22); the rest is the shared GFC spike
 
 **Claim.** Aggregating SBA 7(a) charge-off to state × year and matching to Census Business Dynamics
-Statistics (BDS), the charge-off proxy co-moves with REAL local business failure. Within-state
-(state + year FE, clustered SE) a higher local firm-death rate raises SBA charge-off (**panel coef
-+0.534, p<0.001**); the pooled correlation is **+0.25** (moderate, diluted by thin early-cohort years
-2000–03 where few loans are yet at risk); and the GFC alignment is clear — SBA charge-off runs
-**×3.06** in 2008–10 vs non-crisis, while BDS firm-death runs **×1.17**, i.e. SBA's selected,
-higher-risk borrowers are *more* cyclically sensitive than the business universe. This is the
-aggregate, market-level complement to the Florida micro entity-match (§6 / C4).
+Statistics (BDS), the charge-off proxy co-moves with REAL local business failure — but a crosscheck
+showed the headline was GFC-dominated, so the honest reading is more modest. The full-sample
+within-state (state + year FE, clustered) coef is +0.534, but the 2008–10 window (15% of rows)
+supplies ~2/3 of the identifying variation: **EXCLUDING the GFC the within-state effect is +0.218
+(p=0.004) — modest but real**, while WITHIN the GFC alone it is +0.059 (p=0.84, ~zero), i.e. the
+crisis lifted charge-off everywhere rather than cross-state in proportion to local business deaths.
+Pooled r=+0.25. The GFC co-spike is also **magnitude-asymmetric** — SBA charge-off ×3.06 in 2008–10
+vs BDS firm-death ×1.17 — i.e. SBA's selected, higher-risk borrowers are far more cyclically sensitive
+than the business universe. So: a **modest non-crisis cross-market co-movement plus a shared
+(disproportionate) GFC spike** — the aggregate complement to the Florida micro entity-match (§6 / C4),
+but not strong proportional tracking.
 
 **Evidence tier.** `[PRIMARY]` (SBA FOIA + Census BDS) + `[INFERRED]`.
 
@@ -977,10 +981,12 @@ aggregate, market-level complement to the Florida micro entity-match (§6 / C4).
 cache-first so the determinism guard runs offline; charge-off-calendar-year timing). Built via
 `/cub-do` job `bds-benchmark-001`.
 
-**Strongest objection.** BDS covers ALL establishments while SBA borrowers are a selected, guaranteed,
-higher-risk subset; there is a timing lag between business failure and the lender's charge-off; the
-analysis is ecological (state-year aggregates), which can inflate apparent co-movement; and the pooled
-r is only moderate. The within-state panel coefficient is the stronger identification, but with year
-FE the GFC still supplies much of the identifying variation. Verdict: a moderate but real market-level
-external validation of the charge-off proxy — it "sees" genuine business failure, not just SBA
-administrative dynamics.
+**Strongest objection (crosscheck-driven, now quantified).** The full-sample within-state +0.534 is
+GFC-dominated — an adversarial crosscheck showed the 2008–10 window (15% of rows) supplies ~66% of the
+TWFE identifying variation; dropping it the coef falls to +0.218 and within the GFC alone it is ~0
+(p=0.84). So the headline must be the **defensible non-GFC +0.218**, not +0.534. Beyond that: BDS
+covers ALL establishments while SBA borrowers are a selected, higher-risk subset; there is a
+failure→charge-off timing lag; the analysis is ecological (state-year aggregates), which can inflate
+co-movement; pooled r is only moderate. Verdict: a **modest but real** market-level external validation
+(non-crisis co-movement +0.22) plus a shared, disproportionate GFC spike — the proxy "sees" genuine
+business failure, but the strong-tracking reading was an artifact of the crisis and is withdrawn.

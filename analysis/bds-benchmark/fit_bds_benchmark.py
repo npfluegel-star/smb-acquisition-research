@@ -281,6 +281,24 @@ coef_m2, se_m2, t_m2, p_m2 = extract_coef(m2, "bds_estab_exit_rate")
 print(f"  M1 bds_firm_death_rate:  coef={coef_m1}  SE={se_m1}  t={t_m1}  p={p_m1}")
 print(f"  M2 bds_estab_exit_rate:  coef={coef_m2}  SE={se_m2}  t={t_m2}  p={p_m2}")
 
+# Robustness (crosscheck-driven): the full-sample within-state coef is GFC-dominated
+# (the 2008-2010 window supplies ~2/3 of the identifying variation). Re-fit excluding
+# the GFC window (the DEFENSIBLE clean-variation effect) and on the GFC window alone.
+reg_nogfc = reg_df[~reg_df["year"].isin(GFC_YEARS)]
+reg_gfconly = reg_df[reg_df["year"].isin(GFC_YEARS)]
+m1_nogfc = pf.feols(
+    "sba_chargeoff_rate ~ bds_firm_death_rate | state + year",
+    data=reg_nogfc, vcov={"CRV1": "state"},
+)
+m1_gfconly = pf.feols(
+    "sba_chargeoff_rate ~ bds_firm_death_rate | state + year",
+    data=reg_gfconly, vcov={"CRV1": "state"},
+)
+coef_nogfc, se_nogfc, t_nogfc, p_nogfc = extract_coef(m1_nogfc, "bds_firm_death_rate")
+coef_gfconly, se_gfconly, t_gfconly, p_gfconly = extract_coef(m1_gfconly, "bds_firm_death_rate")
+print(f"  M1 no-GFC:   coef={coef_nogfc}  SE={se_nogfc}  p={p_nogfc}  (N={len(reg_nogfc)})")
+print(f"  M1 GFC-only: coef={coef_gfconly}  SE={se_gfconly}  p={p_gfconly}  (N={len(reg_gfconly)})")
+
 # ---------------------------------------------------------------------------
 # 7. GFC-window alignment
 # ---------------------------------------------------------------------------
@@ -365,6 +383,19 @@ stats_rows = [
         "value": round(coef_m2, 6),
         "se_or_n": round(se_m2, 6),
         "detail": f"feols(sba_chargeoff_rate~bds_estab_exit_rate|state+year); CRV1 state; t={t_m2}; p={p_m2}",
+    },
+    # Within-state panel EXCLUDING the GFC window (the defensible clean-variation effect)
+    {
+        "metric": "panel_coef_firm_death_nogfc",
+        "value": round(coef_nogfc, 6),
+        "se_or_n": round(se_nogfc, 6),
+        "detail": f"feols ... |state+year EXCLUDING 2008-2010; CRV1 state; t={t_nogfc}; p={p_nogfc}; N={len(reg_nogfc)}",
+    },
+    {
+        "metric": "panel_coef_firm_death_gfconly",
+        "value": round(coef_gfconly, 6),
+        "se_or_n": round(se_gfconly, 6),
+        "detail": f"feols ... |state+year GFC ONLY (2008-2010); CRV1 state; t={t_gfconly}; p={p_gfconly}; N={len(reg_gfconly)}",
     },
     # GFC alignment
     {
@@ -457,16 +488,18 @@ with open(OUT_SUMMARY_TXT, "w") as f:
 
     f.write("WITHIN-STATE PANEL REGRESSION (state + year FE, clustered SE by state)\n")
     f.write("  Model: sba_chargeoff_rate ~ bds_firm_death_rate | state + year\n")
-    f.write(f"  coef={coef_m1:+.6f}  SE={se_m1:.6f}  t={t_m1:.3f}  {sig_label(p_m1)}\n")
-    if p_m1 < 0.05 and coef_m1 > 0:
-        f.write("  => POSITIVE and SIGNIFICANT within-state effect: state-years with\n")
-        f.write("     above-average firm deaths have higher SBA charge-off (within-FE).\n")
-    elif p_m1 < 0.10 and coef_m1 > 0:
-        f.write("  => Marginally positive within-state effect (p<0.10).\n")
-    elif coef_m1 <= 0:
-        f.write("  => Non-positive or negative within-state coefficient — weaker validation.\n")
-    else:
-        f.write("  => Positive but not significant at 5% (may reflect limited within-state variation).\n")
+    f.write(f"  FULL sample:  coef={coef_m1:+.6f}  SE={se_m1:.6f}  t={t_m1:.3f}  {sig_label(p_m1)}\n")
+    f.write(f"  EXCL. GFC:    coef={coef_nogfc:+.6f}  SE={se_nogfc:.6f}  {sig_label(p_nogfc)}  (N={len(reg_nogfc)})\n")
+    f.write(f"  GFC ONLY:     coef={coef_gfconly:+.6f}  SE={se_gfconly:.6f}  {sig_label(p_gfconly)}  (N={len(reg_gfconly)})\n")
+    f.write("  => THE FULL-SAMPLE COEF IS GFC-DOMINATED (an adversarial crosscheck found the\n")
+    f.write("     2008-2010 window supplies ~2/3 of the identifying variation). The DEFENSIBLE\n")
+    f.write(f"     clean effect EXCLUDING the GFC is +{coef_nogfc:.3f} ({sig_label(p_nogfc)}) — modest\n")
+    f.write("     but real: outside the crisis, state-years with above-average firm deaths still\n")
+    f.write("     show higher SBA charge-off. WITHIN the GFC alone the effect is ~0 and NOT\n")
+    f.write("     significant, i.e. the crisis raised everyone's charge-off in lockstep rather\n")
+    f.write("     than cross-state in proportion to local business deaths. Read the validation as\n")
+    f.write(f"     a modest non-crisis co-movement (+{coef_nogfc:.3f}) PLUS a shared GFC spike,\n")
+    f.write("     not as a strong proportional cross-market tracking.\n")
     f.write("\n")
     f.write("  Model: sba_chargeoff_rate ~ bds_estab_exit_rate | state + year\n")
     f.write(f"  coef={coef_m2:+.6f}  SE={se_m2:.6f}  t={t_m2:.3f}  {sig_label(p_m2)}\n\n")
@@ -477,9 +510,12 @@ with open(OUT_SUMMARY_TXT, "w") as f:
     f.write(f"  GFC BDS firm_death:  {gfc_firm_mean:.4f}   Non-GFC: {non_gfc_firm_mean:.4f}   "
             f"Ratio: {gfc_ratio_firm}x\n")
     if gfc_aligned:
-        f.write("  => GFC ALIGNED: both SBA charge-off and BDS firm deaths spike in 2008-2010.\n")
-        f.write("     This is the core external validation: the SBA proxy 'sees' the GFC as a\n")
-        f.write("     real-business-failure event, consistent with BDS measurement.\n")
+        f.write("  => GFC ALIGNED (in direction): both SBA charge-off and BDS firm deaths rise in\n")
+        f.write("     2008-2010 — the SBA proxy 'sees' the GFC as a real-business-failure event.\n")
+        f.write(f"     BUT the spike is MAGNITUDE-ASYMMETRIC: SBA x{gfc_ratio_sba} vs BDS x{gfc_ratio_firm},\n")
+        f.write("     i.e. SBA's selected, higher-risk borrowers are far more cyclically sensitive\n")
+        f.write("     than the business universe. The co-movement is a shared-shock level spike,\n")
+        f.write("     not proportional cross-state tracking (see the GFC-only panel coef ~0 above).\n")
     else:
         f.write("  => GFC NOT ALIGNED: SBA charge-off does not co-spike with BDS during GFC.\n")
         f.write("     This is disconfirming: suggests proxy does not track real business deaths.\n")
@@ -590,9 +626,16 @@ with open(OUT_SUMMARY_MD, "w") as f:
     f.write("|---------|-------|-------------|\n")
     f.write(f"| Pooled r(SBA, BDS firm_death) | {r_firm_r:+.4f} | {sig_label(p_firm_r)} |\n")
     f.write(f"| Pooled r(SBA, BDS estab_exit) | {r_exit_r:+.4f} | {sig_label(p_exit_r)} |\n")
-    f.write(f"| Within-state panel coef (firm_death) | {coef_m1:+.4f} | {sig_label(p_m1)} |\n")
+    f.write(f"| Within-state panel coef (firm_death), FULL | {coef_m1:+.4f} | {sig_label(p_m1)} |\n")
+    f.write(f"| — same, EXCLUDING GFC 2008-2010 (defensible) | {coef_nogfc:+.4f} | {sig_label(p_nogfc)} |\n")
+    f.write(f"| — same, GFC-window ONLY | {coef_gfconly:+.4f} | {sig_label(p_gfconly)} |\n")
     f.write(f"| Within-state panel coef (estab_exit) | {coef_m2:+.4f} | {sig_label(p_m2)} |\n")
     f.write(f"| State-year observations | {N} | |\n\n")
+    f.write("**The full-sample +0.53 is GFC-dominated** (an adversarial crosscheck found 2008-2010\n")
+    f.write("supplies ~2/3 of the identifying variation). The defensible clean effect EXCLUDING the\n")
+    f.write(f"GFC is **{coef_nogfc:+.3f}** ({sig_label(p_nogfc)}) — modest but real; within the GFC alone the\n")
+    f.write("cross-state effect is ~0 (the crisis lifted charge-off everywhere, not in proportion to\n")
+    f.write("local business deaths). Read this as modest non-crisis co-movement plus a shared GFC spike.\n\n")
     f.write("Within-state panel: `feols(sba_chargeoff_rate ~ bds_firm_death_rate | state + year)`;\n")
     f.write("CRV1 SEs clustered by state. Two-way FE absorbs state-level mean differences and\n")
     f.write("macro year effects; coefficient identifies whether *within-state, within-year*\n")

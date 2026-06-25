@@ -1,0 +1,19 @@
+goal: >
+  Fix the IPCW bug in analysis/fine-gray/fit_fine_gray.py and re-run. A crosscheck found the
+  subdistribution-hazard weights use 1/G(p) for extended (post-PIF) person-periods, but the correct
+  Fine-Gray IPCW weight is G(K_pif)/G(p) where G is the KM of the censoring distribution and K_pif is
+  the period the competing event (PIF) occurred — using 1/G(p) treats all PIF as occurring at t=0 and
+  inflates late-PIF weights (up to ~31%). Fix the formula, re-run, and reconcile the disconfirming
+  D2 check (sHR/csHR>3x) honestly.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/fine-gray/fine_gray_coefs.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "fit_fine_gray.py: for each loan whose competing event (PIF) occurs in period K_pif, the extended subdistribution risk-set person-periods p>K_pif get IPCW weight = G(K_pif)/G(p) (NOT 1/G(p)), where G is the KM survival of the CENSORING distribution evaluated at the period boundary. Subjects censored are removed. (CHGOFF subjects: standard weight 1 up to event; PIF subjects: weight 1 up to K_pif then G(K_pif)/G(p) after.) Document the formula in a comment with the Fine-Gray/IPCW reference."
+  - "Re-run regenerates fine_gray_coefs.csv with the CORRECTED sHRs. Update model_summary.txt + summary.md to (a) report the corrected sHRs, (b) HONESTLY report the D2 check: if any sHR/csHR ratio still exceeds 3x (e.g. the >120mo term), STATE it and interpret it (genuine competing-risk dynamics for long-term loans vs a residual concern), do NOT falsely claim 'no term differs >3x', (c) QUALIFY any sHR with p>=0.05 as not significant (e.g. the >120mo bucket if still ~0.054), (d) add the cause-specific HR comparison for the crisis covariate."
+  - "model_summary.txt + summary.md reflect the corrected numbers + honest D2 + significance qualifications. README hypothesis/disconfirming intact."
+  - "Determinism guard passes byte-for-byte; fit_fine_gray.py stays in SCRIPTS."
+constraints:
+  - "Repo-relative paths only; deterministic (round; stable ORDER BY; reproduce byte-for-byte)."
+  - "Only modify analysis/fine-gray/* (fix the IPCW formula + the writeups). Do NOT touch other analyses."
+  - "Be honest: if the corrected term sHR still trips D2 or is non-significant, say so plainly."
+max_iterations: 6

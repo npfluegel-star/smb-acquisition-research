@@ -3,6 +3,8 @@ pooled_corr_sba_firm_death,0.2514,3.64e-16,"Pearson r(sba_chargeoff_rate, bds_fi
 pooled_corr_sba_estab_exit,0.1786,9.21e-09,"Pearson r(sba_chargeoff_rate, bds_estab_exit_rate); p=9.21e-09; N=1020"
 panel_coef_firm_death,0.533648,0.139657,feols(sba_chargeoff_rate~bds_firm_death_rate|state+year); CRV1 state; t=3.821133; p=0.000133
 panel_coef_estab_exit,0.446349,0.114396,feols(sba_chargeoff_rate~bds_estab_exit_rate|state+year); CRV1 state; t=3.901789; p=9.5e-05
+panel_coef_firm_death_nogfc,0.217995,0.074897,feols ... |state+year EXCLUDING 2008-2010; CRV1 state; t=2.910597; p=0.003607; N=867
+panel_coef_firm_death_gfconly,0.059019,0.300867,feols ... |state+year GFC ONLY (2008-2010); CRV1 state; t=0.196163; p=0.844483; N=153
 gfc_mean_sba_chargeoff,0.0373,153,mean sba_chargeoff_rate in GFC years (2008-2010); N=153 state-years
 non_gfc_mean_sba_chargeoff,0.0122,867,mean sba_chargeoff_rate outside GFC (all other years); N=867 state-years
 gfc_mean_bds_firm_death,0.0869,153,mean bds_firm_death_rate in GFC years (2008-2010); N=153 state-years

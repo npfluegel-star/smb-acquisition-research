@@ -32,3 +32,9 @@ data/raw/macro/
 
 data/raw/ppp/
 data/raw/registries/
+
+# BDS raw cache (regenerable via fetch_bds.py + Census API)
+data/raw/bds/
+
+# cub session-state DB (local tooling)
+.cub/

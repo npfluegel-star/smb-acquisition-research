@@ -1,0 +1,20 @@
+goal: >
+  Build analysis/fine-gray/ — a covariate competing-risks model for the SUBDISTRIBUTION hazard of
+  charge-off (Fine-Gray), i.e. covariate effects on the CUMULATIVE INCIDENCE of charge-off in the
+  presence of the competing risk (paid-in-full). Our prior survival work has nonparametric
+  Aalen-Johansen CIF + a cause-specific cloglog hazard, but NOT a covariate subdistribution model —
+  this fills that gap and tells us what drives the lifetime PROBABILITY of charge-off (not just the
+  instantaneous cause-specific rate).
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/fine-gray/fine_gray_coefs.csv && head -1 analysis/fine-gray/fine_gray_coefs.csv | grep -qi 'shr\\|coef\\|sector\\|term'"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/fine-gray/fit_fine_gray.py implements the Fine-Gray subdistribution hazard via IPCW-reweighted discrete-time cloglog (the standard person-period equivalent): build person-period cells as in analysis/hazard-model/fit_hazard.py, but KEEP subjects who experienced the COMPETING event (PIF) in the risk set after their event with IPCW weights (weight = inverse probability of remaining uncensored, from a Kaplan-Meier of the censoring distribution). Fit cloglog on the weighted person-periods. Covariates: C(naics2), log_approval, C(term_bucket), C(collateral), C(revolver), and a crisis (fy 2005-2009) flag. (This yields subdistribution hazard ratios for the charge-off CIF.)"
+  - "fine_gray_coefs.csv — subdistribution hazard ratios (sHR = exp(coef)) with se/z/p/CI for each covariate (sector, term, collateral, revolver, size, crisis). Header contains 'shr'/'coef'/'sector'/'term'. Compare the sHR to the CAUSE-SPECIFIC HR from analysis/hazard-model (note where they differ — sector effects on the subdistribution vs the instantaneous hazard)."
+  - "model_summary.txt — what drives the lifetime CHARGE-OFF PROBABILITY (subdistribution): the key sHRs; how they differ from the cause-specific hazard (e.g. a covariate that speeds payoff lowers the charge-off CIF even with no effect on the cause-specific charge-off rate); the crisis sHR; interpretation."
+  - "README.md (hypothesis + disconfirming up front: the subdistribution (CIF) sector/structure effects are broadly consistent with the cause-specific hazard but ATTENUATED/shifted because covariates that accelerate payoff reduce the charge-off CIF; DISCONFIRM = sHR identical to cause-specific HR [no competing-risk distinction] or wildly different [implementation error]) and summary.md (the sHR table + cause-specific comparison; honest ceiling: IPCW assumes correct censoring model; discrete-time approximation; resolved+censored; the IPCW-cloglog is the person-period equivalent of Fine-Gray, document the equivalence)."
+  - "fit_fine_gray.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (round; stable ORDER BY; reproduce byte-for-byte). duckdb cell aggregation (no full person-period materialization); statsmodels cloglog GLM with frequency/IPCW weights."
+  - "Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/fine-gray/* and the one SCRIPTS line."
+max_iterations: 6

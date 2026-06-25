@@ -28,6 +28,11 @@ default-prediction model look 96% accurate when the honest number is ~61%. And i
 Of SBA 7(a) loans made FY2000–2015, about **14%** ultimately charge off (13.5% once you properly
 account for loans still open). The bad news comes **early**: the median charge-off happens ~4 years
 in, and you've largely learned your fate by year 8. So the first few years are when you find out.
+One subtlety the survival math adds: a **long-term loan looks far safer year-to-year than it really is
+over its whole life.** A 25-year loan has a very low charge-off rate in any single year, but it's
+exposed for so long — and can't "graduate" early the way a short loan does by paying off — that its
+*lifetime* odds of charging off are only modestly lower than a short loan's, not dramatically lower as
+the annual rate suggests. Don't mistake a calm yearly number for a safe loan.
 
 ## Ch.4 — When you buy beats what you buy
 The single biggest driver of whether your loan goes bad is **the year you bought** — the vintage. The
@@ -38,7 +43,12 @@ and Finance hit hardest. And the restaurant myth is wrong — Accommodation & Fo
 about *average*, not worst. The genuinely dangerous pockets were finance/real-estate intermediaries in
 the boom. Bottom line for a buyer: **macro timing and the local economy you're buying into matter more
 than the industry label** — and we can show the vintage effect is, mechanically, the realized local
-house-price and unemployment path each cohort lived through.
+house-price and unemployment path each cohort lived through. We tried hard to pin this down *causally*
+— a natural experiment around the 2009 stimulus guarantee increase, a regression-discontinuity at a
+loan-size threshold, and a machine-learning causal estimator — and every one either failed its own
+validity test or simply reproduced the plain correlation. That's the honest ceiling: in this data the
+crisis and the local economy are so entangled that we can *bound* the macro story but not prove it
+clean. Treat the patterns as strong associations, not laboratory-grade cause and effect.
 
 ## Ch.5 — Frequency vs severity: what a default actually costs
 Defaulting often isn't the same as losing a lot. **Retail** loses the most *per dollar* lent; **Real
@@ -68,6 +78,15 @@ careful buyer should keep: the registry only covers formal corporations/LLCs (no
 and "inactive" sometimes just means a missed annual filing — so it's a strong proxy, not literal proof
 of closure. But the core assumption of this whole book now stands on real evidence, not faith.
 
+We also checked it from 30,000 feet. Matching SBA charge-off rates to Census data on *actual* business
+deaths across every state and year, the two move together — but mostly because both exploded in the
+2008–2010 crisis. Strip the crisis out and the link is real but modest: in normal years, states where
+more businesses were dying did see somewhat more SBA charge-offs, not dramatically more. And notably,
+SBA borrowers' charge-offs spiked about three times in the crisis while the broad business-death rate
+rose only about a sixth — these government-backed borrowers are far more sensitive to a downturn than
+the average business. So the loan record tracks real failure both up close (Florida) and at the market
+level, but the market-level link is honest and moderate, not a perfect mirror.
+
 ## Ch.8 — Reading a deal
 Turning the base rates into a checklist. **Weight macro timing and the local economy heavily** — you
 are most exposed where and when house prices and employment can fall hard (a downturn roughly doubles
@@ -76,11 +95,20 @@ restaurants or over-trust real estate (it defaults often). **Demand a return tha
 vintage**, because the premium is downturn compensation. **Mind the lender** — community/regional banks
 show materially lower loss rates than the highest-volume national SBA shops. And know the limits: these
 are SBA-underwritten borrowers (selected), the equity return is modeled not measured, and your specific
-deal can always differ from the base rate.
+deal can always differ from the base rate. One last honesty note: we threw the modern causal-inference
+toolkit at this data — natural experiments, machine learning, formal sensitivity bounds — and it mostly
+confirmed that these are *strong associations*, not airtight cause-and-effect. The one confident-sounding
+result that softened under scrutiny was the lender-skill story: the "Wisconsin lenders are better" edge
+turns fragile once you account for *which* lenders happen to operate there. Trust the broad patterns;
+stay humble about precise causal magnitudes.
 
 ## Appendix — Methods & reproducibility
-Survival/competing-risks (Kaplan–Meier, Aalen–Johansen), discrete-time hazard (cloglog), fixed-effects
-LPMs (lender-clustered), the macro panel (FHFA HPI + FRED), and the Florida entity match — all
-deterministic and re-runnable (verify_determinism.sh). Every figure has a tiered FINDINGS entry with
-its strongest objection; 12 of 13 substantive results had an overclaim corrected by an adversarial
-crosscheck. See docs/METHODS.md.
+Survival/competing-risks (Kaplan–Meier, Aalen–Johansen), discrete-time hazard (cloglog), the Fine–Gray
+competing-risks subdistribution, random-survival-forest / gradient-boosted survival and time-varying-
+covariate hazards, fixed-effects LPMs (lender-clustered), the ARRA-2009 difference-in-differences and
+Double-ML causal attempts, the macro panel (FHFA HPI + FRED), the Florida entity match, the Census BDS
+market benchmark, and Oster / Cinelli–Hazlett sensitivity bounds — all deterministic and re-runnable
+(verify_determinism.sh). Every figure has a tiered FINDINGS entry with its strongest objection; **22 of
+23 substantive results had an overclaim caught and corrected by an adversarial crosscheck** — a rate
+that is itself a caution about how easily observational results in this domain are overstated. See
+docs/METHODS.md.

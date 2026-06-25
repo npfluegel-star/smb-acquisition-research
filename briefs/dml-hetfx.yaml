@@ -1,0 +1,21 @@
+goal: >
+  Build analysis/dml-hetfx/ — Double/Debiased ML + causal forest (econml) for the effect of the local
+  house-price shock (dHPI_3yr) on charge-off, with ML-partialled-out confounders and HETEROGENEOUS
+  effects (which loans are most sensitive to local house prices). A flexible, valid-inference
+  complement to the LPM macro-mechanism: estimate the partial effect of dHPI on charge-off robustly
+  (ML nuisance) and its variation across sector/size (CATE). Framed honestly as a conditional
+  association under unconfoundedness (the realized-shock + selection caveats carry over), NOT proof.
+check_command: "SMB_DATA_DIR=/Users/nick/research/smb-acquisition/data SMB_PY=/Users/nick/research/smb-acquisition/.venv/bin/python bash analysis/verify_determinism.sh && test -f analysis/dml-hetfx/dml_ate.csv && test -f analysis/dml-hetfx/cate_by_group.csv"
+target_dir: /Users/nick/research/smb-acquisition
+acceptance_criteria:
+  - "analysis/dml-hetfx/fit_dml.py builds the resolved 7(a) cohort + local-shock join like analysis/macro-mechanism (loan -> geo_crosswalk -> macro_panel for dHPI_3yr; cohort.RESOLVED+VALID_NAICS2, fy 2000-2015, chgoff). Treatment T = dHPI_3yr (continuous local house-price shock). Outcome Y = chgoff. Confounders X/W = log_approval, guarantee_fraction, init_rate, C(naics2), C(term_bucket), C(collateral), C(revolver), fy. Fit econml LinearDML (or CausalForestDML) with gradient-boosted nuisance models (fixed random_state; cross-fitting seeded). SUBSAMPLE (seeded, e.g. 200k) if needed for tractability; note it."
+  - "dml_ate.csv — the DML average treatment effect of dHPI_3yr on charge-off: ate, se, ci_low, ci_high, p (with valid DML inference). (Compare to the macro-hpi LPM coef ~-0.149.) Header includes 'ate'/'effect'."
+  - "cate_by_group.csv — heterogeneous effect (CATE) of dHPI_3yr by subgroup: the estimated effect within each 2-digit sector (and/or loan-size quartile) with CIs — which sectors/sizes are MOST sensitive to local house prices (expect Real Estate/Construction most negative). Columns: group, cate, se, ci_low, ci_high."
+  - "model_summary.txt — the DML ATE of the local house-price shock on charge-off (sign/magnitude vs the LPM); the heterogeneity (most/least sensitive sectors/sizes); whether DML (flexible nuisance) materially changes the estimate vs the linear model."
+  - "README.md (hypothesis + disconfirming up front: the DML ATE of dHPI_3yr on charge-off is negative and significant [price declines raise charge-off], close to the LPM, with the largest CATEs for property-exposed sectors; DISCONFIRM = DML ATE ~0 or opposite sign [the LPM association was a linearity artifact]) and summary.md (ATE + CATE; honest ceiling: dHPI is a REALIZED forward shock so this is a conditional association under unconfoundedness, NOT causal; selection; resolved-only; subsample noted; cross-fitting seeds)."
+  - "fit_dml.py added to SCRIPTS in analysis/verify_determinism.sh; guard passes byte-for-byte (fixed seeds; round; if econml has residual nondeterminism, round estimates to absorb it)."
+constraints:
+  - "Repo-relative paths only (data via analysis/_lib/paths.py); absolute paths only in the check command."
+  - "Deterministic (fixed random_state in DML + nuisance + cross-fit; round; reproduce byte-for-byte). econml + duckdb."
+  - "Frame as conditional association under unconfoundedness, NOT causal (realized-shock + selection). Module docstring with hypothesis + disconfirming. Do NOT modify other analysis folders/outputs; only add analysis/dml-hetfx/* and the one SCRIPTS line."
+max_iterations: 6

@@ -6,9 +6,17 @@
 |---------|-------|-------------|
 | Pooled r(SBA, BDS firm_death) | +0.2514 | p<0.001 *** |
 | Pooled r(SBA, BDS estab_exit) | +0.1786 | p<0.001 *** |
-| Within-state panel coef (firm_death) | +0.5336 | p<0.001 *** |
+| Within-state panel coef (firm_death), FULL | +0.5336 | p<0.001 *** |
+| — same, EXCLUDING GFC 2008-2010 (defensible) | +0.2180 | p<0.01 ** |
+| — same, GFC-window ONLY | +0.0590 | p=0.844 (not significant) |
 | Within-state panel coef (estab_exit) | +0.4463 | p<0.001 *** |
 | State-year observations | 1020 | |
+
+**The full-sample +0.53 is GFC-dominated** (an adversarial crosscheck found 2008-2010
+supplies ~2/3 of the identifying variation). The defensible clean effect EXCLUDING the
+GFC is **+0.218** (p<0.01 **) — modest but real; within the GFC alone the
+cross-state effect is ~0 (the crisis lifted charge-off everywhere, not in proportion to
+local business deaths). Read this as modest non-crisis co-movement plus a shared GFC spike.
 
 Within-state panel: `feols(sba_chargeoff_rate ~ bds_firm_death_rate | state + year)`;
 CRV1 SEs clustered by state. Two-way FE absorbs state-level mean differences and
