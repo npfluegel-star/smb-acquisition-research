@@ -1,0 +1,11 @@
+component,value,detail
+sigma_lender_raw,0.742378,Lender random-effect SD (logit scale) — unconditional (C(p) only)
+sigma_lender_adjusted,0.444827,Lender random-effect SD (logit scale) — adjusted for vintage + NAICS2 + size + term + collateral + revolver
+var_share_explained_by_covariates,0.640969,Fraction of raw between-lender variance explained by borrower/loan/vintage composition = 1 - sigma_adj^2/sigma_raw^2
+implied_p10_p90_OR_raw,6.70507,Implied P10-P90 lender odds ratio (unconditional) = exp(2 * 1.2816 * sigma_raw)
+implied_p10_p90_OR_adjusted,3.127334,Implied P10-P90 lender odds ratio (covariate-adjusted) = exp(2 * 1.2816 * sigma_adj)
+var_observed_raw,0.626639,"Weighted variance of lender logit residuals, unconditional"
+var_observed_adjusted,0.273385,"Weighted variance of lender logit residuals, covariate-adjusted"
+mean_sampling_var_raw,0.075513,"Mean Binomial sampling variance on logit scale (delta method), unconditional"
+mean_sampling_var_adjusted,0.075513,"Mean Binomial sampling variance on logit scale (delta method), adjusted"
+n_lenders_in_estimation,4761,Distinct lenders with >= 10 person-period exposures

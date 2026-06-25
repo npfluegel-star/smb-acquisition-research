@@ -1,0 +1,65 @@
+========================================================================
+SBA 7(a) Frailty / Shared-Lender-Effect Discrete-Time Hazard
+Engine: Variance-Components Method-of-Moments (MOM) Fallback
+========================================================================
+
+QUESTION: Is the ~10x raw cross-lender charge-off spread real underwriting
+skill/strategy, or is it mostly borrower/loan/geography composition?
+
+ENGINE NOTE
+  BinomialBayesMixedGLM (statsmodels VB) was evaluated but is infeasible:
+  - requires individual 0/1 observations (cannot accept aggregated counts)
+  - 10.8M person-period rows x 5,340 lenders x full covariate set
+    would take hours per run and give non-deterministic VB results.
+  The MOM variance-components path is documented in the GOAL as the
+  intended fallback; it is closed-form and fully deterministic.
+
+DATA
+  Loans (risk set):             899,235 (approx)
+  Person-periods (exposures): 10,790,827
+  Charge-offs (events):          143,075
+  Distinct lenders (bankname):     5,340
+  Lenders in variance est.         4,761  (>= 10 exposures)
+
+FIXED-EFFECTS MODELS (basis for residuals)
+  UNCONDITIONAL: logit(h) ~ C(p)
+    converged: True  deviance: 281330.18
+
+  ADJUSTED: logit(h) ~ C(p) + C(fy_bucket) + C(naics2) + C(size_q)
+            + C(term_bucket) + C(collateral) + C(revolver)
+    converged: True  deviance: 117228.58
+
+VARIANCE-COMPONENTS RESULTS
+  sigma_lender_raw      = 0.742378  (logit scale)
+  sigma_lender_adjusted = 0.444827  (logit scale)
+  var_share_explained   = 0.640969  (64.1% of lender variance from composition)
+
+  Between-lender variance (raw):       0.55112549
+  Between-lender variance (adjusted):  0.19787112
+  Mean sampling variance (raw):        0.07551349
+  Mean sampling variance (adjusted):   0.07551349
+
+INTERPRETABLE SPREAD (P10-P90 lender odds ratio)
+  Unconditional OR:        6.7051  (raw lender spread in charge-off propensity)
+  Covariate-adjusted OR:   3.1273  (genuine lender effect after borrower/loan mix)
+
+HYPOTHESIS ASSESSMENT
+  D1 NOT triggered: sigma_adj = 0.4448 > 0.05; genuine lender effect survives.
+  D2 NOT triggered: 64.1% of variance explained by composition.
+
+HONEST INTERPRETATION
+  - The raw P10-P90 lender OR of 6.7x reflects a very wide spread in
+    apparent lender performance.
+  - After adjusting for what each lender lends on (vintage cohort, sector,
+    loan size, term structure, collateral, revolving status), the P10-P90 OR
+    shrinks to 3.1x — 64.1% of raw lender variance is composition.
+  - The RESIDUAL lender random effect (sigma_adj = 0.4448) reflects a
+    genuine spread in lender performance that is NOT explained by the
+    observed covariates in this dataset.
+  - CAUTION: bankname is the current ASSIGNEE, not the originating lender.
+    Loan transfers attenuate the lender effect toward zero — true lender
+    heterogeneity may be even larger than estimated here.
+  - CAUTION: the lender RE absorbs underwriting skill AND borrower selection.
+    It is an upper bound on the lender skill effect, not a causal estimate.
+  - The MOM estimator uses a delta-method sampling variance correction.
+    Lenders with < 10 exposures are excluded from estimation.
