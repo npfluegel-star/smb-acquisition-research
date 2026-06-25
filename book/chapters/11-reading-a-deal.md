@@ -15,7 +15,7 @@ what you are about to sign. And then you are going to sign it.
 The question this book was built to answer is: when that moment comes, what should you actually
 know?
 
-Ten chapters of data, three failed causal identification strategies, one legendary Wisconsin pilot
+Ten chapters of data, four failed causal identification strategies, one legendary Wisconsin pilot
 with nine observations, nearly twenty-two thousand Florida borrowers matched to a state business
 registry, and a running feud with an adversarial fact-checker who caught us overclaiming in
 twenty-five of our twenty-six analytical passes — all of it was, in the end, in service of that
