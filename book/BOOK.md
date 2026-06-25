@@ -1,5 +1,5 @@
-# What Are You Actually Buying?
-## The Economics of Small-Business Acquisition
+# Buy Then Pray
+## An Honest Field Guide to Buying a Small Business
 
 *A narrative companion to a reproducible research program built on the full SBA 7(a)/504 FOIA loan universe (~1.9M loans). Every number traces to the data and to FINDINGS.md; people and individual deals named in scenes (Dave, Maria, "the broker") are clearly-labeled illustrative composites stitched from loan-level medians — not real borrowers. Real lenders, sectors, states, and vintages are real. The research, the methods, and the honest caveats live in /analysis, FINDINGS.md, and paper/PAPER.md.*
 

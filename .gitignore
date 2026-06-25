@@ -41,3 +41,6 @@ data/raw/bds/
 
 # CBP raw cache (regenerable via fetch_cbp.py + Census API)
 data/raw/cbp/
+
+# PDF build intermediates (regenerable via book/build_pdf.py)
+book/build/
