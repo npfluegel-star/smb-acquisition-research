@@ -1,0 +1,58 @@
+========================================================================
+SBA 7(a) CHARGE-OFF vs BDS BUSINESS DEATHS — Market-Level Validation
+========================================================================
+
+QUESTION
+  Does the SBA 7(a) annual charge-off rate (state x calendar year) track
+  real local establishment-exit / firm-death rates from Census BDS?
+  If yes: SBA charge-off reflects genuine business failure (market-level).
+  If no:  proxy driven by SBA-specific dynamics (administrative, programmatic).
+
+DATA
+  SBA cohort: approval FY 2000-2015; resolved loans only.
+  BDS: Census BDS state x year 2000-2019; 51 geo units (50 states + DC).
+  Joint panel (inner join): N=1020 state-year obs.
+    States in panel: 51
+    Years covered:   2000-2019
+
+POOLED CORRELATIONS (no fixed effects)
+  r(SBA, BDS firm_death): +0.2514  p<0.001 ***
+  r(SBA, BDS estab_exit): +0.1786  p<0.001 ***
+
+WITHIN-STATE PANEL REGRESSION (state + year FE, clustered SE by state)
+  Model: sba_chargeoff_rate ~ bds_firm_death_rate | state + year
+  coef=+0.533648  SE=0.139657  t=3.821  p<0.001 ***
+  => POSITIVE and SIGNIFICANT within-state effect: state-years with
+     above-average firm deaths have higher SBA charge-off (within-FE).
+
+  Model: sba_chargeoff_rate ~ bds_estab_exit_rate | state + year
+  coef=+0.446349  SE=0.114396  t=3.902  p<0.001 ***
+
+GFC-WINDOW ALIGNMENT (2008-2010 vs non-GFC years)
+  GFC SBA chargeoff:   0.0373   Non-GFC: 0.0122   Ratio: 3.06x
+  GFC BDS firm_death:  0.0869   Non-GFC: 0.0742   Ratio: 1.17x
+  => GFC ALIGNED: both SBA charge-off and BDS firm deaths spike in 2008-2010.
+     This is the core external validation: the SBA proxy 'sees' the GFC as a
+     real-business-failure event, consistent with BDS measurement.
+
+HONEST DIVERGENCES AND CAVEATS
+  1. BDS = ALL establishments/firms in the economy.  SBA borrowers are a
+     selected, credit-constrained subset with higher baseline failure risk.
+     The LEVEL of SBA charge-off will exceed BDS firm-death rates.
+  2. Timing lag: business failure -> lender workout -> formal charge-off
+     typically takes 6-18 months, so the SBA peak may lag the BDS peak.
+  3. BDS measures place-of-establishment; SBA projectstate is the project
+     location.  Mostly aligned but not identical for multi-state firms.
+  4. Ecological correlation: state-year aggregation can inflate correlations
+     relative to loan-level analysis (ecological fallacy risk).
+  5. BDS does not cover territories (PR, GU, VI etc.); SBA does.  Inner
+     join cleanly excludes these.
+  6. The at-risk denominator uses the FY2000-2015 approval cohort only;
+     earlier and later loans are excluded, so the rate is within-cohort,
+     not portfolio-wide.
+
+VERDICT
+  MODERATE VALIDATION: GFC aligned; some positive co-movement;
+  pooled r=+0.251; within-state coef=+0.5336.
+  Some evidence SBA charge-off tracks genuine business distress,
+  but the co-movement is not uniformly strong across states/years.

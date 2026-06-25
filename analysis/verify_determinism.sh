@@ -38,6 +38,8 @@ SCRIPTS=(
   "analysis/fine-gray/fit_fine_gray.py"
   "analysis/dml-hetfx/fit_dml.py"
   "analysis/sensitivity/fit_sensitivity.py"
+  "analysis/bds-benchmark/fetch_bds.py"
+  "analysis/bds-benchmark/fit_bds_benchmark.py"
 )
 
 hash_csvs() { find analysis -name '*.csv' -type f | sort | xargs shasum -a 256; }
