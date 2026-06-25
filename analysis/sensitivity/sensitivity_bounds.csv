@@ -1,0 +1,5 @@
+result,description,coef,t_stat,oster_delta,oster_delta_rmax1,robustness_value_RV,wildboot_p,crv1_p,verdict
+ppp_landmark,PPP T1-match (name+state) in landmark LPM (cutoff 2021-06-01),-0.053581,-11.909535,-22.4072,-0.4547,0.022549,NA,0.0,moderately_fragile
+sector_crisis_RE,Real Estate & Rental/Leasing (naics2=53) x crisis interaction LPM,0.14434,9.870077,11.7936,0.3702,0.010974,NA,0.0,moderately_fragile
+sector_crisis_finance,Finance & Insurance (naics2=52) x crisis interaction LPM,0.130816,18.852284,19.1761,0.602,0.020856,NA,0.0,moderately_fragile
+wisconsin_lenderFE,Wisconsin charge-off advantage in LPM with lender FE (M2),-0.015493,-1.414498,0.8936,0.0406,0.001581,NA,0.157216,fragile

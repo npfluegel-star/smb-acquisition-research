@@ -1,0 +1,116 @@
+========================================================================
+SBA 7(a) Sensitivity Analysis — Inference-Rigor Hardening
+========================================================================
+
+Methods:
+  Oster (2019 JBES) coefficient-stability bounds
+  Cinelli-Hazlett (2020 JRSS-B) robustness values
+  Wild-cluster bootstrap: OMITTED — with ~3,925 lender clusters,
+    CRV1 cluster-robust inference is already valid; few-cluster
+    correction is unnecessary here.
+
+Oster Rmax: min(1.3 * R2_full, 1.0) — also reported at Rmax=1.0
+RV threshold: proportion of residual variance a confounder must explain
+  in BOTH treatment AND outcome to overturn the estimate.
+  With N in the hundreds of thousands, RV is mechanically small; ~1-2%
+  confounding in both T and Y is plausible for unmeasured business quality,
+  local economic conditions, or lender strategy.
+
+Verdict rules:
+  'fragile'          : crv1_p >= 0.05 (not statistically significant)
+  'robust'           : |delta| > 1 at BOTH Rmax values AND crv1_p < 0.05
+  'moderately_fragile': crv1_p < 0.05 but delta < 1 at Rmax=1.0
+                        (Statistically strong but only moderate confounding-
+                         robustness under the conservative Rmax ceiling)
+
+------------------------------------------------------------------------
+
+Result: ppp_landmark
+  PPP T1-match (name+state) in landmark LPM (cutoff 2021-06-01)
+  Full-model coef = -0.053581   t = -11.910
+  CRV1 cluster-robust p = 0.000000  [p < 0.05 (significant)]
+  Oster delta* (Rmax=1.3*R2_full): -22.4072  [|delta| > 1 => survives optimistic Rmax]
+    => Selection on unobservables must be 22.41x as strong as
+       selection on observables to nullify the estimate.
+  Oster delta* (Rmax=1.0):        -0.4547  [|delta| <= 1 => FAILS conservative ceiling]  [conservative ceiling]
+  Robustness Value RV = 0.022549  [CAUTION: moderate — a confounder explaining ~2-5% of residual variance in both T and Y could overturn]
+    => A confounder must explain >= 0.0225 of residual variance in BOTH
+       treatment AND outcome to drive the estimate to zero.
+       NOTE: With N in the hundreds of thousands, RV is mechanically small.
+       Interpret RV as proportion of residual variance, not an absolute size.
+  Wild-cluster bootstrap: NA — with ~3,925 lender clusters, CRV1 is already
+    asymptotically valid; few-cluster correction is unnecessary here.
+  VERDICT: MODERATELY_FRAGILE
+
+Result: sector_crisis_RE
+  Real Estate & Rental/Leasing (naics2=53) x crisis interaction LPM
+  Full-model coef = 0.144340   t = 9.870
+  CRV1 cluster-robust p = 0.000000  [p < 0.05 (significant)]
+  Oster delta* (Rmax=1.3*R2_full): 11.7936  [|delta| > 1 => survives optimistic Rmax]
+    => Selection on unobservables must be 11.79x as strong as
+       selection on observables to nullify the estimate.
+  Oster delta* (Rmax=1.0):        0.3702  [|delta| <= 1 => FAILS conservative ceiling]  [conservative ceiling]
+  Robustness Value RV = 0.010974  [CAUTION: moderate — a confounder explaining ~2-5% of residual variance in both T and Y could overturn]
+    => A confounder must explain >= 0.0110 of residual variance in BOTH
+       treatment AND outcome to drive the estimate to zero.
+       NOTE: With N in the hundreds of thousands, RV is mechanically small.
+       Interpret RV as proportion of residual variance, not an absolute size.
+  Wild-cluster bootstrap: NA — with ~3,925 lender clusters, CRV1 is already
+    asymptotically valid; few-cluster correction is unnecessary here.
+  VERDICT: MODERATELY_FRAGILE
+
+Result: sector_crisis_finance
+  Finance & Insurance (naics2=52) x crisis interaction LPM
+  Full-model coef = 0.130816   t = 18.852
+  CRV1 cluster-robust p = 0.000000  [p < 0.05 (significant)]
+  Oster delta* (Rmax=1.3*R2_full): 19.1761  [|delta| > 1 => survives optimistic Rmax]
+    => Selection on unobservables must be 19.18x as strong as
+       selection on observables to nullify the estimate.
+  Oster delta* (Rmax=1.0):        0.6020  [|delta| <= 1 => FAILS conservative ceiling]  [conservative ceiling]
+  Robustness Value RV = 0.020856  [CAUTION: moderate — a confounder explaining ~2-5% of residual variance in both T and Y could overturn]
+    => A confounder must explain >= 0.0209 of residual variance in BOTH
+       treatment AND outcome to drive the estimate to zero.
+       NOTE: With N in the hundreds of thousands, RV is mechanically small.
+       Interpret RV as proportion of residual variance, not an absolute size.
+  Wild-cluster bootstrap: NA — with ~3,925 lender clusters, CRV1 is already
+    asymptotically valid; few-cluster correction is unnecessary here.
+  VERDICT: MODERATELY_FRAGILE
+
+Result: wisconsin_lenderFE
+  Wisconsin charge-off advantage in LPM with lender FE (M2)
+  Full-model coef = -0.015493   t = -1.414
+  CRV1 cluster-robust p = 0.157216  [p >= 0.05 (not significant)]
+  Oster delta* (Rmax=1.3*R2_full): 0.8936  [|delta| <= 1 => fragile]
+    => Selection on unobservables must be 0.89x as strong as
+       selection on observables to nullify the estimate.
+  Oster delta* (Rmax=1.0):        0.0406  [|delta| <= 1 => FAILS conservative ceiling]  [conservative ceiling]
+  Robustness Value RV = 0.001581  [WARNING: very low — a confounder explaining ~1% of residual variance in both T and Y suffices to overturn]
+    => A confounder must explain >= 0.0016 of residual variance in BOTH
+       treatment AND outcome to drive the estimate to zero.
+       NOTE: With N in the hundreds of thousands, RV is mechanically small.
+       Interpret RV as proportion of residual variance, not an absolute size.
+  Wild-cluster bootstrap: NA — with ~3,925 lender clusters, CRV1 is already
+    asymptotically valid; few-cluster correction is unnecessary here.
+  VERDICT: FRAGILE
+
+------------------------------------------------------------------------
+
+OVERALL
+  ROBUST             (0): none
+  MODERATELY_FRAGILE (3): ppp_landmark, sector_crisis_RE, sector_crisis_finance
+  FRAGILE            (1): wisconsin_lenderFE
+
+HONEST ASSESSMENT
+  The headline observational associations are STATISTICALLY strong (large t,
+  small CRV1 p) but only MODERATELY robust to unobserved confounding.
+  A confounder with partial-R2 ~1-2% in both treatment and outcome (the RV)
+  would overturn them. Oster's delta exceeds 1 only under the optimistic
+  Rmax=1.3*R2, not under the conservative Rmax=1.0. This is an honest limit,
+  consistent with these being observational LPMs with rich but imperfect controls.
+
+HONEST CEILINGS
+  Oster Rmax is a judgment call — 1.3*R2_full is a common heuristic
+  (Oster 2019 recommends sensitivity across Rmax). We report both.
+  Cinelli-Hazlett RV assumes LINEAR confounding. Nonlinear selection
+  or interactive confounders are NOT captured.
+  These bounds CONSTRAIN but do NOT eliminate confounding.
