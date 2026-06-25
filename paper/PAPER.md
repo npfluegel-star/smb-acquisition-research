@@ -1,4 +1,4 @@
-# The Risk and Required Return of SBA-Financed Micro-Acquisitions: Evidence from 1.9M Loans and a Florida Entity-Resolution Validation
+# The Risk and Required Return of SBA-Financed Micro-Acquisitions: Evidence from 1.9M Loans, a Multi-State Entity-Resolution Validation, and the Limits of Causal Identification
 
 *Working paper — compiled from FINDINGS.md + /analysis. Every number traces to a reproducible script
 and a tiered, adversarially-crosschecked FINDINGS entry. Status: draft.*
@@ -6,28 +6,46 @@ and a tiered, adversarially-crosschecked FINDINGS entry. Status: draft.*
 ## Abstract
 Using the full SBA 7(a)/504 FOIA loan universe (~1.95M 7(a) + 227K 504 loans, FY1991–present) we
 characterize the credit risk, loss, and implied buyer required return of SBA-financed small-business
-acquisitions, and validate the central measurement assumption — that a loan's charge-off tracks the
-underlying business's failure — against the Florida business registry (N≈17.5k matched, OR≈8, p≈0).
-Four results: (C1) sector is a **crisis amplifier**, not a stable predictor — the cross-sector
-charge-off spread is 2.8–3.9× wider in GFC-era vintages; (C2) **loan vintage dominates** sector
-~12×, and that vintage variance co-moves almost entirely with the realized local macro path
-(house prices + unemployment); (C3) **frequency ≠ severity** — Real Estate defaults most often but
-loses least per dollar; (C4) **the loan tracks the business** — charge-off↔entity-inactivity validated
-at scale. The implied buyer return clears a public-equity benchmark in normal states but **falls below
-it under a GFC-analog macro shock**, and is in any case an assumption-bounded ceiling. We separate
-macro transmission from underwriting and find both matter, sector-heterogeneously, with neither
-dominant on clean (within-vintage, cross-locality) identification.
+acquisitions; validate the central measurement assumption — that a loan's charge-off tracks the
+underlying business's failure — by entity resolution across multiple states; and stress-test how much
+of the result is causally identifiable rather than merely associational. **Descriptive results:** (C1)
+sector is a **crisis amplifier**, not a stable predictor — the cross-sector charge-off spread is
+2.8–3.9× wider in GFC-era vintages; (C2) **loan vintage dominates** sector ~12×, and that vintage
+variance co-moves almost entirely with the realized local macro path (house prices + unemployment);
+(C3) **frequency ≠ severity** — Real Estate defaults most often but loses least per dollar; (C4) **the
+loan tracks the business** — charge-off↔entity-inactivity validated against the Florida registry at
+scale (N≈17.5k matched, OR≈8.15, p≈0), corroborated directionally in Texas (OR 4.05), and benchmarked
+at the market level against Census business-death rates; (C5) the implied buyer return clears a
+public-equity benchmark in normal states but **falls below it under a GFC-analog shock**, and is an
+assumption-bounded ceiling regardless. **On identification:** four independent clean-design attempts —
+a $150K guarantee-threshold RDD, an ARRA-2009 difference-in-differences, double/debiased ML, and a
+shift-share (Bartik) IV — all fail, collapse, or come back uninformative, and formal sensitivity bounds
+(Oster δ; Cinelli–Hazlett robustness values) show the headline associations are only **moderately
+robust** to unobserved confounding. The honest reading: this administrative universe supports rich
+**description and bounded association** but **not clean causal identification** — the data's structure,
+not the sophistication of the method, is binding.
 
 ## 1. Introduction
-[Gap: firm-dynamics literature (entry/exit/survival) vs the ETA/search-fund returns literature; SBA
-micro-acquisition as an asset class sits between, under-measured. The wedge: treat the SBA loan book
-as a 1.9M-observation laboratory for acquisition risk. State C1–C5. Note the honest ceilings up front:
-no equity returns; charge-off is a lender event; SBA-guaranteed selection.]
+Buying a small business with an SBA loan sits in a gap between two literatures. Work on firm dynamics
+measures aggregate entry, exit, and survival but says little about the return to an individual
+acquirer; the search-fund / entrepreneurship-through-acquisition (ETA) literature advertises high IRRs
+from a small, selected, well-coached slice of buyers. Neither tells an ordinary SBA-financed buyer what
+risk they are taking on or what return compensates it. We treat the SBA 7(a)/504 loan book — ~1.9M
+loans observed at loan level — as a laboratory for that question, and organize the paper around five
+substantive claims (**C1–C5**, developed in §§3–6) together with an explicit assessment of how much of
+the evidence is *causally identifiable* rather than merely descriptive (§7–§8). Three ceilings are
+stated up front and carried throughout: (i) the data contain no equity or transaction returns, so the
+buyer's realized return is **modeled, not measured** (§5); (ii) charge-off is a lender accounting
+event, not a direct observation of business closure — a link we **validate by entity resolution** in
+§6; and (iii) SBA-guaranteed borrowers are a selected, underwritten population, not a base rate for all
+small businesses. A methodological through-line is that every result was run through an adversarial
+reviewer+critic crosscheck, which corrected a real overclaim in 25 of 26 cases — so the paper's
+contribution is as much *what cannot be concluded* from this data as what can.
 
 ## 2. Data
 SBA 7(a)/504 FOIA loan-level records, snapshot asof-260331 (data/cards/sba-7a-504-foia.md). Per-file
 sha256 in data/raw/MANIFEST.json; deterministic parquet pipeline (analysis/_ingest/to_parquet.py;
-verify_determinism.sh re-runs all 25 analyses twice and hashes outputs). **Data-quality notes
+verify_determinism.sh re-runs all 37 analysis scripts twice and hashes outputs). **Data-quality notes
 surfaced by adversarial review:** (a) raw status codes do NOT match the published data dictionary
 (`P I F` etc.); (b) **`term_months` reflects the snapshot maturity date — modified during distress —
 so it LEAKS the outcome and must be excluded from any origination-time model** (a contribution in its
@@ -87,8 +105,9 @@ severe downturn**. Crucially this is an **optimistic ceiling**: it omits taxes, 
 (~−10–20pp + −3–5pp) and assumes the entry SDE multiple (no transaction-multiple data). "Compensation
 vs alpha" cannot be settled without realized equity/transaction returns.
 
-## 6. Does the loan track the business? A Florida + Wisconsin validation
-The wedge's load-bearing assumption (charge-off ≈ business failure) is tested by entity resolution.
+## 6. Does the loan track the business? A multi-state entity-resolution + market validation
+The wedge's load-bearing assumption (charge-off ≈ business failure) is tested by entity resolution
+(Wisconsin pilot → Florida at scale → Texas replication) and a market-level Census benchmark.
 - **Wisconsin pilot:** 9 borrowers matched to the WI DFI registry; CHGOFF 4/4 dissolved vs PIF 2/5 —
   directional (OR≈9) but **not significant (Fisher p=0.43, N=9)** — a feasibility demo only.
 - **Florida at scale:** 24,325 recent (FY2010+) resolved FL 7(a) loans matched to the Sunbiz
@@ -173,8 +192,9 @@ not proof of closure); (iii) SBA-guaranteed-borrower selection — not a populat
 pre-FY2018 the acquisition use-of-proceeds is not cleanly isolated (the acquisition-only cut is FY2018+
 and heavily censored); (v) the macro decomposition bounds, not eliminates, the underwriting residual
 (realized-shock ceiling; GFC dominates the identifying variation). This last ceiling is now *measured*,
-not merely asserted: three independent clean-identification attempts (RDD, ARRA-2009 DiD, Double-ML)
-all fail or collapse to the observational bound (§7), and formal sensitivity analysis (§8) shows the
+not merely asserted: four independent clean-identification attempts (RDD, ARRA-2009 DiD, Double-ML,
+shift-share Bartik IV) all fail, collapse, or come back uninformative (§7), and formal sensitivity
+analysis (§8) shows the
 headline associations are only moderately robust to unobserved confounding (a ~1–2% partial-R² confounder
 overturns them; Oster's δ < 1 at Rmax = 1.0). The honest reading is that this SBA universe supports rich
 description and bounded association but not clean causal identification — the data's structure, not the

@@ -45,10 +45,12 @@ the boom. Bottom line for a buyer: **macro timing and the local economy you're b
 than the industry label** — and we can show the vintage effect is, mechanically, the realized local
 house-price and unemployment path each cohort lived through. We tried hard to pin this down *causally*
 — a natural experiment around the 2009 stimulus guarantee increase, a regression-discontinuity at a
-loan-size threshold, and a machine-learning causal estimator — and every one either failed its own
-validity test or simply reproduced the plain correlation. That's the honest ceiling: in this data the
-crisis and the local economy are so entangled that we can *bound* the macro story but not prove it
-clean. Treat the patterns as strong associations, not laboratory-grade cause and effect.
+loan-size threshold, a machine-learning causal estimator, and a shift-share instrument that uses
+national industry trends to predict each state's local downturn — and every one either failed its own
+validity test, collapsed back to the plain correlation, or came back too imprecise to call. That's the
+honest ceiling: in this data the crisis and the local economy are so entangled that we can *bound* the
+macro story but not prove it clean. Treat the patterns as strong associations, not laboratory-grade
+cause and effect.
 
 ## Ch.5 — Frequency vs severity: what a default actually costs
 Defaulting often isn't the same as losing a lot. **Retail** loses the most *per dollar* lent; **Real
@@ -68,8 +70,9 @@ other words, the apparent premium is real in calm times and *compensation for do
 in bad times*, not free alpha. We can't settle "compensation vs alpha" without real equity returns —
 but we can show the return is fragile exactly when the economy is.
 
-## Ch.7 — Did the loan tell the truth? A Florida reality check
-Everything above assumes a charge-off means the business actually failed. We tested it. A Wisconsin
+## Ch.7 — Did the loan tell the truth? A multi-state reality check
+Everything above assumes a charge-off means the business actually failed. We tested it three ways —
+up close in Florida, again in Texas, and from 30,000 feet against Census business-death data. A Wisconsin
 pilot (9 businesses) was suggestive but too small to trust. So we matched **24,000 recent Florida SBA
 borrowers to the Florida business registry**: of the charged-off borrowers, **80% map to an inactive/
 dissolved entity; of the paid-in-full borrowers, only 33% do** (odds ratio ~8, overwhelmingly
