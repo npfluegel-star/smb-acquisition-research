@@ -66,15 +66,32 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     rows = []
     with sync_playwright() as p:
-        try:
-            browser = p.chromium.launch(headless=not args.headed)
-        except Exception as e:  # noqa: BLE001
-            sys.exit(f"Could not launch Chromium ({e}). Did you run: playwright install chromium ?")
+        # Anti-automation: strip the headless/automation tells Akamai fingerprints on.
+        launch_args = ["--disable-blink-features=AutomationControlled",
+                       "--disable-features=IsolateOrigins,site-per-process"]
+        browser = None
+        for channel in ("chrome", "msedge", None):  # prefer REAL Chrome over bundled Chromium
+            try:
+                browser = p.chromium.launch(channel=channel, headless=not args.headed, args=launch_args) \
+                    if channel else p.chromium.launch(headless=not args.headed, args=launch_args)
+                print(f"[pw] launched {'real ' + channel if channel else 'bundled chromium'} "
+                      f"({'headed' if args.headed else 'headless'})")
+                break
+            except Exception:  # noqa: BLE001
+                browser = None
+        if browser is None:
+            sys.exit("Could not launch a browser. Run: playwright install chromium  (or install Chrome).")
         ctx = browser.new_context(
             user_agent=("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                         "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"),
-            accept_downloads=True,
+            accept_downloads=True, locale="en-US", viewport={"width": 1280, "height": 900},
         )
+        # Remove navigator.webdriver and other obvious automation flags before any page loads.
+        ctx.add_init_script(
+            "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});"
+            "window.chrome={runtime:{}};"
+            "Object.defineProperty(navigator,'plugins',{get:()=>[1,2,3]});"
+            "Object.defineProperty(navigator,'languages',{get:()=>['en-US','en']});")
         page = ctx.new_page()
 
         # 1. Warm up: load the listing page so Akamai validates the session.
@@ -84,6 +101,12 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"[pw] listing nav warning ({e}); continuing")
         page.wait_for_timeout(args.wait_ms)  # let the sensor script run
+        # Also warm the FILE-SERVER host (publicfiles.ohiosos.gov runs its own Akamai sensor).
+        try:
+            page.goto(FILE_BASE, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(args.wait_ms)
+        except Exception:  # noqa: BLE001
+            pass
 
         # 2. Discover report links from the rendered DOM; fall back to the known set.
         hrefs = page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
