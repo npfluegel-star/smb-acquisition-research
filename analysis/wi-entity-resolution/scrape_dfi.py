@@ -31,7 +31,7 @@ SAMPLE = os.path.join(WI, "sample.csv")
 OUT = os.path.join(WI, "dfi_status.csv")
 BASE = "https://apps.dfi.wi.gov/apps/corpsearch/Results.aspx"
 UA = ("smb-acquisition-research/1.0 (academic; SBA-loan entity-status validation; "
-      "low-volume <1 req/2s; contact npfluegel@gmail.com)")
+      "low-volume <1 req/2s; contact " + os.environ.get("SCRAPER_CONTACT", "set SCRAPER_CONTACT") + ")")
 DELAY = 2.5
 
 ACTIVE = ("incorporated/qualified/registered", "restored", "good standing")
